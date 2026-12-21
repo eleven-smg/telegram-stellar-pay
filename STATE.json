@@ -1,0 +1,14 @@
+{
+  "current_version": "v0.1",
+  "current_phase": "P1",
+  "current_task": "P1-T1",
+  "last_commit": "initial",
+  "updated_at": "2026-12-20T00:00:00Z",
+  "test_status": "not-run",
+  "next_up": "P1-T1: monorepo skeleton (pnpm workspace, apps/server, apps/web, packages/shared) + first shared money tests",
+  "blockers": [
+    "Human-only: TELEGRAM_BOT_TOKEN from BotFather (Demo Mode covers judging meanwhile)",
+    "Human-only: public HTTPS host for a live Mini App link (local run + guide provided)"
+  ],
+  "deployments": {}
+}

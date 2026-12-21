@@ -1,0 +1,31 @@
+# deps / builds
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# rust
+contracts/**/target/
+target/
+
+# env & secrets
+.env
+.env.*
+!.env.example
+*.secret
+.secrets/
+deployment.secrets.json
+apps/server/data/*.json
+apps/server/data/*.json.tmp
+!apps/server/data/.gitkeep
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*
