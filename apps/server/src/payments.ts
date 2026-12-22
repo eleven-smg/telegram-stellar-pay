@@ -196,7 +196,7 @@ export function hydrateSplit(db: Db, split: Split): Split {
   return split;
 }
 
-export function splitMemo(split: Split): string {
+export function splitMemo(split: { token: string }): string {
   return `split:${split.token}`;
 }
 
@@ -278,6 +278,7 @@ export interface CreateRequestInput {
   creatorAddress?: string | null;
   amount: string;
   memo?: string | null;
+  source?: PaymentRequest['source'];
 }
 
 export async function createRequest(ctx: AppContext, input: CreateRequestInput): Promise<PaymentRequest> {
@@ -300,6 +301,7 @@ export async function createRequest(ctx: AppContext, input: CreateRequestInput):
     amount,
     asset: ctx.config.asset.code,
     memo: input.memo ?? null,
+    source: input.source ?? 'miniapp',
     status: 'open',
     paidByAddress: null,
     paidByUsername: null,

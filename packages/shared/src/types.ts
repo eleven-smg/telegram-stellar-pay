@@ -82,6 +82,7 @@ export interface PaymentRequest {
   txHash: string | null;
   createdAt: string;
   paidAt: string | null;
+  source: 'bot' | 'miniapp' | 'seed' | 'e2e';
 }
 
 export interface Activity {

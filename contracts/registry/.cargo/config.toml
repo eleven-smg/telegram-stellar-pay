@@ -1,0 +1,8 @@
+# Windows host builds: GNU ld.exe (from WinLibs/MinGW) fails with
+# "export ordinal too large" when linking the cdylib of this dependency tree.
+# rust-lld (bundled with the rustup toolchain) links the same PE/COFF output correctly,
+# so we use it for the x86_64-pc-windows-gnu host target. The wasm32v1-none target is
+# unaffected (it never invokes a native linker). See DECISIONS.md D-013.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"
+rustflags = ["-C", "link-arg=-flavor", "-C", "link-arg=gnu-lld-cc"]

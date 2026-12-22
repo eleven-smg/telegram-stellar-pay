@@ -112,7 +112,7 @@ Mode with an explicit `source: "demo"` marker.
 - **Assets:** `ASSET_MODE=demo` (default) → `USDC:GD…` issued by a repo-generated demo issuer, wrapped as
   a Stellar Asset Contract so it moves with the same code path as real USDC. `ASSET_MODE=official` →
   Circle testnet USDC issuer, requires trustline + Circle faucet (documented, human step). UI always
-  labels the demo asset **“Test USDC (demo)”**; never “official USDC”.
+  labels the demo asset **“Test USDC (TUSD)”**; never “official USDC”.
 - **Payments:** classic `Payment` ops (0.00001 XLM fee) for wallet sends, tips, split shares.
 - **Soroban:** registry contract; contract events indexed into the backend for the activity feed.
 - **x402:** HTTP 402 + `X-PAYMENT` (base64 JSON, `scheme:"exact"`, `network:"stellar-testnet"`) +
@@ -121,7 +121,7 @@ Mode with an explicit `source: "demo"` marker.
 
 ## 7. Demo script (≤3 min, also in SUBMISSION.md)
 
-1. `/start` in bot → Mini App opens on wallet home, "Test USDC (demo)" balance visible.
+1. `/start` in bot → Mini App opens on wallet home, "Test USDC (TUSD)" balance visible.
 2. Register `@alice` (wallet-signed) → registry tx hash on screen, contract link.
 3. `/tip @bob 1.5` → receipt card in chat + activity feed with tx hash.
 4. `/split 30 40 30 @bob @carol` → split page: bob paid, carol owes 30, one-tap pay.

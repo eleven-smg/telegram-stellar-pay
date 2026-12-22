@@ -110,11 +110,11 @@ export function loadConfig(overrides: Partial<ServerConfig> = {}): ServerConfig 
 
   const official = process.env.ASSET_MODE === 'official';
   const asset: AssetConfig = {
-    code: process.env.ASSET_CODE || deployment?.asset.code || 'USDC',
+    code: process.env.ASSET_CODE || deployment?.asset.code || 'TUSD',
     issuer: process.env.ASSET_ISSUER || deployment?.asset.issuer || '',
     sac: process.env.ASSET_SAC || deployment?.asset.sac || null,
     decimals: 7,
-    label: official ? 'USDC (testnet)' : 'Test USDC (demo)',
+    label: official ? 'USDC (testnet)' : 'Test USDC (TUSD)',
     official,
   };
 

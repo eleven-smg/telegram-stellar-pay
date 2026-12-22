@@ -1,5 +1,4 @@
 #![no_std]
-
 //! OrbitPay username registry.
 //!
 //! Maps a lowercase `@handle` and a hashed Telegram user id to an ed25519 public key — the raw form
@@ -12,6 +11,10 @@
 //!
 //! Public keys are stored instead of `Address` values so the contract never needs to convert
 //! between `Address` and raw key bytes; clients derive the `G...` address with standard StrKey.
+
+// Tests run on the host and need the standard library for `catch_unwind` and `Vec`.
+#[cfg(test)]
+extern crate std;
 
 use soroban_sdk::{
     contract, contracterror, contractimpl, contracttype, symbol_short, Bytes, BytesN, Env, String,

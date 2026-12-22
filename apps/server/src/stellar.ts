@@ -296,8 +296,8 @@ export class StellarService implements Chain {
         from: p.from,
         to: p.to,
         amount: p.amount,
-        assetCode: p.asset_type === 'native' ? 'XLM' : p.asset_code,
-        assetIssuer: p.asset_type === 'native' ? null : p.asset_issuer,
+        assetCode: p.asset_type === 'native' ? 'XLM' : (p.asset_code ?? ''),
+        assetIssuer: p.asset_type === 'native' ? null : (p.asset_issuer ?? null),
         memo: null,
         createdAt: p.created_at,
       });

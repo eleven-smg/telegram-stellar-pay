@@ -110,7 +110,7 @@ async function runSeed(ctx: AppContext, opts: { reset?: boolean; force?: boolean
   txs.tip = tipHash;
   await chat.recordBotReplies('demo-group', [
     {
-      text: `✅ <b>Tip settled</b>\n@alice → @bob · ${TIP_AMOUNT} Test USDC (demo)\nMemo: ${TIP_MEMO}\nTx: <code>${shortHash(tipHash)}</code>`,
+      text: `✅ <b>Tip settled</b>\n@alice → @bob · ${TIP_AMOUNT} Test USDC (TUSD)\nMemo: ${TIP_MEMO}\nTx: <code>${shortHash(tipHash)}</code>`,
     },
   ]);
 
@@ -134,7 +134,7 @@ async function runSeed(ctx: AppContext, opts: { reset?: boolean; force?: boolean
   txs.split_carol = carolHash;
   await chat.recordBotReplies('demo-group', [
     {
-      text: `🎉 <b>Split ${shortRef(settled.id)} settled</b>\n3 of 3 shares paid · ${SPLIT_TOTAL} Test USDC (demo) collected by @alice\nTx: <code>${shortHash(carolHash)}</code>`,
+      text: `🎉 <b>Split ${shortRef(settled.id)} settled</b>\n3 of 3 shares paid · ${SPLIT_TOTAL} Test USDC (TUSD) collected by @alice\nTx: <code>${shortHash(carolHash)}</code>`,
     },
   ]);
 
@@ -151,7 +151,7 @@ async function runSeed(ctx: AppContext, opts: { reset?: boolean; force?: boolean
     txs.request = reqHash;
     await chat.recordBotReplies('demo-group', [
       {
-        text: `✅ <b>Request ${shortRef(request.id)} paid</b>\n@alice → @bob · ${REQUEST_AMOUNT} Test USDC (demo) for “${REQUEST_MEMO}”\nTx: <code>${shortHash(reqHash)}</code>`,
+        text: `✅ <b>Request ${shortRef(request.id)} paid</b>\n@alice → @bob · ${REQUEST_AMOUNT} Test USDC (TUSD) for “${REQUEST_MEMO}”\nTx: <code>${shortHash(reqHash)}</code>`,
       },
     ]);
   }
@@ -182,7 +182,7 @@ async function runSeed(ctx: AppContext, opts: { reset?: boolean; force?: boolean
     txs.x402 = receipt.txHash;
     await chat.recordBotReplies('demo-group', [
       {
-        text: `🤖 <b>x402 payment settled</b>\n@alice paid ${config.x402.price} Test USDC (demo) for “Premium Insight”\nReceipt: <code>${shortHash(receipt.txHash)}</code>`,
+        text: `🤖 <b>x402 payment settled</b>\n@alice paid ${config.x402.price} Test USDC (TUSD) for “Premium Insight”\nReceipt: <code>${shortHash(receipt.txHash)}</code>`,
       },
     ]);
   }

@@ -1,9 +1,6 @@
 use super::*;
 use ed25519_dalek::{Signer, SigningKey};
-use soroban_sdk::{
-    testutils::{Address as _, Ledger},
-    BytesN, Env, String, Vec,
-};
+use soroban_sdk::{testutils::Ledger, BytesN, Env, String, Vec};
 
 fn env() -> Env {
     let env = Env::default();
@@ -34,12 +31,18 @@ fn sign(sk: &SigningKey, prefix: &[u8], username: &str, tg_hash: [u8; 32]) -> [u
 fn register(env: &Env, client: &OrbitRegistryClient, sk: &SigningKey, name: &str, tg_seed: u8) -> Result<(), Error> {
     let t = tg(tg_seed);
     let sig = sign(sk, REGISTER_PREFIX, name, t);
-    client.register(
+    // `try_*` returns `Result<Result<T, ConversionError>, Result<ContractError, InvokeError>>`:
+    // the contract's own error is the inner value of the outer `Err`.
+    match client.try_register(
         &pk(env, sk),
         &BytesN::from_array(env, &t),
         &String::from_str(env, name),
         &BytesN::from_array(env, &sig),
-    )
+    ) {
+        Ok(Ok(())) => Ok(()),
+        Err(Ok(err)) => Err(err),
+        _ => Err(Error::BadSignature),
+    }
 }
 
 #[test]
@@ -221,9 +224,9 @@ fn resolve_many_returns_optionals_in_order() {
     names.push_back(String::from_str(&env, "bob"));
 
     let out = client.resolve_many(&names);
-    assert_eq!(out.get(0), Some(pk(&env, &alice)));
-    assert_eq!(out.get(1), None);
-    assert_eq!(out.get(2), Some(pk(&env, &bob)));
+    assert_eq!(out.get(0), Some(Some(pk(&env, &alice))));
+    assert_eq!(out.get(1), Some(None));
+    assert_eq!(out.get(2), Some(Some(pk(&env, &bob))));
 }
 
 #[test]

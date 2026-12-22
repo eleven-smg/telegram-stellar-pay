@@ -39,3 +39,9 @@ tmp/
 # logs
 *.log
 npm-debug.log*
+
+# test/build scratch
+.tmp/
+contracts/registry/test_snapshots/
+
+apps/server/*.txt

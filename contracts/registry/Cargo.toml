@@ -6,6 +6,10 @@ description = "OrbitPay username registry: @handle + hashed Telegram id -> Stell
 license = "MIT"
 
 [lib]
+# cdylib is required for the wasm32v1-none deploy target; rlib is what `cargo test` links.
+# On Windows the host (x86_64-pc-windows-gnu) cdylib is linked with rust-lld via
+# .cargo/config.toml, because GNU ld.exe fails with "export ordinal too large" on this
+# dependency tree. See DECISIONS.md D-013.
 crate-type = ["cdylib", "rlib"]
 
 [features]
