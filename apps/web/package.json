@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@stellar/stellar-base": "^13.0.1",
+    "buffer": "^6.0.3",
     "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

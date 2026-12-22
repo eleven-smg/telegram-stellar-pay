@@ -66,6 +66,9 @@ importers:
       '@stellar/stellar-base':
         specifier: ^13.0.1
         version: 13.1.0
+      buffer:
+        specifier: ^6.0.3
+        version: 6.0.3
       qrcode:
         specifier: ^1.5.4
         version: 1.5.4

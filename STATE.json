@@ -26,12 +26,14 @@
       "issueTx": "afbbfe029beb274d6582faee0c9bc1e2f29ace811b821bb2b0895fe05edd4e2c"
     },
     "seedTxs": {
-      "tip_alice_bob": "fb8a04b6d3f3ddb9a8d9c5770cccca913d3e59d1695cf9fe94185e7688c2e6ae",
-      "split_bob_alice": "d60b629b96a0f8bd8abb0038ed3966f4c44e6fcc6f5ea4d3d4ab9353432be336",
-      "split_carol_alice": "d290aacb39ba3e27c4c27d190417ba6ea84df8f9fbb54d23fe7e77e08e1309c0",
-      "request_alice_bob": "8f435dafcedee48c2c8ff3aca2ae7048384e304a2cbbeba47c6c52535437defc",
-      "x402_alice_treasury": "d91ddfed176759e6a174c602fe4be8c243e8d3c791caa980b3d23a7c6d7011fb"
+      "tip_alice_bob": "ed5ef34b136249dc9f3ae7675e687453699df158046c10ee98dfd01d64be43b2",
+      "split_bob_alice": "a7fb33b4820657c4c2ecfc0864e2f8819fb740a0a28f13a44165c275e51b9e86",
+      "split_carol_alice": "03997dff251fca06ed0d64149044c57435a52b18e8e9e27a6dc181a71110d308",
+      "request_alice_bob": "b33773e0d748b211e5e20bf03d308b05f803c3e385b762b1f9da610fe318e0dd",
+      "x402_alice_treasury": "49a36c9e0854b7496452826d2a7f6cbaea3c2bc2d090b17551aa279f3444a1b2"
     },
+    "seededSplitToken": "qra82pigu",
+    "seededRequestToken": "g6yptp4v3",
     "evidence": "docs/EVIDENCE.md"
   }
 }

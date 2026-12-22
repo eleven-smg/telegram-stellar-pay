@@ -68,30 +68,36 @@ signs, the server pays the fee):
 | [`9f887e1cb1105e6cde8e05f0df46828d632404b4da859de0313e62b0a271c2ae`](https://stellar.expert/explorer/testnet/tx/9f887e1cb1105e6cde8e05f0df46828d632404b4da859de0313e62b0a271c2ae) | 2026-12-22 18:08:47 |
 | [`850002dc28ed8f021c10c74d19961c08963dca51ef617bf0280023070a3f8f3f`](https://stellar.expert/explorer/testnet/tx/850002dc28ed8f021c10c74d19961c08963dca51ef617bf0280023070a3f8f3f) | 2026-12-22 18:09:02 |
 
-## 4. Judge Mode seed — real payment transactions (2026-12-22 18:28 UTC)
+## 4. Judge Mode seed — real payment transactions (canonical run 2026-12-22 21:06 UTC)
 
-Produced by `pnpm seed` (`scripts/seed-demo.ts` → server `seedDemo()`), every payment verified
-on-chain by the server before being recorded:
+Produced by `pnpm seed -- --reset` (`scripts/seed-demo.ts` → server `seedDemo()`), every payment
+verified on-chain by the server before being recorded:
 
 | Flow | Tx |
 |---|---|
-| Tip @alice → @bob · 1.5 TUSD · memo "coffee" | [`fb8a04b6d3f3ddb9a8d9c5770cccca913d3e59d1695cf9fe94185e7688c2e6ae`](https://stellar.expert/explorer/testnet/tx/fb8a04b6d3f3ddb9a8d9c5770cccca913d3e59d1695cf9fe94185e7688c2e6ae) |
-| Split share @bob → @alice · 10 TUSD · memo `split:<token>` | [`d60b629b96a0f8bd8abb0038ed3966f4c44e6fcc6f5ea4d3d4ab9353432be336`](https://stellar.expert/explorer/testnet/tx/d60b629b96a0f8bd8abb0038ed3966f4c44e6fcc6f5ea4d3d4ab9353432be336) |
-| Split share @carol → @alice · 10 TUSD · memo `split:<token>` | [`d290aacb39ba3e27c4c27d190417ba6ea84df8f9fbb54d23fe7e77e08e1309c0`](https://stellar.expert/explorer/testnet/tx/d290aacb39ba3e27c4c27d190417ba6ea84df8f9fbb54d23fe7e77e08e1309c0) |
-| Payment request @alice → @bob · 4.5 TUSD · "movie tickets" | [`8f435dafcedee48c2c8ff3aca2ae7048384e304a2cbbeba47c6c52535437defc`](https://stellar.expert/explorer/testnet/tx/8f435dafcedee48c2c8ff3aca2ae7048384e304a2cbbeba47c6c52535437defc) |
-| x402 insight purchase @alice → treasury · 0.05 TUSD · memo `x402:<nonce>` | [`d91ddfed176759e6a174c602fe4be8c243e8d3c791caa980b3d23a7c6d7011fb`](https://stellar.expert/explorer/testnet/tx/d91ddfed176759e6a174c602fe4be8c243e8d3c791caa980b3d23a7c6d7011fb) |
+| Tip @alice → @bob · 1.5 TUSD · memo "coffee" | [`ed5ef34b136249dc9f3ae7675e687453699df158046c10ee98dfd01d64be43b2`](https://stellar.expert/explorer/testnet/tx/ed5ef34b136249dc9f3ae7675e687453699df158046c10ee98dfd01d64be43b2) |
+| Split share @bob → @alice · 10 TUSD · memo `split:qra82pigu` | [`a7fb33b4820657c4c2ecfc0864e2f8819fb740a0a28f13a44165c275e51b9e86`](https://stellar.expert/explorer/testnet/tx/a7fb33b4820657c4c2ecfc0864e2f8819fb740a0a28f13a44165c275e51b9e86) |
+| Split share @carol → @alice · 10 TUSD · memo `split:qra82pigu` | [`03997dff251fca06ed0d64149044c57435a52b18e8e9e27a6dc181a71110d308`](https://stellar.expert/explorer/testnet/tx/03997dff251fca06ed0d64149044c57435a52b18e8e9e27a6dc181a71110d308) |
+| Payment request @alice → @bob · 4.5 TUSD · "movie tickets" | [`b33773e0d748b211e5e20bf03d308b05f803c3e385b762b1f9da610fe318e0dd`](https://stellar.expert/explorer/testnet/tx/b33773e0d748b211e5e20bf03d308b05f803c3e385b762b1f9da610fe318e0dd) |
+| x402 insight purchase @alice → treasury · 0.05 TUSD · memo `x402:<nonce>` | [`49a36c9e0854b7496452826d2a7f6cbaea3c2bc2d090b17551aa279f3444a1b2`](https://stellar.expert/explorer/testnet/tx/49a36c9e0854b7496452826d2a7f6cbaea3c2bc2d090b17551aa279f3444a1b2) |
 
-The seeded split (3-way equal, 30 TUSD between @alice/@bob/@carol) and the payment request are
-live in the server store; their share/pay pages are linked from the Mini App's Judge Mode screen.
+The 3-way equal split (30 TUSD between @alice/@bob/@carol) is **settled**: @bob and @carol paid
+their 10 TUSD shares in real txs above; @alice *kept* her own share (marked paid at creation —
+she never pays herself). The payment request (`g6yptp4v3`) is paid. Both are live in the server
+store and linked from the Mini App's Judge Mode screen.
+
+An earlier seed run (18:28 UTC, before the split-semantics fix) produced txs
+`fb8a04b6…`, `d60b629b…`, `d290aacb…`, `8f435daf…`, `d91ddfed…` — also real, superseded by the
+canonical run above.
 
 ## 5. TUSD balances at evidence-collection time (proof value moved)
 
 | Account | TUSD balance |
 |---|---|
-| @alice | 541.9 |
-| @bob | 988.0 |
-| @carol | 970.0 |
-| treasury | 0.1 (two x402 receipts) |
+| @alice | 555.85 |
+| @bob | 984.0 |
+| @carol | 960.0 |
+| treasury | 0.15 (three x402 receipts across seed runs) |
 | distributor | 1,997,500.0 |
 
 ## 6. Reproduce
