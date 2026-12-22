@@ -1,0 +1,62 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "createdAt": "2026-12-22T17:34:55.663Z",
+  "updatedAt": "2026-12-22T18:16:45.662Z",
+  "asset": {
+    "code": "TUSD",
+    "issuer": "GBUBF6EDPL7PMGC3LS74MFCRMHLUXCTSYQCPTV7DGNHLS2YSCLAEBVVB",
+    "sac": "CA2QB5IPABPJSPKQSFNVQEU45Y6KN2SL457QPEZUNJU5FHNWJCM74V72",
+    "official": false,
+    "label": "Test USDC (TUSD)"
+  },
+  "distributor": "GB36ZK6NXMQJOCUECYDA45FYPVSPETW5MGR26HV7QLS7EHSOD2N6WWX7",
+  "treasury": "GBPXX4Q36DREM5DIHPYIZK6NARTOLGSV63HOZYDUKXGY4UOZSLCZLC2T",
+  "accounts": {
+    "issuer": {
+      "public": "GBUBF6EDPL7PMGC3LS74MFCRMHLUXCTSYQCPTV7DGNHLS2YSCLAEBVVB"
+    },
+    "distributor": {
+      "public": "GB36ZK6NXMQJOCUECYDA45FYPVSPETW5MGR26HV7QLS7EHSOD2N6WWX7"
+    },
+    "server": {
+      "public": "GD7KDPHIDXZ23JJMGWRMQ7ZTDMJGN4O7HYWCOZKGKYOY4OYTWGJJFFT2"
+    },
+    "treasury": {
+      "public": "GBPXX4Q36DREM5DIHPYIZK6NARTOLGSV63HOZYDUKXGY4UOZSLCZLC2T"
+    },
+    "alice": {
+      "public": "GAAP55F5JBYZMTHIOLBSMIQKI7ZOAONTSAIUQZDBUSFXBA64QA5ZS3JV"
+    },
+    "bob": {
+      "public": "GCLUYD2QCN7CXXBWUGERMGJEYWG6EBWFQZEGPEZ7EOBYUV4KSUSY45YY"
+    },
+    "carol": {
+      "public": "GB7TRBFQSXUBVFMWO24PZ3VWCA5OPHNT3ZCYWUALJQCEHRDQQBWOK6HZ"
+    }
+  },
+  "txs": {
+    "fund_issuer": "982eca0b78e956d91e603ce2a63d652accac4055b791e110647188fa33e60dbf",
+    "fund_distributor": "4ddff7af0c11dd9cec822612ce63a94b1aac751454ed91a5f5cb743e74de723f",
+    "fund_server": "3c91c19332a95bc1ac65ce65286513cfe1e2bb44269ffa831fbbb0f786932900",
+    "fund_treasury": "57af4fc64886d4f2468628a3a78fb9ebadf774e0d1abbafc701307e1543c753b",
+    "fund_alice": "31c60ce8fecf7c72f4d95c269b2960f92cc65890faaef3dbf205f0647091870f",
+    "fund_bob": "cfa2c385d9b929aa639afd2f259e00c8f49812e1e81e05cadef9ef3d198d4e31",
+    "fund_carol": "5009ba359bfca52af1c31587f0329d28751d100536bb708082ebebc570a59b2e",
+    "trust_distributor": "29b7a0de29b7a6581bd7364ed230e53dd1ec910ac47861c813626505c9609d72",
+    "issue_distributor": "56632493d7aecb8b085198f2ba376c6fcb73d0f8e7db9855fd369da951cc13da",
+    "trust_alice": "ac05be08a8378ebe3b2f20c8fff038c416a3bde988028f896921aabd19db5edf",
+    "fund_alice_tusd": "e1a6acfe5577c397a04a2eba360fec79a8ba0aaf994c0361a6158f751871aa94",
+    "trust_bob": "3c0e7d5f4fa731c1d9b1d509d15af2a8f1dd0b92993c549eeffed0ae0cc6a2ac",
+    "fund_bob_tusd": "a4ebce528aeb5458f7f74bd1e91d7a331f25ecc20fa6241f4c6d804125919f83",
+    "trust_carol": "ae587c6f7363fae4f050c7f775eab8d99cbc530241fb89b1e9e537ea5f045484",
+    "fund_carol_tusd": "95d7889fe2e1928d60ab09750b3530ef7f8f10b957ce38e6aa1a4ee2cda0a221",
+    "trust_treasury": "35d70050e19dd1067fb1161ed40ecedcb9125e270a46119dde27ffe37f4914bb"
+  },
+  "registry": {
+    "contractId": "CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75",
+    "wasmHash": "3f24ce96e984df016b2c9816a18b38e811d57997dc5578d56b830de47b6b7a84",
+    "deployTx": "57bbe844f9718a852ae57f832134ffbffe2892ef38a50a4dc9da14e3252f49fc",
+    "mode": "contract"
+  }
+}

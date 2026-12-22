@@ -1,6 +1,6 @@
 {
   "project": "OrbitPay — Telegram Stellar Pay",
-  "updated_at": "2026-12-20T00:00:00Z",
+  "updated_at": "2026-12-22T18:45:00Z",
   "tasks": [
     {
       "id": "P0-T1", "phase": "P0", "version": "v0.1", "title": "Planning + scope lock files",
@@ -12,25 +12,25 @@
       "id": "P1-T1", "phase": "P1", "version": "v0.1", "title": "Monorepo skeleton + tooling",
       "spec": "pnpm workspace: apps/server (Fastify+TS+vitest), apps/web (Vite+React+TS+Tailwind), packages/shared (money, types, splits). Root scripts: dev, build, test, typecheck, setup, seed. tsconfig base + path aliases @shared/*.",
       "acceptance": ["pnpm install succeeds", "pnpm typecheck passes", "pnpm test runs (shared money tests)", "apps/web builds"],
-      "depends_on": ["P0-T1"], "status": "todo", "files": ["package.json", "pnpm-workspace.yaml", "tsconfig.base.json", "apps/server", "apps/web", "packages/shared"]
+      "depends_on": ["P0-T1"], "status": "done", "files": ["package.json", "pnpm-workspace.yaml", "tsconfig.base.json", "apps/server", "apps/web", "packages/shared"]
     },
     {
       "id": "P1-T2", "phase": "P1", "version": "v0.1", "title": "Testnet accounts + demo USDC asset + SAC",
       "spec": "Script to create/fund deployer + issuer + demo users on testnet, create demo USDC asset, trustlines, mint, deploy SAC, write deployment.json. Verify Horizon balances.",
       "acceptance": ["deployment.json has issuer/public/secret refs (secrets gitignored)", "Balances visible on Horizon", "Script idempotent"],
-      "depends_on": ["P1-T1"], "status": "todo", "files": ["scripts/setup-testnet.ts", "deployment.json", ".env.example"]
+      "depends_on": ["P1-T1"], "status": "done", "files": ["scripts/setup-testnet.ts", "deployment.json", ".env.example"]
     },
     {
       "id": "P1-T3", "phase": "P1", "version": "v0.1", "title": "Soroban registry contract source + tests + deploy",
       "spec": "Rust contract contracts/registry with register/update/resolve_tg/resolve_name/profile/count, events, unit tests. Build wasm, deploy to testnet, record contract id + tx hashes.",
       "acceptance": ["cargo test passes", "wasm built", "contract deployed to testnet with id in deployment.json"],
-      "depends_on": ["P1-T2"], "status": "todo", "files": ["contracts/registry/src/lib.rs", "contracts/registry/src/test.rs", "contracts/registry/Cargo.toml"]
+      "depends_on": ["P1-T2"], "status": "done", "files": ["contracts/registry/src/lib.rs", "contracts/registry/src/test.rs", "contracts/registry/Cargo.toml", "scripts/deploy-registry.ts"]
     },
     {
       "id": "P2-T1", "phase": "P2", "version": "v0.2", "title": "Shared core: money, split math, formatting, types",
       "spec": "Integer-stroop money helpers, split calculations (amounts + equal modes), username validation, id generation, explorer links, activity types. Full vitest coverage.",
       "acceptance": ["money/split tests green incl. rounding + edge cases", "username validation tests"],
-      "depends_on": ["P1-T1"], "status": "todo", "files": ["packages/shared/src/money.ts", "packages/shared/src/split.ts", "packages/shared/src/ids.ts", "packages/shared/src/validate.ts"]
+      "depends_on": ["P1-T1"], "status": "done", "files": ["packages/shared/src/money.ts", "packages/shared/src/split.ts", "packages/shared/src/ids.ts", "packages/shared/src/validate.ts"]
     },
     {
       "id": "P2-T2", "phase": "P2", "version": "v0.2", "title": "Wallet core + registry client (shared)",
@@ -47,7 +47,7 @@
     {
       "id": "P3-T2", "phase": "P3", "version": "v0.3", "title": "Tips, splits and payment requests API",
       "spec": "Create tip record, split (amounts/equal), split pay, request create/resolve/pay, activity fan-out, idempotency on txHash. Tests for all state transitions.",
-      "acceptance": ["Split state machine tested (open→settled)", "Duplicate txHash rejected", "Request paid once"],
+      "acceptance": ["Split state machine tested (openâ†’settled)", "Duplicate txHash rejected", "Request paid once"],
       "depends_on": ["P3-T1"], "status": "todo", "files": ["apps/server/src/routes/splits.ts", "apps/server/src/routes/requests.ts", "apps/server/src/routes/tips.ts"]
     },
     {
@@ -58,7 +58,7 @@
     },
     {
       "id": "P3-T4", "phase": "P3", "version": "v0.3", "title": "x402 paid insight endpoint + verifier",
-      "spec": "GET /api/x402/insight → 402 with accepts payload; POST with X-PAYMENT signed Stellar USDC tx → verify (asset, amount, destination, nonce memo), submit, return insight + X-PAYMENT-RESPONSE receipt. Tests with in-memory fake submitter + real testnet smoke.",
+      "spec": "GET /api/x402/insight â†’ 402 with accepts payload; POST with X-PAYMENT signed Stellar USDC tx â†’ verify (asset, amount, destination, nonce memo), submit, return insight + X-PAYMENT-RESPONSE receipt. Tests with in-memory fake submitter + real testnet smoke.",
       "acceptance": ["402 challenge shape matches x402", "Replay/nonce reuse rejected", "Receipt stored in activity feed"],
       "depends_on": ["P3-T1", "P1-T2"], "status": "todo", "files": ["apps/server/src/x402/*.ts"]
     },

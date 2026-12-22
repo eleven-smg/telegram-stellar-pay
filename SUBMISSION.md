@@ -26,11 +26,23 @@ tx hash.
 
 | Requirement | Status | Evidence / remaining step |
 |---|---|---|
-| Public repo + README | ⏳ TODO | `README.md` to be written; repo push is an orchestrator step |
-| Deployed on Stellar **testnet** with contract IDs / tx hashes | ⏳ IN PROGRESS | Registry contract build + deploy is underway; real ids/hashes will be recorded in `deployment.json` + `docs/EVIDENCE.md` before any ✅ |
-| Run instructions **or** live link | ⏳ TODO | `JUDGE_GUIDE.md` one-command local run; hosted HTTPS link is a human follow-up |
+| Public repo + README | ⏳ TODO | `README.md` in progress; repo push is an orchestrator step |
+| Deployed on Stellar **testnet** with contract IDs / tx hashes | ✅ | Registry contract `CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75` (deploy tx [`57bbe844…`](https://stellar.expert/explorer/testnet/tx/57bbe844f9718a852ae57f832134ffbffe2892ef38a50a4dc9da14e3252f49fc)), TUSD SAC `CA2QB5IPABPJSPKQSFNVQEU45Y6KN2SL457QPEZUNJU5FHNWJCM74V72`, plus real tip/split/request/x402 txs — all listed in [`docs/EVIDENCE.md`](docs/EVIDENCE.md) and `deployment.json` |
+| Run instructions **or** live link | ⏳ TODO | `JUDGE_GUIDE.md` one-command local run being written; hosted HTTPS link is a human follow-up |
 | Demo video | ⏳ TODO | `docs/VIDEO_SCRIPT.md` script; recording is a human step |
 | Work done Dec 14–29 only | ✅ | git history starts 2026-12-20 |
+
+## Deployed on testnet (verified 2026-12-22)
+
+- **Username registry (Soroban):** `CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75`
+  — [contract page](https://stellar.expert/explorer/testnet/contract/CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75) ·
+  [deploy tx](https://stellar.expert/explorer/testnet/tx/57bbe844f9718a852ae57f832134ffbffe2892ef38a50a4dc9da14e3252f49fc)
+- **Demo asset:** `TUSD` ("Test USDC (TUSD)") issued by `GBUBF6EDPL7PMGC3LS74MFCRMHLUXCTSYQCPTV7DGNHLS2YSCLAEBVVB`,
+  wrapped as SAC `CA2QB5IPABPJSPKQSFNVQEU45Y6KN2SL457QPEZUNJU5FHNWJCM74V72`
+- **On-chain usernames:** @alice / @bob / @carol resolve on the registry; sponsored registration
+  txs recorded.
+- **Real payments:** tip, 3-way split (2 shares), payment request and an x402 insight purchase —
+  five testnet tx hashes in [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
 
 ## Judge in 5 minutes (once the build is complete)
 

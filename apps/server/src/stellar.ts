@@ -133,8 +133,21 @@ export class StellarService implements Chain {
 
   async submitXdr(xdrBase64: string): Promise<{ hash: string }> {
     const tx = TransactionBuilder.fromXDR(xdrBase64, this.config.networkPassphrase);
-    const res = await this.horizon.submitTransaction(tx);
-    return { hash: res.hash };
+    // Horizon connections through some networks drop mid-request ("socket hang up"); retry
+    // transient failures, but never retry definitive rejections (they will not change).
+    let lastError: unknown = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const res = await this.horizon.submitTransaction(tx);
+        return { hash: res.hash };
+      } catch (err) {
+        lastError = err;
+        const message = `${(err as Error).message ?? ''}${JSON.stringify((err as { response?: { data?: unknown } }).response?.data ?? '')}`;
+        if (/txBadSeq|txTooLate|txInsufficient|op_no_trustline|op_under|min_balance|tx_failed/i.test(message)) throw err;
+        await sleep(1200 * (attempt + 1));
+      }
+    }
+    throw lastError instanceof Error ? lastError : new Error('Transaction submission failed');
   }
 
   async verifyPayment(hash: string, expect: VerifyExpectation): Promise<VerifyResult> {
@@ -251,8 +264,34 @@ export class StellarService implements Chain {
     if (!this.contract) throw new Error('Registry contract is not configured');
     if (!this.serverKeypair) throw new Error('SERVER_SECRET is not configured (needed to sponsor registration)');
     const source = this.serverKeypair.publicKey();
-    const account = await this.loadSourceAccount(source);
-    const op = this.contract.call(fn, ...args);
+
+    // Horizon can lag a ledger or two behind, which shows up as txBadSeq/txTooLate right after
+    // previous submissions. Retry with a freshly loaded sequence before giving up.
+    let lastError: Error | null = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        return await this.tryInvokeRegistry(source, fn, args, attempt > 0);
+      } catch (err) {
+        const message = (err as Error).message;
+        lastError = err as Error;
+        if (!/txBadSeq|txTooLate|BadSeq|TooLate/i.test(message) || attempt === 3) break;
+        await sleep(2500);
+      }
+    }
+    throw lastError ?? new Error('Registry invocation failed');
+  }
+
+  private async tryInvokeRegistry(
+    source: string,
+    fn: string,
+    args: xdr.ScVal[],
+    forceFreshAccount: boolean,
+  ): Promise<{ txHash: string; contractId: string }> {
+    const account = forceFreshAccount
+      ? await this.horizon.loadAccount(source)
+      : await this.loadSourceAccount(source);
+    this.accountCache.set(source, { account, at: Date.now() });
+    const op = this.contract!.call(fn, ...args);
     const tx = new TransactionBuilder(account, {
       fee: BASE_FEE,
       networkPassphrase: this.config.networkPassphrase,
@@ -267,19 +306,25 @@ export class StellarService implements Chain {
       throw new Error(`Registry simulation failed: ${error}`);
     }
     const prepared = rpc.assembleTransaction(tx, sim).build();
-    prepared.sign(this.serverKeypair);
+    prepared.sign(this.serverKeypair!);
     this.accountCache.delete(source);
     const sent = await this.rpc.sendTransaction(prepared);
     if (sent.status === 'ERROR') throw new Error(`Registry submission failed: ${JSON.stringify(sent.errorResult)}`);
     const hash = sent.hash;
-    for (let i = 0; i < 30; i++) {
-      await sleep(1000);
-      const res = await this.rpc.getTransaction(hash);
-      if (res.status === rpc.Api.GetTransactionStatus.SUCCESS) {
-        return { txHash: hash, contractId: this.config.registryContractId as string };
-      }
-      if (res.status === rpc.Api.GetTransactionStatus.FAILED) {
+    // Poll inclusion via Horizon. (rpc.getTransaction's response for Soroban transactions
+    // contains XDR unions that this SDK version cannot parse — "Bad union switch" — while
+    // Horizon's classic transaction records parse reliably.)
+    for (let i = 0; i < 60; i++) {
+      await sleep(2000);
+      try {
+        const record = await this.horizon.transactions().transaction(hash).call();
+        if (record.successful) {
+          return { txHash: hash, contractId: this.config.registryContractId as string };
+        }
         throw new Error(`Registry transaction failed: ${hash}`);
+      } catch (err) {
+        const status = (err as { response?: { status?: number } }).response?.status;
+        if (status !== 404) throw err;
       }
     }
     throw new Error(`Registry transaction ${hash} is still pending — try again in a moment`);

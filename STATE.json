@@ -1,14 +1,37 @@
 {
   "current_version": "v0.1",
-  "current_phase": "P1",
-  "current_task": "P1-T1",
-  "last_commit": "initial",
-  "updated_at": "2026-12-20T00:00:00Z",
-  "test_status": "not-run",
-  "next_up": "P1-T1: monorepo skeleton (pnpm workspace, apps/server, apps/web, packages/shared) + first shared money tests",
+  "current_phase": "P2",
+  "current_task": "P2-T1",
+  "last_commit": "pending-this-commit",
+  "updated_at": "2026-12-22T18:45:00Z",
+  "test_status": "registry contract 11/11 pass · server API 25/25 pass · shared 31/31 pass · web typecheck+build pass",
+  "next_up": "P2-T2 wallet core + registry client in packages/shared, then P3 server route tests (tips/splits/requests/x402/bot) and P4 web pages",
   "blockers": [
     "Human-only: TELEGRAM_BOT_TOKEN from BotFather (Demo Mode covers judging meanwhile)",
     "Human-only: public HTTPS host for a live Mini App link (local run + guide provided)"
   ],
-  "deployments": {}
+  "deployments": {
+    "network": "testnet",
+    "networkPassphrase": "Test SDF Network ; September 2015",
+    "registryContractId": "CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75",
+    "registryDeployTx": "57bbe844f9718a852ae57f832134ffbffe2892ef38a50a4dc9da14e3252f49fc",
+    "registryWasmUploadTx": "2dfdd36188bcb9a7a53c83444ee84fc6311ef74fa1c38079251e88c23d4a0800",
+    "registryWasmSha256": "3f24ce96e984df016b2c9816a18b38e811d57997dc5578d56b830de47b6b7a84",
+    "asset": {
+      "code": "TUSD",
+      "label": "Test USDC (TUSD)",
+      "issuer": "GBUBF6EDPL7PMGC3LS74MFCRMHLUXCTSYQCPTV7DGNHLS2YSCLAEBVVB",
+      "sac": "CA2QB5IPABPJSPKQSFNVQEU45Y6KN2SL457QPEZUNJU5FHNWJCM74V72",
+      "sacDeployTx": "e9f8aa48a52914ffd7797b468dbd7c777cfa441349d9b32dc7f282613060d294",
+      "issueTx": "afbbfe029beb274d6582faee0c9bc1e2f29ace811b821bb2b0895fe05edd4e2c"
+    },
+    "seedTxs": {
+      "tip_alice_bob": "fb8a04b6d3f3ddb9a8d9c5770cccca913d3e59d1695cf9fe94185e7688c2e6ae",
+      "split_bob_alice": "d60b629b96a0f8bd8abb0038ed3966f4c44e6fcc6f5ea4d3d4ab9353432be336",
+      "split_carol_alice": "d290aacb39ba3e27c4c27d190417ba6ea84df8f9fbb54d23fe7e77e08e1309c0",
+      "request_alice_bob": "8f435dafcedee48c2c8ff3aca2ae7048384e304a2cbbeba47c6c52535437defc",
+      "x402_alice_treasury": "d91ddfed176759e6a174c602fe4be8c243e8d3c791caa980b3d23a7c6d7011fb"
+    },
+    "evidence": "docs/EVIDENCE.md"
+  }
 }

@@ -1,0 +1,5 @@
+{
+  "//": "Root tsconfig so tsx/scripts at the repo root resolve the @shared/* alias. Per-package typechecking uses apps/*/tsconfig.json.",
+  "extends": "./tsconfig.base.json",
+  "include": []
+}

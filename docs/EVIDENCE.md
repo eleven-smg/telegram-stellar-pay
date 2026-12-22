@@ -1,0 +1,106 @@
+# EVIDENCE — real Stellar testnet deployments & transactions
+
+Everything below happened on **Stellar testnet** (`Test SDF Network ; September 2015`) on
+**2026-12-22**, produced by the scripts in `scripts/` from a clean state. Nothing here is
+simulated. Every hash links to stellar.expert (testnet). The demo asset is honestly labelled
+**"Test USDC (TUSD)"** — a repo-issued test token, **not** Circle USDC.
+
+Public RPC endpoints used:
+- Horizon: `https://horizon-testnet.stellar.org`
+- Soroban RPC: `https://soroban-testnet.stellar.org`
+- Explorer: `https://stellar.expert/explorer/testnet`
+
+---
+
+## 1. Accounts (public keys only — secrets live in the gitignored `.env`)
+
+| Role | Address | Purpose |
+|---|---|---|
+| issuer | `GBUBF6EDPL7PMGC3LS74MFCRMHLUXCTSYQCPTV7DGNHLS2YSCLAEBVVB` | issues TUSD, deploys the TUSD SAC |
+| distributor | `GB36ZK6NXMQJOCUECYDA45FYPVSPETW5MGR26HV7QLS7EHSOD2N6WWX7` | faucet / demo funding |
+| server | `GD7KDPHIDXZ23JJMGWRMQ7ZTDMJGN4O7HYWCOZKGKYOY4OYTWGJJFFT2` | deploys + sponsors registry txs |
+| treasury | `GBPXX4Q36DREM5DIHPYIZK6NARTOLGSV63HOZYDUKXGY4UOZSLCZLC2T` | x402 `payTo` |
+| @alice | `GAAP55F5JBYZMTHIOLBSMIQKI7ZOAONTSAIUQZDBUSFXBA64QA5ZS3JV` | demo user |
+| @bob | `GCLUYD2QCN7CXXBWUGERMGJEYWG6EBWFQZEGPEZ7EOBYUV4KSUSY45YY` | demo user |
+| @carol | `GB7TRBFQSXUBVFMWO24PZ3VWCA5OPHNT3ZCYWUALJQCEHRDQQBWOK6HZ` | demo user |
+
+Friendbot funding txs (create_account) are recorded per account in `deployment.json` → `txs`.
+
+## 2. Demo asset: TUSD ("Test USDC (TUSD)")
+
+| Fact | Value |
+|---|---|
+| Asset | `TUSD` issued by `GBUBF6EDPL7PMGC3LS74MFCRMHLUXCTSYQCPTV7DGNHLS2YSCLAEBVVB` |
+| Stellar Asset Contract (SAC) | `CA2QB5IPABPJSPKQSFNVQEU45Y6KN2SL457QPEZUNJU5FHNWJCM74V72` |
+| SAC deploy tx (CreateContract, from issuer) | [`e9f8aa48a52914ffd7797b468dbd7c777cfa441349d9b32dc7f282613060d294`](https://stellar.expert/explorer/testnet/tx/e9f8aa48a52914ffd7797b468dbd7c777cfa441349d9b32dc7f282613060d294) |
+| Initial issuance tx (1,000,000 TUSD → distributor) | [`afbbfe029beb274d6582faee0c9bc1e2f29ace811b821bb2b0895fe05edd4e2c`](https://stellar.expert/explorer/testnet/tx/afbbfe029beb274d6582faee0c9bc1e2f29ace811b821bb2b0895fe05edd4e2c) |
+| Re-issuance (second `pnpm setup` run, idempotency check) | [`56632493d7aecb8b085198f2ba376c6fcb73d0f8e7db9855fd369da951cc13da`](https://stellar.expert/explorer/testnet/tx/56632493d7aecb8b085198f2ba376c6fcb73d0f8e7db9855fd369da951cc13da) |
+
+## 3. Username registry (Soroban contract)
+
+| Fact | Value |
+|---|---|
+| Contract id | `CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75` |
+| WASM sha256 | `3f24ce96e984df016b2c9816a18b38e811d57997dc5578d56b830de47b6b7a84` (8,562 bytes, `opt-level=z` + LTO) |
+| WASM upload tx (UploadContractWasm) | [`2dfdd36188bcb9a7a53c83444ee84fc6311ef74fa1c38079251e88c23d4a0800`](https://stellar.expert/explorer/testnet/tx/2dfdd36188bcb9a7a53c83444ee84fc6311ef74fa1c38079251e88c23d4a0800) |
+| **Deploy tx (CreateContract)** | [`57bbe844f9718a852ae57f832134ffbffe2892ef38a50a4dc9da14e3252f49fc`](https://stellar.expert/explorer/testnet/tx/57bbe844f9718a852ae57f832134ffbffe2892ef38a50a4dc9da14e3252f49fc) |
+| Contract page | <https://stellar.expert/explorer/testnet/contract/CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75> |
+| Post-deploy check | `resolve_name` simulation returned successfully (script `scripts/deploy-registry.ts`) |
+
+### On-chain registrations (verified by `resolve_name` simulation at collection time)
+
+| Username | Resolves to |
+|---|---|
+| `alice` | `GAAP55F5JBYZMTHIOLBSMIQKI7ZOAONTSAIUQZDBUSFXBA64QA5ZS3JV` |
+| `bob` | `GCLUYD2QCN7CXXBWUGERMGJEYWG6EBWFQZEGPEZ7EOBYUV4KSUSY45YY` |
+| `carol` | `GB7TRBFQSXUBVFMWO24PZ3VWCA5OPHNT3ZCYWUALJQCEHRDQQBWOK6HZ` |
+
+Contract `stats()` at collection time: `{ registrations: 4, renames: 0 }` — the 4th registration
+is `debugtest`, a deliberate throwaway registration used while debugging the sponsored-tx path.
+
+Sponsored registration txs (InvokeContract from the server account; the user's wallet only
+signs, the server pays the fee):
+
+| Tx | When (UTC) |
+|---|---|
+| [`dc087ee1315bacebc38c62a200f566c2903bc33ec9266eb1db35f7bccadfcc20`](https://stellar.expert/explorer/testnet/tx/dc087ee1315bacebc38c62a200f566c2903bc33ec9266eb1db35f7bccadfcc20) | 2026-12-22 17:47:02 |
+| [`274e6b1a5d24da517e7fc2c6a27532eb2893fb46e1db4815bb77e0c0920985d9`](https://stellar.expert/explorer/testnet/tx/274e6b1a5d24da517e7fc2c6a27532eb2893fb46e1db4815bb77e0c0920985d9) | 2026-12-22 17:51:22 |
+| [`9f887e1cb1105e6cde8e05f0df46828d632404b4da859de0313e62b0a271c2ae`](https://stellar.expert/explorer/testnet/tx/9f887e1cb1105e6cde8e05f0df46828d632404b4da859de0313e62b0a271c2ae) | 2026-12-22 18:08:47 |
+| [`850002dc28ed8f021c10c74d19961c08963dca51ef617bf0280023070a3f8f3f`](https://stellar.expert/explorer/testnet/tx/850002dc28ed8f021c10c74d19961c08963dca51ef617bf0280023070a3f8f3f) | 2026-12-22 18:09:02 |
+
+## 4. Judge Mode seed — real payment transactions (2026-12-22 18:28 UTC)
+
+Produced by `pnpm seed` (`scripts/seed-demo.ts` → server `seedDemo()`), every payment verified
+on-chain by the server before being recorded:
+
+| Flow | Tx |
+|---|---|
+| Tip @alice → @bob · 1.5 TUSD · memo "coffee" | [`fb8a04b6d3f3ddb9a8d9c5770cccca913d3e59d1695cf9fe94185e7688c2e6ae`](https://stellar.expert/explorer/testnet/tx/fb8a04b6d3f3ddb9a8d9c5770cccca913d3e59d1695cf9fe94185e7688c2e6ae) |
+| Split share @bob → @alice · 10 TUSD · memo `split:<token>` | [`d60b629b96a0f8bd8abb0038ed3966f4c44e6fcc6f5ea4d3d4ab9353432be336`](https://stellar.expert/explorer/testnet/tx/d60b629b96a0f8bd8abb0038ed3966f4c44e6fcc6f5ea4d3d4ab9353432be336) |
+| Split share @carol → @alice · 10 TUSD · memo `split:<token>` | [`d290aacb39ba3e27c4c27d190417ba6ea84df8f9fbb54d23fe7e77e08e1309c0`](https://stellar.expert/explorer/testnet/tx/d290aacb39ba3e27c4c27d190417ba6ea84df8f9fbb54d23fe7e77e08e1309c0) |
+| Payment request @alice → @bob · 4.5 TUSD · "movie tickets" | [`8f435dafcedee48c2c8ff3aca2ae7048384e304a2cbbeba47c6c52535437defc`](https://stellar.expert/explorer/testnet/tx/8f435dafcedee48c2c8ff3aca2ae7048384e304a2cbbeba47c6c52535437defc) |
+| x402 insight purchase @alice → treasury · 0.05 TUSD · memo `x402:<nonce>` | [`d91ddfed176759e6a174c602fe4be8c243e8d3c791caa980b3d23a7c6d7011fb`](https://stellar.expert/explorer/testnet/tx/d91ddfed176759e6a174c602fe4be8c243e8d3c791caa980b3d23a7c6d7011fb) |
+
+The seeded split (3-way equal, 30 TUSD between @alice/@bob/@carol) and the payment request are
+live in the server store; their share/pay pages are linked from the Mini App's Judge Mode screen.
+
+## 5. TUSD balances at evidence-collection time (proof value moved)
+
+| Account | TUSD balance |
+|---|---|
+| @alice | 541.9 |
+| @bob | 988.0 |
+| @carol | 970.0 |
+| treasury | 0.1 (two x402 receipts) |
+| distributor | 1,997,500.0 |
+
+## 6. Reproduce
+
+```bash
+pnpm install
+pnpm setup            # scripts/setup-testnet.ts  — keys, friendbot, TUSD issuance, SAC, trustlines
+pnpm deploy:registry  # scripts/deploy-registry.ts — builds wasm, deploys, verifies, records ids
+pnpm seed -- --reset  # scripts/seed-demo.ts      — register/tip/split/request/x402 with real txs
+```
+
+All three scripts are idempotent and refuse to touch anything but testnet.

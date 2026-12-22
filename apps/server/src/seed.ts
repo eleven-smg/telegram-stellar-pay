@@ -233,6 +233,26 @@ async function registerDemoUser(ctx: AppContext, username: string, secret: strin
     if (onChain === address) return existing.txHash;
   }
 
+  // The name may already be registered on-chain for this wallet even when the mirror does not
+  // know it (e.g. a previous run submitted the tx but crashed before writing the store).
+  // Mirror it instead of submitting a duplicate that the contract would reject.
+  if (config.registryMode === 'contract') {
+    const onChainFirst = await chain.registryResolve(username).catch(() => null);
+    if (onChainFirst === address) {
+      await store.mutate((d) => {
+        upsertUser(d, {
+          username,
+          address,
+          tgHash,
+          source: 'contract',
+          contractId: config.registryContractId,
+          txHash: existing?.txHash ?? null,
+        });
+      });
+      return existing?.txHash ?? null;
+    }
+  }
+
   const kp = Keypair.fromSecret(secret);
   if (config.registryMode === 'contract') {
     const sigHex = kp.sign(Buffer.from(registryMessage(username, tgHash))).toString('hex');
