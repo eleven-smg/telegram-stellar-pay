@@ -9,6 +9,9 @@ coverage/
 contracts/**/target/
 target/
 
+# toolchain (repo-local rust)
+.toolchain/
+
 # env & secrets
 .env
 .env.*
@@ -25,6 +28,13 @@ apps/server/data/*.json.tmp
 .idea/
 .DS_Store
 Thumbs.db
+# PowerShell writes this when $env:PSModuleAnalysisCachePath is unset
+Microsoft/
+
+# local scratch
+.tmp/
+tmp/
+*.tmp
 
 # logs
 *.log
