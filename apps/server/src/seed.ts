@@ -134,7 +134,7 @@ async function runSeed(ctx: AppContext, opts: { reset?: boolean; force?: boolean
   txs.split_carol = carolHash;
   await chat.recordBotReplies('demo-group', [
     {
-      text: `🎉 <b>Split ${shortRef(settled.id)} settled</b>\n3 of 3 shares paid · ${SPLIT_TOTAL} Test USDC (TUSD) collected by @alice\nTx: <code>${shortHash(carolHash)}</code>`,
+      text: `🎉 <b>Split ${shortRef(settled.id)} settled</b>\n@bob + @carol paid 10 Test USDC (TUSD) each · @alice kept her share · ${SPLIT_TOTAL} total\nTx: <code>${shortHash(carolHash)}</code>`,
     },
   ]);
 

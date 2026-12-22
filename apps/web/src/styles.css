@@ -1,0 +1,584 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   OrbitPay — Telegram Mini App theme.
+
+   The defaults below are a dark indigo "space" theme. When the Mini App runs
+   inside Telegram, lib/telegram.ts overwrites the --tg-* variables at runtime
+   from the client's themeParams, so the whole UI follows the user's Telegram
+   theme automatically.
+--------------------------------------------------------------------------- */
+
+:root {
+  --tg-bg: #0b0e1d;
+  --tg-secondary-bg: #12162e;
+  --tg-card: #151936;
+  --tg-card-2: #1c2147;
+  --tg-text: #eef0ff;
+  --tg-subtitle: #b9bede;
+  --tg-muted: #8a90b8;
+  --tg-hint: #6d7399;
+  --tg-link: #8ab4ff;
+  --tg-button: #5865f2;
+  --tg-button-text: #ffffff;
+  --tg-accent: #22d3ee;
+  --tg-border: rgba(148, 163, 255, 0.14);
+  --tg-section-bg: #10142b;
+  --tg-success: #34d399;
+  --tg-warning: #fbbf24;
+  --tg-danger: #f87171;
+  --tg-destructive: #f87171;
+  color-scheme: dark;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 560px at 85% -10%, rgba(88, 101, 242, 0.18), transparent 60%),
+    radial-gradient(900px 520px at -15% 110%, rgba(34, 211, 238, 0.09), transparent 55%),
+    var(--tg-bg);
+  background-attachment: fixed;
+  color: var(--tg-text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--tg-accent) 35%, transparent);
+}
+
+/* ---------------------------------------------------------------- primitives */
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  letter-spacing: -0.01em;
+}
+
+.card {
+  background: var(--tg-card);
+  border: 1px solid var(--tg-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(2, 4, 18, 0.35);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.1;
+  color: var(--tg-text);
+  cursor: pointer;
+  transition: transform 0.06s ease, filter 0.12s ease, background 0.12s ease;
+  user-select: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--tg-button);
+  color: var(--tg-button-text);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--tg-button) 35%, transparent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.btn-secondary {
+  background: var(--tg-card-2);
+  border-color: var(--tg-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tg-card-2) 80%, #ffffff 6%);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--tg-subtitle);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tg-card-2) 70%, transparent);
+  color: var(--tg-text);
+}
+
+.btn-danger {
+  background: color-mix(in srgb, var(--tg-danger) 13%, transparent);
+  border-color: color-mix(in srgb, var(--tg-danger) 35%, transparent);
+  color: var(--tg-danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tg-danger) 20%, transparent);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 12.5px;
+  border-radius: 11px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.icon-btn {
+  display: inline-flex;
+  height: 36px;
+  width: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  color: var(--tg-subtitle);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.icon-btn:hover {
+  background: var(--tg-card-2);
+  color: var(--tg-text);
+}
+
+.icon-tile {
+  display: flex;
+  height: 40px;
+  width: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tg-button) 17%, transparent);
+  color: var(--tg-accent);
+}
+
+.input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--tg-border);
+  background: var(--tg-secondary-bg);
+  color: var(--tg-text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.input::placeholder {
+  color: var(--tg-hint);
+}
+
+.input:focus {
+  border-color: color-mix(in srgb, var(--tg-button) 65%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tg-button) 22%, transparent);
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 74px;
+  line-height: 1.45;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--tg-muted);
+}
+
+.field-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--tg-danger);
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--tg-hint);
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tg-muted);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--tg-border);
+  background: color-mix(in srgb, var(--tg-card-2) 72%, transparent);
+  color: var(--tg-subtitle);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.badge-accent {
+  color: var(--tg-accent);
+  border-color: color-mix(in srgb, var(--tg-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--tg-accent) 12%, transparent);
+}
+
+.badge-info {
+  color: #a5b8ff;
+  border-color: color-mix(in srgb, #a5b8ff 30%, transparent);
+  background: color-mix(in srgb, #5865f2 14%, transparent);
+}
+
+.badge-success {
+  color: var(--tg-success);
+  border-color: color-mix(in srgb, var(--tg-success) 35%, transparent);
+  background: color-mix(in srgb, var(--tg-success) 12%, transparent);
+}
+
+.badge-warning {
+  color: var(--tg-warning);
+  border-color: color-mix(in srgb, var(--tg-warning) 35%, transparent);
+  background: color-mix(in srgb, var(--tg-warning) 12%, transparent);
+}
+
+.badge-danger {
+  color: var(--tg-danger);
+  border-color: color-mix(in srgb, var(--tg-danger) 35%, transparent);
+  background: color-mix(in srgb, var(--tg-danger) 12%, transparent);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--tg-border);
+  background: var(--tg-card);
+  color: var(--tg-subtitle);
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 0.06s ease, background 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.chip-active {
+  background: var(--tg-button);
+  border-color: transparent;
+  color: var(--tg-button-text);
+}
+
+.link {
+  color: var(--tg-link);
+}
+
+a.link:hover {
+  text-decoration: underline;
+}
+
+.progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--tg-card-2);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tg-button), var(--tg-accent));
+  transition: width 0.4s ease;
+}
+
+.spinner {
+  display: inline-block;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  animation: orbitpay-spin 0.7s linear infinite;
+}
+
+@keyframes orbitpay-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeleton {
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--tg-card-2) 25%,
+    color-mix(in srgb, var(--tg-card-2) 55%, var(--tg-card)) 50%,
+    var(--tg-card-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: orbitpay-shimmer 1.4s infinite;
+}
+
+@keyframes orbitpay-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------------------------------------------------------------- chrome */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--tg-bg) 86%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--tg-border);
+}
+
+.tab-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--tg-bg) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--tg-border);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 0 4px;
+  border-radius: 12px;
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--tg-muted);
+  cursor: pointer;
+  transition: transform 0.06s ease, color 0.12s ease;
+}
+
+.tab:active {
+  transform: scale(0.94);
+}
+
+.tab-active {
+  color: var(--tg-accent);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tg-danger) 11%, var(--tg-card));
+  border: 1px solid color-mix(in srgb, var(--tg-danger) 35%, transparent);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.toast-stack {
+  position: fixed;
+  left: 50%;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(428px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  padding: 10px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--tg-border);
+  background: var(--tg-card-2);
+  color: var(--tg-text);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  animation: orbitpay-toast-in 0.18s ease-out;
+}
+
+@keyframes orbitpay-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-success {
+  border-color: color-mix(in srgb, var(--tg-success) 45%, transparent);
+}
+
+.toast-error {
+  border-color: color-mix(in srgb, var(--tg-danger) 45%, transparent);
+}
+
+.toast-warning {
+  border-color: color-mix(in srgb, var(--tg-warning) 45%, transparent);
+}
+
+/* ---------------------------------------------------------------- features */
+
+.quick-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px 10px;
+  border-radius: 16px;
+  border: 1px solid var(--tg-border);
+  background: var(--tg-card);
+  cursor: pointer;
+  transition: transform 0.06s ease;
+}
+
+.quick-tile:active {
+  transform: scale(0.95);
+}
+
+.quick-icon {
+  display: flex;
+  height: 38px;
+  width: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tg-button) 18%, transparent);
+  color: var(--tg-accent);
+}
+
+.link-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.06s ease;
+}
+
+.link-row:active {
+  transform: scale(0.985);
+}
+
+.activity-icon {
+  display: flex;
+  height: 38px;
+  width: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.activity-in {
+  background: color-mix(in srgb, var(--tg-success) 14%, transparent);
+  color: var(--tg-success);
+}
+
+.activity-out {
+  background: color-mix(in srgb, var(--tg-danger) 13%, transparent);
+  color: var(--tg-danger);
+}
+
+.activity-none {
+  background: color-mix(in srgb, var(--tg-button) 16%, transparent);
+  color: var(--tg-subtitle);
+}
+
+.bubble {
+  max-width: 84%;
+  padding: 9px 12px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubble-in {
+  background: var(--tg-card);
+  border: 1px solid var(--tg-border);
+  border-bottom-left-radius: 6px;
+}
+
+.bubble-out {
+  background: var(--tg-button);
+  color: var(--tg-button-text);
+  border-bottom-right-radius: 6px;
+}
+
+/* Thin scrollbars inside scroll regions (chat feed). */
+.scroll-region {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tg-card-2) transparent;
+}
+
+.scroll-region::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-region::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--tg-card-2);
+}

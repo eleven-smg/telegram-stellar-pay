@@ -301,6 +301,19 @@ export async function request<T>(path: string, opts: RequestOptions = {}): Promi
   return data as T;
 }
 
+/**
+ * Drop null/undefined keys from a POST body. The server's zod schemas treat
+ * optional memo fields as `string | undefined`, so an explicit `null` (which
+ * flows.ts produces for "no memo") must be omitted, not sent.
+ */
+function omitNullish(body: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(body)) {
+    if (value !== undefined && value !== null) out[key] = value;
+  }
+  return out;
+}
+
 /** Human-readable message for any thrown value. */
 export function errorMessage(err: unknown): string {
   if (err instanceof ApiError) return err.message;
@@ -346,7 +359,7 @@ export function recordTip(body: {
   memo?: string | null;
   source?: 'bot' | 'miniapp' | 'seed' | 'e2e';
 }): Promise<TipResponse> {
-  return request<TipResponse>('/api/tips', { method: 'POST', body });
+  return request<TipResponse>('/api/tips', { method: 'POST', body: omitNullish({ ...body }) });
 }
 
 export function resolveTipTarget(username: string, signal?: AbortSignal): Promise<TipTargetResponse> {
@@ -363,7 +376,7 @@ export function createSplit(body: {
   memo?: string | null;
   source?: 'bot' | 'miniapp' | 'seed' | 'e2e';
 }): Promise<SplitResponse> {
-  return request<SplitResponse>('/api/splits', { method: 'POST', body });
+  return request<SplitResponse>('/api/splits', { method: 'POST', body: omitNullish({ ...body }) });
 }
 
 export function getSplit(idOrToken: string, signal?: AbortSignal): Promise<SplitResponse> {
@@ -384,7 +397,7 @@ export function createRequest(body: {
   memo?: string | null;
   source?: 'bot' | 'miniapp' | 'seed' | 'e2e';
 }): Promise<RequestResponse> {
-  return request<RequestResponse>('/api/requests', { method: 'POST', body });
+  return request<RequestResponse>('/api/requests', { method: 'POST', body: omitNullish({ ...body }) });
 }
 
 export function getRequest(token: string, signal?: AbortSignal): Promise<RequestResponse> {

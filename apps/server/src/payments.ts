@@ -167,14 +167,20 @@ export async function createSplit(ctx: AppContext, input: CreateSplitInput): Pro
     total: formatStroops(parsed.total),
     asset: ctx.config.asset.code,
     memo: input.memo ?? null,
-    participants: parsed.shares.map((s) => ({
-      username: s.username,
-      address: findUserByName(db, s.username)?.address ?? null,
-      amount: formatStroops(s.amount),
-      status: 'pending' as const,
-      txHash: null,
-      paidAt: null,
-    })),
+    participants: parsed.shares.map((s) => {
+      // Equal splits always include the creator. Their own share is "kept", not paid: marking
+      // it pending forever would make the split unsettleable, and paying yourself is a no-op.
+      // It is marked paid at creation with no tx hash (the UI shows "you — kept your share").
+      const keepsOwnShare = input.mode === 'equal' && s.username === input.creatorUsername.toLowerCase();
+      return {
+        username: s.username,
+        address: findUserByName(db, s.username)?.address ?? null,
+        amount: formatStroops(s.amount),
+        status: (keepsOwnShare ? 'paid' : 'pending') as 'paid' | 'pending',
+        txHash: null,
+        paidAt: keepsOwnShare ? new Date(ctx.clock()).toISOString() : null,
+      };
+    }),
     status: 'open',
     createdAt: new Date(ctx.clock()).toISOString(),
     settledAt: null,

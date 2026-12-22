@@ -41,3 +41,27 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
   D-014); txBadSeq retry with fresh sequence; submitXdr transient retry; seed idempotency via
   on-chain resolve_name check; root tsconfig.json so tsx scripts resolve @shared/*.
 - **P2-T1 verified done:** 31/31 shared tests green (money/split/validate rounding + edge cases).
+
+## 2026-12-22 — Phase 3 complete (P3-T1..T4) + Phase 4 web app built (P4-T1 done) ✅
+- **Server route tests: 73/73 green** (`pnpm --filter @orbitpay/server test`), typecheck clean:
+  - `registry.test.ts` (25): backend + contract registration modes, signature/timestamp/replay
+    guards, strict schema, resolve fallback to contract, wallet, faucet, health/config secret sweep.
+  - `payments.test.ts` (13): tip verify/fan-out/replay/404/strict-off; equal split math (10/10/10,
+    4/3/3 remainder), share-by-share settle, wrong-payer 403, request pay-once + self-pay guard.
+  - `x402.test.ts` (8): 402 challenge shape, signed-envelope success + `X-PAYMENT-RESPONSE` receipt,
+    nonce replay/unknown/expired, wrong destination/asset/amount, malformed header, receipts feed.
+  - `bot.test.ts` (12): /start /help /wallet /tip /split /pay /balance, self-tip guard, unregistered
+    recipient, unknown command, no `undefined`/`NaN` in replies, Demo Mode simulate + feed + 403.
+  - `store.test.ts` (7) + `demo.test.ts` (6): JSON store persistence/corruption-backup/serialized
+    mutations, demo status/seed guards/reset, indexer dedupe (incoming once, outgoing ignored).
+- **Split semantics fixed:** in equal mode the creator's own share is *kept* (marked paid at
+  creation, no self-payment tx) so the split can actually settle; the other participants pay real
+  testnet txs. Seed chat message corrected to match ("@bob + @carol paid 10 each · @alice kept her
+  share"). Tests pin the new behaviour.
+- **P4 web app built** (sub-agent + review): Tailwind 4 Mini App shell — Telegram theme adapter,
+  hash router, non-custodial wallet context (localStorage keypair), 12 pages (Home, Send, Receive,
+  Activity, Register, Tip, Split, Pay/Request, Chat+demo panel+x402 buyer, Judge, Settings), shared
+  UI kit, QR receive, explorer links everywhere. `pnpm --filter @orbitpay/web typecheck` + `build`
+  green (dist ~800 kB js / 31 kB css). **Runtime browser verification pending (next step).**
+- Server verified live on :8787 against the real seeded store: /api/health ok, indexer added 13 real
+  incoming payments, alice's activity feed shows the real x402/request/split tx hashes.

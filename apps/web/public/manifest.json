@@ -1,0 +1,9 @@
+{
+  "name": "OrbitPay — Telegram Stellar Pay",
+  "short_name": "OrbitPay",
+  "description": "Non-custodial Stellar wallet and social payments inside Telegram.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0e1d",
+  "theme_color": "#1a1a2e"
+}

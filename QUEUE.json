@@ -1,6 +1,6 @@
 {
   "project": "OrbitPay — Telegram Stellar Pay",
-  "updated_at": "2026-12-22T18:45:00Z",
+  "updated_at": "2026-12-22T20:10:00Z",
   "tasks": [
     {
       "id": "P0-T1", "phase": "P0", "version": "v0.1", "title": "Planning + scope lock files",
@@ -42,31 +42,31 @@
       "id": "P3-T1", "phase": "P3", "version": "v0.3", "title": "Server skeleton: config, JSON store, users + activity API",
       "spec": "Fastify app factory, zod schemas, JSON store with atomic writes + serialized mutations, user link/register/resolve, activity feed, health, config. Tests.",
       "acceptance": ["API tests green", "Store survives restart", "Secrets never returned by API"],
-      "depends_on": ["P2-T1"], "status": "todo", "files": ["apps/server/src/app.ts", "apps/server/src/store.ts", "apps/server/src/routes/*.ts"]
+      "depends_on": ["P2-T1"], "status": "done", "files": ["apps/server/src/app.ts", "apps/server/src/store.ts", "apps/server/src/routes/*.ts"]
     },
     {
       "id": "P3-T2", "phase": "P3", "version": "v0.3", "title": "Tips, splits and payment requests API",
       "spec": "Create tip record, split (amounts/equal), split pay, request create/resolve/pay, activity fan-out, idempotency on txHash. Tests for all state transitions.",
       "acceptance": ["Split state machine tested (openâ†’settled)", "Duplicate txHash rejected", "Request paid once"],
-      "depends_on": ["P3-T1"], "status": "todo", "files": ["apps/server/src/routes/splits.ts", "apps/server/src/routes/requests.ts", "apps/server/src/routes/tips.ts"]
+      "depends_on": ["P3-T1"], "status": "done", "files": ["apps/server/src/routes/splits.ts", "apps/server/src/routes/requests.ts", "apps/server/src/routes/tips.ts"]
     },
     {
       "id": "P3-T3", "phase": "P3", "version": "v0.3", "title": "Telegram bot handlers + Demo Mode chat simulation",
       "spec": "grammY bot: /start /wallet /balance /register /tip /split /pay /help, inline keyboard to Mini App. Handlers pure over a BotPort; tests with mocked Telegram API. /api/bot/simulate drives same handlers.",
       "acceptance": ["Bot handler tests green with mocked API", "Demo Mode returns realistic chat messages", "No token required to demo"],
-      "depends_on": ["P3-T2"], "status": "todo", "files": ["apps/server/src/bot/*.ts"]
+      "depends_on": ["P3-T2"], "status": "done", "files": ["apps/server/src/bot/*.ts"]
     },
     {
       "id": "P3-T4", "phase": "P3", "version": "v0.3", "title": "x402 paid insight endpoint + verifier",
       "spec": "GET /api/x402/insight â†’ 402 with accepts payload; POST with X-PAYMENT signed Stellar USDC tx â†’ verify (asset, amount, destination, nonce memo), submit, return insight + X-PAYMENT-RESPONSE receipt. Tests with in-memory fake submitter + real testnet smoke.",
       "acceptance": ["402 challenge shape matches x402", "Replay/nonce reuse rejected", "Receipt stored in activity feed"],
-      "depends_on": ["P3-T1", "P1-T2"], "status": "todo", "files": ["apps/server/src/x402/*.ts"]
+      "depends_on": ["P3-T1", "P1-T2"], "status": "done", "files": ["apps/server/src/x402/*.ts"]
     },
     {
       "id": "P4-T1", "phase": "P4", "version": "v0.5", "title": "Web app shell: theme, routing, Telegram SDK adapter",
       "spec": "Vite React app, mobile-first Tailwind, Telegram WebApp theme vars + graceful browser fallback, hash router, API client, wallet context (keypair in localStorage, export/import).",
       "acceptance": ["Runs in browser without Telegram", "Theme follows Telegram when available", "Keypair persists + export/import works"],
-      "depends_on": ["P3-T1"], "status": "todo", "files": ["apps/web/src/*"]
+      "depends_on": ["P3-T1"], "status": "done", "files": ["apps/web/src/*"]
     },
     {
       "id": "P4-T2", "phase": "P4", "version": "v0.5", "title": "Wallet home, send, receive, activity",
