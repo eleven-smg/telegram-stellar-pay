@@ -120,3 +120,34 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
 
 **Current task count: 10/20 done (50%)**
 EOF
+
+## 2026-12-28T22:59:39Z — P4-T2 done — real testnet send + tip recorded (tx c88416ea)
+
+- **Task commit:** `aab0286` `task(P4-T2): real testnet send+tip record fix, indexer placeholder upgrade, QR evidence (tx c88416ea)`.
+- **Real testnet tx:** `c88416ea2344f43a4b860a610aa3ce179bd70c25239601f39aefeef2bf246a20`
+  (alice -> bob, 0.5 TUSD, memo `p4t2-proof`). Horizon: `successful: true`, ledger `6494997`,
+  created_at `2026-12-28T22:57:26Z`, payment op asset `TUSD` amount `0.5000000`.
+- **Command:** `npx tsx scripts/p4t2-evidence.ts` against live server on `127.0.0.1:8787`:
+  - `GET /api/health` -> 200 (contract registry mode, Demo Mode, Horizon+RPC true, ledger 6494996).
+  - `POST /api/tips` -> **201** with tip id `tip_my7vnqsj5nbq4r`.
+  - `GET /api/activity/<alice>` -> 1 matching row (`tip`, `out`, `@bob`, `p4t2-proof`).
+  - `GET /api/activity/<bob>` -> 1 matching row (`tip`, `in`, `@alice`, `p4t2-proof`); the
+    indexer's `receive` placeholder was upgraded, not duplicated.
+  - `GET /api/tips?address=<alice>` -> 1 matching tip record.
+- **Bug fixed:** `txHashSeen()` (`apps/server/src/db.ts`) no longer counts derived
+  `receive`/`refId: indexer` activity rows as an already-recorded transaction. Without this,
+  the background indexer raced `POST /api/tips` and returned 409 "This transaction has already
+  been recorded". App flows now drop indexer placeholders when they record the real payment;
+  regression test added (`payments.test.ts`).
+- **Receive QR evidence:** `docs/evidence-receive-qr.svg` (1,582 bytes) and
+  `docs/evidence-receive-qr.png` (3,216 bytes), generated with the installed `qrcode` package
+  and the exact options from `apps/web/src/pages/Receive.tsx` (480px, margin 1, EC level M,
+  `#10142b` on `#ffffff`) for alice's public address.
+- **Tests:** server **75/75** (7 files; added indexer-upgrade test plus request-memo test),
+  shared 31/31, workspace `pnpm typecheck` exit 0 (fixed `packages/shared/src/crypto.ts`
+  `BufferSource` by adding DOM lib to shared tsconfig), web build exit 0.
+- **Blind judge (fresh, read-only): 68.5/100 — BLOCK.** Gaps recorded for follow-up:
+  missing README/JUDGE_GUIDE/VIDEO_SCRIPT and broken `pnpm e2e` target; UI flows not yet
+  browser-verified (P4-T2/T3/T4 tracker); no live bot/hosted URL (human-only); no CI/Web tests;
+  dirty tracker/doc state and mojibake. Top fixes are next in this queue (P4-T3/T4, P5-T1,
+  P6-T1/T2, P8-T1).

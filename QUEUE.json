@@ -1,126 +1,426 @@
 {
   "project": "OrbitPay — Telegram Stellar Pay",
-  "updated_at": "2026-12-27T10:15:00Z",
+  "updated_at": "2026-12-28T22:59:39Z",
   "tasks": [
     {
-      "id": "P0-T1", "phase": "P0", "version": "v0.1", "title": "Planning + scope lock files",
+      "id": "P0-T1",
+      "phase": "P0",
+      "version": "v0.1",
+      "title": "Planning + scope lock files",
       "spec": "Create MAP.md, QUEUE.json, STATE.json, PROGRESS.md, DECISIONS.md, BACKLOG.md, SUBMISSION.md, .gitignore and initial commit.",
-      "acceptance": ["All 7 planning files exist", "Scope frozen in MAP.md", "git init + initial commit"],
-      "depends_on": [], "status": "done", "files": ["MAP.md", "QUEUE.json", "STATE.json", "PROGRESS.md", "DECISIONS.md", "BACKLOG.md", "SUBMISSION.md", ".gitignore"]
+      "acceptance": [
+        "All 7 planning files exist",
+        "Scope frozen in MAP.md",
+        "git init + initial commit"
+      ],
+      "depends_on": [],
+      "status": "done",
+      "files": [
+        "MAP.md",
+        "QUEUE.json",
+        "STATE.json",
+        "PROGRESS.md",
+        "DECISIONS.md",
+        "BACKLOG.md",
+        "SUBMISSION.md",
+        ".gitignore"
+      ]
     },
     {
-      "id": "P1-T1", "phase": "P1", "version": "v0.1", "title": "Monorepo skeleton + tooling",
+      "id": "P1-T1",
+      "phase": "P1",
+      "version": "v0.1",
+      "title": "Monorepo skeleton + tooling",
       "spec": "pnpm workspace: apps/server (Fastify+TS+vitest), apps/web (Vite+React+TS+Tailwind), packages/shared (money, types, splits). Root scripts: dev, build, test, typecheck, setup, seed. tsconfig base + path aliases @shared/*.",
-      "acceptance": ["pnpm install succeeds", "pnpm typecheck passes", "pnpm test runs (shared money tests)", "apps/web builds"],
-      "depends_on": ["P0-T1"], "status": "done", "files": ["package.json", "pnpm-workspace.yaml", "tsconfig.base.json", "apps/server", "apps/web", "packages/shared"]
+      "acceptance": [
+        "pnpm install succeeds",
+        "pnpm typecheck passes",
+        "pnpm test runs (shared money tests)",
+        "apps/web builds"
+      ],
+      "depends_on": [
+        "P0-T1"
+      ],
+      "status": "done",
+      "files": [
+        "package.json",
+        "pnpm-workspace.yaml",
+        "tsconfig.base.json",
+        "apps/server",
+        "apps/web",
+        "packages/shared"
+      ]
     },
     {
-      "id": "P1-T2", "phase": "P1", "version": "v0.1", "title": "Testnet accounts + demo USDC asset + SAC",
+      "id": "P1-T2",
+      "phase": "P1",
+      "version": "v0.1",
+      "title": "Testnet accounts + demo USDC asset + SAC",
       "spec": "Script to create/fund deployer + issuer + demo users on testnet, create demo USDC asset, trustlines, mint, deploy SAC, write deployment.json. Verify Horizon balances.",
-      "acceptance": ["deployment.json has issuer/public/secret refs (secrets gitignored)", "Balances visible on Horizon", "Script idempotent"],
-      "depends_on": ["P0-T1"], "status": "done", "files": ["scripts/setup-testnet.ts", "deployment.json", ".env.example"]
+      "acceptance": [
+        "deployment.json has issuer/public/secret refs (secrets gitignored)",
+        "Balances visible on Horizon",
+        "Script idempotent"
+      ],
+      "depends_on": [
+        "P0-T1"
+      ],
+      "status": "done",
+      "files": [
+        "scripts/setup-testnet.ts",
+        "deployment.json",
+        ".env.example"
+      ]
     },
     {
-      "id": "P1-T3", "phase": "P1", "version": "v0.1", "title": "Soroban registry contract source + tests + deploy",
+      "id": "P1-T3",
+      "phase": "P1",
+      "version": "v0.1",
+      "title": "Soroban registry contract source + tests + deploy",
       "spec": "Rust contract contracts/registry with register/update/resolve_tg/resolve_name/profile/count, events, unit tests. Build wasm, deploy to testnet, record contract id + tx hashes.",
-      "acceptance": ["cargo test passes", "wasm built", "contract deployed to testnet with id in deployment.json"],
-      "depends_on": ["P1-T2"], "status": "done", "files": ["contracts/registry/src/lib.rs", "contracts/registry/src/test.rs", "contracts/registry/Cargo.toml", "scripts/deploy-registry.ts"]
+      "acceptance": [
+        "cargo test passes",
+        "wasm built",
+        "contract deployed to testnet with id in deployment.json"
+      ],
+      "depends_on": [
+        "P1-T2"
+      ],
+      "status": "done",
+      "files": [
+        "contracts/registry/src/lib.rs",
+        "contracts/registry/src/test.rs",
+        "contracts/registry/Cargo.toml",
+        "scripts/deploy-registry.ts"
+      ]
     },
     {
-      "id": "P2-T1", "phase": "P2", "version": "v0.2", "title": "Shared core: money, split math, formatting, types",
+      "id": "P2-T1",
+      "phase": "P2",
+      "version": "v0.2",
+      "title": "Shared core: money, split math, formatting, types",
       "spec": "Integer-stroop money helpers, split calculations (amounts + equal modes), username validation, id generation, explorer links, activity types. Full vitest coverage.",
-      "acceptance": ["money/split tests green incl. rounding + edge cases", "username validation tests"],
-      "depends_on": ["P1-T1"], "status": "done", "files": ["packages/shared/src/money.ts", "packages/shared/src/split.ts", "packages/shared/src/ids.ts", "packages/shared/src/validate.ts"]
+      "acceptance": [
+        "money/split tests green incl. rounding + edge cases",
+        "username validation tests"
+      ],
+      "depends_on": [
+        "P1-T1"
+      ],
+      "status": "done",
+      "files": [
+        "packages/shared/src/money.ts",
+        "packages/shared/src/split.ts",
+        "packages/shared/src/ids.ts",
+        "packages/shared/src/validate.ts"
+      ]
     },
     {
-      "id": "P2-T2", "phase": "P2", "version": "v0.2", "title": "Wallet core + registry client (shared)",
+      "id": "P2-T2",
+      "phase": "P2",
+      "version": "v0.2",
+      "title": "Wallet core + registry client (shared)",
       "spec": "Stellar helpers: build payment, submit, balances, history, trustline; Soroban registry client (register/resolve) + signed-message auth helper. Tests against mocked Horizon.",
-      "acceptance": ["Unit tests for tx building + signature verify", "Registry client encodes args correctly"],
-      "depends_on": ["P2-T1", "P1-T3"], "status": "todo", "files": ["packages/shared/src/stellar.ts", "packages/shared/src/registry.ts", "packages/shared/src/auth.ts"]
+      "acceptance": [
+        "Unit tests for tx building + signature verify",
+        "Registry client encodes args correctly"
+      ],
+      "depends_on": [
+        "P2-T1",
+        "P1-T3"
+      ],
+      "status": "todo",
+      "files": [
+        "packages/shared/src/stellar.ts",
+        "packages/shared/src/registry.ts",
+        "packages/shared/src/auth.ts"
+      ]
     },
     {
-      "id": "P3-T1", "phase": "P3", "version": "v0.3", "title": "Server skeleton: config, JSON store, users + activity API",
+      "id": "P3-T1",
+      "phase": "P3",
+      "version": "v0.3",
+      "title": "Server skeleton: config, JSON store, users + activity API",
       "spec": "Fastify app factory, zod schemas, JSON store with atomic writes + serialized mutations, user link/register/resolve, activity feed, health, config. Tests.",
-      "acceptance": ["API tests green", "Store survives restart", "Secrets never returned by API"],
-      "depends_on": ["P2-T1"], "status": "done", "files": ["apps/server/src/app.ts", "apps/server/src/store.ts", "apps/server/src/routes/*.ts"]
+      "acceptance": [
+        "API tests green",
+        "Store survives restart",
+        "Secrets never returned by API"
+      ],
+      "depends_on": [
+        "P2-T1"
+      ],
+      "status": "done",
+      "files": [
+        "apps/server/src/app.ts",
+        "apps/server/src/store.ts",
+        "apps/server/src/routes/*.ts"
+      ]
     },
     {
-      "id": "P3-T2", "phase": "P3", "version": "v0.3", "title": "Tips, splits and payment requests API",
+      "id": "P3-T2",
+      "phase": "P3",
+      "version": "v0.3",
+      "title": "Tips, splits and payment requests API",
       "spec": "Create tip record, split (amounts/equal), split pay, request create/resolve/pay, activity fan-out, idempotency on txHash. Tests for all state transitions.",
-      "acceptance": ["Split state machine tested (open→settled)", "Duplicate txHash rejected", "Request paid once"],
-      "depends_on": ["P3-T1"], "status": "done", "files": ["apps/server/src/routes/splits.ts", "apps/server/src/routes/requests.ts", "apps/server/src/routes/tips.ts"]
+      "acceptance": [
+        "Split state machine tested (open→settled)",
+        "Duplicate txHash rejected",
+        "Request paid once"
+      ],
+      "depends_on": [
+        "P3-T1"
+      ],
+      "status": "done",
+      "files": [
+        "apps/server/src/routes/splits.ts",
+        "apps/server/src/routes/requests.ts",
+        "apps/server/src/routes/tips.ts"
+      ]
     },
     {
-      "id": "P3-T3", "phase": "P3", "version": "v0.3", "title": "Telegram bot handlers + Demo Mode chat simulation",
+      "id": "P3-T3",
+      "phase": "P3",
+      "version": "v0.3",
+      "title": "Telegram bot handlers + Demo Mode chat simulation",
       "spec": "grammY bot: /start /wallet /balance /register /tip /split /pay /help, inline keyboard to Mini App. Handlers pure over a BotPort; tests with mocked Telegram API. /api/bot/simulate drives same handlers.",
-      "acceptance": ["Bot handler tests green with mocked API", "Demo Mode returns realistic chat messages", "No token required to demo"],
-      "depends_on": ["P3-T2"], "status": "done", "files": ["apps/server/src/bot/*.ts"]
+      "acceptance": [
+        "Bot handler tests green with mocked API",
+        "Demo Mode returns realistic chat messages",
+        "No token required to demo"
+      ],
+      "depends_on": [
+        "P3-T2"
+      ],
+      "status": "done",
+      "files": [
+        "apps/server/src/bot/*.ts"
+      ]
     },
     {
-      "id": "P3-T4", "phase": "P3", "version": "v0.3", "title": "x402 paid insight endpoint + verifier",
+      "id": "P3-T4",
+      "phase": "P3",
+      "version": "v0.3",
+      "title": "x402 paid insight endpoint + verifier",
       "spec": "GET /api/x402/insight → 402 with accepts payload; POST with X-PAYMENT signed Stellar USDC tx → verify (asset, amount, destination, nonce memo), submit, return insight + X-PAYMENT-RESPONSE receipt. Tests with in-memory fake submitter + real testnet smoke.",
-      "acceptance": ["402 challenge shape matches x402", "Replay/nonce usage rejected", "Receipt stored in activity feed"],
-      "depends_on": ["P3-T1", "P1-T2"], "status": "done", "files": ["apps/server/src/x402/*.ts"]
+      "acceptance": [
+        "402 challenge shape matches x402",
+        "Replay/nonce usage rejected",
+        "Receipt stored in activity feed"
+      ],
+      "depends_on": [
+        "P3-T1",
+        "P1-T2"
+      ],
+      "status": "done",
+      "files": [
+        "apps/server/src/x402/*.ts"
+      ]
     },
     {
-      "id": "P4-T1", "phase": "P4", "version": "v0.5", "title": "Web app shell: theme, routing, Telegram SDK adapter",
+      "id": "P4-T1",
+      "phase": "P4",
+      "version": "v0.5",
+      "title": "Web app shell: theme, routing, Telegram SDK adapter",
       "spec": "Vite React app, mobile-first Tailwind, Telegram WebApp theme vars + graceful browser fallback, hash router, API client, wallet context (keypair in localStorage, export/import).",
-      "acceptance": ["Runs in browser without Telegram", "Theme follows Telegram when available", "Keypair persists + export/import works"],
-      "depends_on": ["P3-T1"], "status": "done", "files": ["apps/web/src/*"]
+      "acceptance": [
+        "Runs in browser without Telegram",
+        "Theme follows Telegram when available",
+        "Keypair persists + export/import works"
+      ],
+      "depends_on": [
+        "P3-T1"
+      ],
+      "status": "done",
+      "files": [
+        "apps/web/src/*"
+      ]
     },
     {
-      "id": "P4-T2", "phase": "P4", "version": "v0.5", "title": "Wallet home, send, receive, activity",
+      "id": "P4-T2",
+      "phase": "P4",
+      "version": "v0.5",
+      "title": "Wallet home, send, receive, activity",
       "spec": "Balance card (XLM + Test USDC demo), send form with @username resolve + review + sign + submit, receive with copy/QR, activity list with tx links, empty/loading/error states.",
-      "acceptance": ["Send works end-to-end on testnet", "Receive QR renders", "Activity shows tx hashes"],
-      "depends_on": ["P4-T1", "P2-T2"], "status": "todo", "files": ["apps/web/src/pages/Home.tsx", "apps/web/src/pages/Send.tsx", "apps/web/src/pages/Receive.tsx"]
+      "acceptance": [
+        "Send works end-to-end on testnet",
+        "Receive QR renders",
+        "Activity shows tx hashes"
+      ],
+      "depends_on": [
+        "P4-T1",
+        "P2-T2"
+      ],
+      "status": "done",
+      "files": [
+        "apps/web/src/pages/Home.tsx",
+        "apps/web/src/pages/Send.tsx",
+        "apps/web/src/pages/Receive.tsx"
+      ]
     },
     {
-      "id": "P4-T3", "phase": "P4", "version": "v0.5", "title": "Tip, pay-request and split pages",
+      "id": "P4-T3",
+      "phase": "P4",
+      "version": "v0.5",
+      "title": "Tip, pay-request and split pages",
       "spec": "Public /tip/:username, /pay/:token, /split/:id pages with pay buttons, participant status, one-tap pay, receipts. Works for logged-in and fresh (import/create wallet) users.",
-      "acceptance": ["Split page shows paid/unpaid + settles", "Request page pays once", "Links openable in normal browser"],
-      "depends_on": ["P4-T2", "P3-T2"], "status": "in-progress", "files": ["apps/web/src/pages/Split.tsx", "apps/web/src/pages/Request.tsx", "apps/web/src/pages/Tip.tsx"]
+      "acceptance": [
+        "Split page shows paid/unpaid + settles",
+        "Request page pays once",
+        "Links openable in normal browser"
+      ],
+      "depends_on": [
+        "P4-T2",
+        "P3-T2"
+      ],
+      "status": "in-progress",
+      "files": [
+        "apps/web/src/pages/Split.tsx",
+        "apps/web/src/pages/Request.tsx",
+        "apps/web/src/pages/Tip.tsx"
+      ]
     },
     {
-      "id": "P4-T4", "phase": "P4", "version": "v0.5", "title": "Username registration + Judge Mode + demo chat panel",
+      "id": "P4-T4",
+      "phase": "P4",
+      "version": "v0.5",
+      "title": "Username registration + Judge Mode + demo chat panel",
       "spec": "Register/rename UI with wallet signature, contract tx hash display. Judge Mode seeds alice/bob/carol + tip + settled split + x402 receipt. Demo chat panel renders simulated bot feed.",
-      "acceptance": ["Judge Mode seeds in <10s", "Demo chat shows exact bot messages", "Registration writes contract + mirror"],
-      "depends_on": ["P4-T3", "P3-T3"], "status": "todo", "files": ["apps/web/src/pages/Register.tsx", "apps/web/src/pages/Judge.tsx", "apps/server/src/routes/demo.ts"]
+      "acceptance": [
+        "Judge Mode seeds in <10s",
+        "Demo chat shows exact bot messages",
+        "Registration writes contract + mirror"
+      ],
+      "depends_on": [
+        "P4-T3",
+        "P3-T3"
+      ],
+      "status": "todo",
+      "files": [
+        "apps/web/src/pages/Register.tsx",
+        "apps/web/src/pages/Judge.tsx",
+        "apps/server/src/routes/demo.ts"
+      ]
     },
     {
-      "id": "P5-T1", "phase": "P5", "version": "v0.8", "title": "End-to-end testnet script + bug bash",
+      "id": "P5-T1",
+      "phase": "P5",
+      "version": "v0.8",
+      "title": "End-to-end testnet script + bug bash",
       "spec": "scripts/e2e-testnet.ts performs register, tip, 3-way split with 2 payments, request pay, x402 purchase; asserts final state and prints tx hashes. Fix all findings.",
-      "acceptance": ["e2e script green against testnet", "All tx hashes recorded", "No unhandled errors in server log"],
-      "depends_on": ["P4-T4", "P3-T4"], "status": "todo", "files": ["scripts/e2e-testnet.ts"]
+      "acceptance": [
+        "e2e script green against testnet",
+        "All tx hashes recorded",
+        "No unhandled errors in server log"
+      ],
+      "depends_on": [
+        "P4-T4",
+        "P3-T4"
+      ],
+      "status": "todo",
+      "files": [
+        "scripts/e2e-testnet.ts"
+      ]
     },
     {
-      "id": "P5-T2", "phase": "P5", "version": "v0.8", "title": "Indexer + activity reconciliation",
+      "id": "P5-T2",
+      "phase": "P5",
+      "version": "v0.8",
+      "title": "Indexer + activity reconciliation",
       "spec": "Poll Horizon for account payments, map to activity, dedupe by tx hash, expose /api/indexer/status and manual sync. Tests with fixture pages.",
-      "acceptance": ["Incoming payments appear in feed", "Dedupe verified", "Indexer status endpoint"],
-      "depends_on": ["P5-T1"], "status": "todo", "files": ["apps/server/src/indexer.ts"]
+      "acceptance": [
+        "Incoming payments appear in feed",
+        "Dedupe verified",
+        "Indexer status endpoint"
+      ],
+      "depends_on": [
+        "P5-T1"
+      ],
+      "status": "todo",
+      "files": [
+        "apps/server/src/indexer.ts"
+      ]
     },
     {
-      "id": "P6-T1", "phase": "P6", "version": "v1.0", "title": "Hardening: validation, rate limits, secret sweep, CI",
+      "id": "P6-T1",
+      "phase": "P6",
+      "version": "v1.0",
+      "title": "Hardening: validation, rate limits, secret sweep, CI",
       "spec": "Zod everywhere, body limits, basic rate limiting, no secrets in responses/logs, .env.example complete, GitHub Actions typecheck+test+build.",
-      "acceptance": ["CI workflow green locally (commands)", "Secret sweep clean", "Rate limit test"],
-      "depends_on": ["P5-T2"], "status": "todo", "files": [".github/workflows/ci.yml", "apps/server/src/plugins/*.ts"]
+      "acceptance": [
+        "CI workflow green locally (commands)",
+        "Secret sweep clean",
+        "Rate limit test"
+      ],
+      "depends_on": [
+        "P5-T2"
+      ],
+      "status": "todo",
+      "files": [
+        ".github/workflows/ci.yml",
+        "apps/server/src/plugins/*.ts"
+      ]
     },
     {
-      "id": "P6-T2", "phase": "P6", "version": "v1.0", "title": "Docs: README, JUDGE_GUIDE, SUBMISSION, go-live guide",
+      "id": "P6-T2",
+      "phase": "P6",
+      "version": "v1.0",
+      "title": "Docs: README, JUDGE_GUIDE, SUBMISSION, go-live guide",
       "spec": "README with architecture diagram, quickstart, contract IDs/tx hashes, 5-min judge walkthrough, limitations, roadmap, BotFather + HTTPS go-live. JUDGE_GUIDE, SUBMISSION checklist.",
-      "acceptance": ["Fresh-clone instructions verified", "All IDs/hashes real", "Limitations honest"],
-      "depends_on": ["P6-T1"], "status": "todo", "files": ["README.md", "JUDGE_GUIDE.md", "SUBMISSION.md", "docs/*"]
+      "acceptance": [
+        "Fresh-clone instructions verified",
+        "All IDs/hashes real",
+        "Limitations honest"
+      ],
+      "depends_on": [
+        "P6-T1"
+      ],
+      "status": "todo",
+      "files": [
+        "README.md",
+        "JUDGE_GUIDE.md",
+        "SUBMISSION.md",
+        "docs/*"
+      ]
     },
     {
-      "id": "P7-T1", "phase": "P7", "version": "v1.0", "title": "Demo video script + submission assets",
+      "id": "P7-T1",
+      "phase": "P7",
+      "version": "v1.0",
+      "title": "Demo video script + submission assets",
       "spec": "3-minute shot-by-shot script with narration, screenshots list, submission form copy, track mapping, judging-criteria self-score.",
-      "acceptance": ["Script timed <3 min", "Every claim backed by a shown screen", "Assets folder populated"],
-      "depends_on": ["P6-T2"], "status": "todo", "files": ["docs/VIDEO_SCRIPT.md", "docs/SUBMISSION_COPY.md"]
+      "acceptance": [
+        "Script timed <3 min",
+        "Every claim backed by a shown screen",
+        "Assets folder populated"
+      ],
+      "depends_on": [
+        "P6-T2"
+      ],
+      "status": "todo",
+      "files": [
+        "docs/VIDEO_SCRIPT.md",
+        "docs/SUBMISSION_COPY.md"
+      ]
     },
     {
-      "id": "P8-T1", "phase": "P8", "version": "v1.1", "title": "Fresh-clone verification + judge dry run",
+      "id": "P8-T1",
+      "phase": "P8",
+      "version": "v1.1",
+      "title": "Fresh-clone verification + judge dry run",
       "spec": "Clone to temp dir, run documented commands, execute JUDGE_GUIDE end-to-end, fix gaps, tag v1.0.0.",
-      "acceptance": ["Clean-clone run works", "Judge dry run passes", "Tag + release notes"],
-      "depends_on": ["P7-T1"], "status": "todo", "files": ["README.md"]
+      "acceptance": [
+        "Clean-clone run works",
+        "Judge dry run passes",
+        "Tag + release notes"
+      ],
+      "depends_on": [
+        "P7-T1"
+      ],
+      "status": "todo",
+      "files": [
+        "README.md"
+      ]
     }
   ]
 }
