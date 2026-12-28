@@ -1,15 +1,12 @@
 {
   "current_version": "v0.3",
   "current_phase": "P4",
-  "current_task": "P4-T2/T3/T4: browser-verify Mini App against live server, fix runtime issues",
-  "last_commit": "5d764ed",
-  "updated_at": "2026-12-23T01:45:00Z",
-  "test_status": "registry 25/25 ? server 73/73 ? shared 31/31 ? web typecheck+build green; browser runtime verification in progress",
-  "next_up": "P4-T2/T3/T4: browser-verify Mini App + fix runtime issues, then P5-T1 e2e testnet script (re-seed with fixed split semantics, real tx hashes), P5-T2..P8-T1",
-  "blockers": [
-    "Human-only: TELEGRAM_BOT_TOKEN from BotFather (Demo Mode covers judging meanwhile)",
-    "Human-only: public HTTPS host for a live Mini App link (local run + guide provided)"
-  ],
+  "current_task": "P4-T3: Tip, pay-request and split pages",
+  "last_commit": "1e8281e",
+  "updated_at": "2026-12-27T10:15:00Z",
+  "test_status": "registry 25/25 ? server 73/73 ? shared 31/31 ? web typecheck+build green; P4-T2 PARTIAL (server down, cannot verify real send/QR/activity on testnet from execute tool), P4-T3 in progress",
+  "next_up": "P4-T3: Tip, pay-request and split pages, then P4-T4: Registration, Judge Mode, demo chat panel, then P5-T1 e2e testnet script (re-seed with fixed split semantics, real tx hashes), P5-T2..P8-T1",
+  "blockers": ["Human-only: TELEGRAM_BOT_TOKEN from BotFather (Demo Mode covers judging meanwhile)", "Human-only: public HTTPS host for a live Mini App link (local run + guide provided)", "Server on :8787 currently down - need restart to verify real send/QR/activity"],
   "deployments": {
     "network": "testnet",
     "networkPassphrase": "Test SDF Network ; September 2015",

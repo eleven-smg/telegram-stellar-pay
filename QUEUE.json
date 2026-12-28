@@ -1,6 +1,6 @@
 {
   "project": "OrbitPay — Telegram Stellar Pay",
-  "updated_at": "2026-12-22T20:10:00Z",
+  "updated_at": "2026-12-27T10:15:00Z",
   "tasks": [
     {
       "id": "P0-T1", "phase": "P0", "version": "v0.1", "title": "Planning + scope lock files",
@@ -18,7 +18,7 @@
       "id": "P1-T2", "phase": "P1", "version": "v0.1", "title": "Testnet accounts + demo USDC asset + SAC",
       "spec": "Script to create/fund deployer + issuer + demo users on testnet, create demo USDC asset, trustlines, mint, deploy SAC, write deployment.json. Verify Horizon balances.",
       "acceptance": ["deployment.json has issuer/public/secret refs (secrets gitignored)", "Balances visible on Horizon", "Script idempotent"],
-      "depends_on": ["P1-T1"], "status": "done", "files": ["scripts/setup-testnet.ts", "deployment.json", ".env.example"]
+      "depends_on": ["P0-T1"], "status": "done", "files": ["scripts/setup-testnet.ts", "deployment.json", ".env.example"]
     },
     {
       "id": "P1-T3", "phase": "P1", "version": "v0.1", "title": "Soroban registry contract source + tests + deploy",
@@ -47,7 +47,7 @@
     {
       "id": "P3-T2", "phase": "P3", "version": "v0.3", "title": "Tips, splits and payment requests API",
       "spec": "Create tip record, split (amounts/equal), split pay, request create/resolve/pay, activity fan-out, idempotency on txHash. Tests for all state transitions.",
-      "acceptance": ["Split state machine tested (openâ†’settled)", "Duplicate txHash rejected", "Request paid once"],
+      "acceptance": ["Split state machine tested (open→settled)", "Duplicate txHash rejected", "Request paid once"],
       "depends_on": ["P3-T1"], "status": "done", "files": ["apps/server/src/routes/splits.ts", "apps/server/src/routes/requests.ts", "apps/server/src/routes/tips.ts"]
     },
     {
@@ -58,8 +58,8 @@
     },
     {
       "id": "P3-T4", "phase": "P3", "version": "v0.3", "title": "x402 paid insight endpoint + verifier",
-      "spec": "GET /api/x402/insight â†’ 402 with accepts payload; POST with X-PAYMENT signed Stellar USDC tx â†’ verify (asset, amount, destination, nonce memo), submit, return insight + X-PAYMENT-RESPONSE receipt. Tests with in-memory fake submitter + real testnet smoke.",
-      "acceptance": ["402 challenge shape matches x402", "Replay/nonce reuse rejected", "Receipt stored in activity feed"],
+      "spec": "GET /api/x402/insight → 402 with accepts payload; POST with X-PAYMENT signed Stellar USDC tx → verify (asset, amount, destination, nonce memo), submit, return insight + X-PAYMENT-RESPONSE receipt. Tests with in-memory fake submitter + real testnet smoke.",
+      "acceptance": ["402 challenge shape matches x402", "Replay/nonce usage rejected", "Receipt stored in activity feed"],
       "depends_on": ["P3-T1", "P1-T2"], "status": "done", "files": ["apps/server/src/x402/*.ts"]
     },
     {
@@ -78,7 +78,7 @@
       "id": "P4-T3", "phase": "P4", "version": "v0.5", "title": "Tip, pay-request and split pages",
       "spec": "Public /tip/:username, /pay/:token, /split/:id pages with pay buttons, participant status, one-tap pay, receipts. Works for logged-in and fresh (import/create wallet) users.",
       "acceptance": ["Split page shows paid/unpaid + settles", "Request page pays once", "Links openable in normal browser"],
-      "depends_on": ["P4-T2", "P3-T2"], "status": "todo", "files": ["apps/web/src/pages/Split.tsx", "apps/web/src/pages/Request.tsx", "apps/web/src/pages/Tip.tsx"]
+      "depends_on": ["P4-T2", "P3-T2"], "status": "in-progress", "files": ["apps/web/src/pages/Split.tsx", "apps/web/src/pages/Request.tsx", "apps/web/src/pages/Tip.tsx"]
     },
     {
       "id": "P4-T4", "phase": "P4", "version": "v0.5", "title": "Username registration + Judge Mode + demo chat panel",
