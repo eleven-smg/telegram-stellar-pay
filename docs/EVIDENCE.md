@@ -110,3 +110,33 @@ pnpm seed -- --reset  # scripts/seed-demo.ts      — register/tip/split/request
 ```
 
 All three scripts are idempotent and refuse to touch anything but testnet.
+
+## 7. P4-T2 live send + tip recording (2026-12-28 22:57 UTC)
+
+Command run from the repo root: `npx tsx scripts/p4t2-evidence.ts`
+(live server on `127.0.0.1:8787` in contract registry mode; asset label `Test USDC (TUSD)`).
+
+```text
+server /api/health: 200 {"ok":true,"version":"1.0.0","network":"testnet","registryMode":"contract","demoMode":true,"botMode":"demo","chain":{"horizon":true,"rpc":true,"latestLedger":6494996,"error":null},"time":"2026-12-28T22:57:23.551Z"}
+TX_HASH: c88416ea2344f43a4b860a610aa3ce179bd70c25239601f39aefeef2bf246a20
+POST /api/tips -> status: 201
+body: {"tip":{"fromAddress":"GAAP55F5JBYZMTHIOLBSMIQKI7ZOAONTSAIUQZDBUSFXBA64QA5ZS3JV","fromUsername":"alice","toUsername":"bob","toAddress":"GCLUYD2QCN7CXXBWUGERMGJEYWG6EBWFQZEGPEZ7EOBYUV4KSUSY45YY","amount":"0.5","asset":"TUSD","memo":"p4t2-proof","txHash":"c88416ea2344f43a4b860a610aa3ce179bd70c25239601f39aefeef2bf246a20","source":"e2e","id":"tip_my7vnqsj5nbq4r","createdAt":"2026-12-28T22:57:28.676Z"}}
+Horizon GET /transactions/c88416ea... -> successful: true, ledger: 6494997, created_at: 2026-12-28T22:57:26Z, memo: p4t2-proof (type text)
+op: type=payment from=GAAP55F5JBYZMTHIOLBSMIQKI7ZOAONTSAIUQZDBUSFXBA64QA5ZS3JV to=GCLUYD2QCN7CXXBWUGERMGJEYWG6EBWFQZEGPEZ7EOBYUV4KSUSY45YY asset=TUSD amount=0.5000000
+GET /api/activity/<alice> -> status 200, 1 matching row:
+  {"id":"act_my7vnqsk933cv7","address":"GAAP55F5JBYZMTHIOLBSMIQKI7ZOAONTSAIUQZDBUSFXBA64QA5ZS3JV","kind":"tip","direction":"out","counterparty":"@bob","amount":"0.5","asset":"TUSD","memo":"p4t2-proof","txHash":"c88416ea2344f43a4b860a610aa3ce179bd70c25239601f39aefeef2bf246a20","refId":"tip_my7vnqsj5nbq4r","createdAt":"2026-12-28T22:57:28.677Z"}
+GET /api/activity/<bob> -> 1 matching row (the indexer's receive placeholder was upgraded, not duplicated):
+  {"id":"act_my7vnqsl86xknr","address":"GCLUYD2QCN7CXXBWUGERMGJEYWG6EBWFQZEGPEZ7EOBYUV4KSUSY45YY","kind":"tip","direction":"in","counterparty":"@alice","amount":"0.5","asset":"TUSD","memo":"p4t2-proof","txHash":"c88416ea2344f43a4b860a610aa3ce179bd70c25239601f39aefeef2bf246a20","refId":"tip_my7vnqsj5nbq4r","createdAt":"2026-12-28T22:57:28.677Z"}
+GET /api/tips?address=<alice> -> 200, 1 matching tip record (id tip_my7vnqsj5nbq4r)
+```
+
+Receive QR evidence: `docs/evidence-receive-qr.svg` (1,582 bytes) and `docs/evidence-receive-qr.png`
+(3,216 bytes) were generated with the installed `qrcode` package and the exact options used by
+`apps/web/src/pages/Receive.tsx` (`width: 480, margin: 1, errorCorrectionLevel: 'M', dark: '#10142b', light: '#ffffff'`)
+for alice's public address `GAAP55F5JBYZMTHIOLBSMIQKI7ZOAONTSAIUQZDBUSFXBA64QA5ZS3JV`.
+
+Bug fixed in this task: the background indexer can observe an incoming payment before the app
+records the business payment, so `txHashSeen()` no longer treats `receive`/`indexer` placeholder
+activity rows as an already-recorded transaction; app flows upgrade the placeholder (see
+`apps/server/src/db.ts` `dropIndexerPlaceholders` and the regression test in
+`apps/server/src/__tests__/payments.test.ts`).

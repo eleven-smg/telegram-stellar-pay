@@ -105,6 +105,37 @@ describe('Tips', () => {
     expect(resp.statusCode).toBe(404);
   });
 
+  it('upgrades an indexer receive placeholder when the tip is recorded', async () => {
+    const { app, store, chain } = await makeTestApp();
+    const alice = await registerUser(app, 'alice');
+    const bob = await registerUser(app, 'bob');
+    const { hash } = chain.recordPayment({ from: alice.address, to: bob.address, amount: '0.5', memo: 'p4t2-proof' });
+    // Simulate the background indexer observing bob's incoming payment before POST /api/tips.
+    const { addActivity } = await import('../db');
+    await store.mutate((db) => {
+      addActivity(db, {
+        address: bob.address,
+        kind: 'receive',
+        direction: 'in',
+        amount: '0.5000000',
+        asset: 'TUSD',
+        counterparty: alice.address,
+        txHash: hash,
+        refId: 'indexer',
+      });
+    });
+    const body = { fromAddress: alice.address, toUsername: 'bob', amount: '0.5', txHash: hash, memo: 'p4t2-proof' };
+    const resp = await app.inject({ method: 'POST', url: '/api/tips', body });
+    expect(resp.statusCode).toBe(201);
+    const bobFeed = (await app.inject({ method: 'GET', url: `/api/activity/${bob.address}` })).json().activity;
+    const rows = bobFeed.filter((a: { txHash: string }) => a.txHash === hash);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].kind).toBe('tip');
+    expect(rows[0].direction).toBe('in');
+    // The transaction is still recorded only once: a replay is rejected.
+    expect((await app.inject({ method: 'POST', url: '/api/tips', body })).statusCode).toBe(409);
+  });
+
   it('skips on-chain verification when STRICT_TX_VERIFY is off', async () => {
     const { app } = await makeTestApp({ strictTxVerify: false });
     const alice = await registerUser(app, 'alice');

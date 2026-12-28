@@ -6,6 +6,7 @@ import type { PaymentRequest, Split, Tip } from '@shared/types';
 import type { AppContext } from './context';
 import {
   addActivity,
+  dropIndexerPlaceholders,
   findRequest,
   findSplit,
   findUserByAddress,
@@ -79,6 +80,7 @@ export async function recordTipTx(ctx: AppContext, input: RecordTipInput): Promi
 
   return ctx.store.mutate((d) => {
     if (txHashSeen(d, input.txHash)) throw conflict('This transaction has already been recorded');
+    dropIndexerPlaceholders(d, input.txHash);
     const tip = recordTip(d, {
       fromAddress: input.fromAddress,
       fromUsername: fromUser?.username ?? null,
@@ -245,6 +247,7 @@ export async function paySplitShare(ctx: AppContext, idOrToken: string, input: P
     if (!share) throw notFound('Participant not found');
     if (share.status === 'paid') throw conflict('This share is already paid');
     if (txHashSeen(d, input.txHash)) throw conflict('This transaction has already been recorded');
+    dropIndexerPlaceholders(d, input.txHash);
     share.address = share.address ?? input.fromAddress;
     share.status = 'paid';
     share.txHash = input.txHash;
@@ -343,6 +346,7 @@ export async function payRequest(ctx: AppContext, token: string, input: { fromAd
     if (!fresh) throw notFound('Payment request not found');
     if (fresh.status !== 'open') throw conflict('This request has already been paid');
     if (txHashSeen(d, input.txHash)) throw conflict('This transaction has already been recorded');
+    dropIndexerPlaceholders(d, input.txHash);
     fresh.status = 'paid';
     fresh.paidByAddress = input.fromAddress;
     fresh.paidByUsername = payer?.username ?? null;

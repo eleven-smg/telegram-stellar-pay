@@ -79,16 +79,31 @@ export function findUserByTgHash(db: Db, tgHash: string): UserRecord | undefined
   return db.users.find((u) => u.tgHash === tgHash);
 }
 
-/** Any tx hash can only be recorded once across the whole app (idempotency). */
+/**
+ * Any tx hash can only be recorded once as an app-level payment (idempotency).
+ *
+ * Indexer-generated `receive` rows are only derived placeholders for on-chain payments that
+ * have not been claimed by an app flow yet. They deliberately do NOT count as "seen" here:
+ * the background indexer can observe and record an incoming payment seconds before the client
+ * calls POST /api/tips, /splits/:id/pay or /requests/:token/pay. When the app flow records the
+ * transaction it upgrades those placeholders (see dropIndexerPlaceholders) instead of failing.
+ */
 export function txHashSeen(db: Db, hash: string): boolean {
   if (!hash) return false;
   return (
     db.tips.some((t) => t.txHash === hash) ||
     db.splits.some((s) => s.participants.some((p) => p.txHash === hash)) ||
     db.requests.some((r) => r.txHash === hash) ||
-    db.x402.some((x) => x.txHash === hash) ||
-    db.activity.some((a) => a.txHash === hash && a.kind === 'receive' && a.refId === 'indexer')
+    db.x402.some((x) => x.txHash === hash)
   );
+}
+
+/** Remove derived indexer placeholders for a tx hash once an app flow records it properly. */
+export function dropIndexerPlaceholders(db: Db, hash: string): number {
+  if (!hash) return 0;
+  const before = db.activity.length;
+  db.activity = db.activity.filter((a) => !(a.txHash === hash && a.refId === 'indexer'));
+  return before - db.activity.length;
 }
 
 export interface ActivityInput {
