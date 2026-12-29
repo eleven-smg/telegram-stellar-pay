@@ -1,11 +1,11 @@
 {
-  "current_version": "v0.3",
-  "current_phase": "P5",
-  "current_task": "P6-T1: Hardening: validation, rate limits, secret sweep, CI",
-  "last_commit": "eef4213",
-  "updated_at": "2026-12-29T03:21:08Z",
-  "test_status": "server 84/84 (after hardening + seed tests; 81/81 at blind judge snapshot) · shared 31/31 · web 3/3 · typecheck green · web build green · pnpm e2e PASS 31.3s on testnet; P4-T3/P4-T4/P5-T1/P5-T2 done; blind judge 64/100 BLOCK (docs/CI/x402/initData gaps)",
-  "next_up": "P6-T1 hardening + CI workflow, P6-T2 docs/README/JUDGE_GUIDE/LICENSE/go-live, P7-T1 video script + submission copy, P8-T1 fresh-clone verification + tag v1.0.0; reconcile P2-T2 tracker",
+  "current_version": "v1.0",
+  "current_phase": "P6",
+  "current_task": "P6-T2: Docs: README, JUDGE_GUIDE, SUBMISSION, go-live guide",
+  "last_commit": "55f3b42",
+  "updated_at": "2026-12-29T03:54:09Z",
+  "test_status": "server 84/84 (10 files) · shared 31/31 · web 3/3 · typecheck exit 0 · web build exit 0 · server build exit 0 · secret sweep clean (120 files, 7 .env values, 0 leaks) · pnpm e2e PASS 31.3s on testnet; P6-T1 DONE; blind judge 64/100 BLOCK at old snapshot (docs/x402/initData gaps)",
+  "next_up": "P6-T2 docs/README/JUDGE_GUIDE/LICENSE/ROADMAP/FEATURE-GUIDE/tour/go-live, P7-T1 video script + submission copy, P8-T1 fresh-clone verification + tag v1.0.0; reconcile P2-T2 tracker; consider initData HMAC validation",
   "blockers": [
     "Human-only: TELEGRAM_BOT_TOKEN from BotFather (Demo Mode covers judging meanwhile)",
     "Human-only: public HTTPS host for a live Mini App link (local run + guide provided)"

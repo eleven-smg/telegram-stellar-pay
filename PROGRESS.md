@@ -173,3 +173,11 @@ EOF
   attaches statusCode), added hardening tests (429 + health exempt, oversized body 413, malformed
   JSON 4xx, botToken simulate guard), seed summary selection/seedTxs persistence + secret-redaction
   test. Remaining: CI workflow, docs, secret sweep, .env.example check.
+
+## 2026-12-29T03:54:09Z — P6-T1 DONE (16/20)
+
+- **Task commit:** `55f3b42` `task(P6-T1): hardening tests (429/413/bot guard), seed summary fix, CI workflow, secret sweep, env docs`.
+- **Code/evidence:** rate limiter now returns real 429 `rate_limited` (`errorResponseBuilder` returns an Error with `statusCode`); `hardening.test.ts` 3/3 (429 + `/api/health` exempt, bot simulate 403 when token configured, 413 oversized body + malformed JSON 4xx with no internals); seed summary prefers persisted `meta.seedTxs` and `/api/demo/seed` already-seeded response is secret-redacted (`demo.test.ts` 7/7); `GET /api/registry/register` unchanged path returns `publicUser`.
+- **CI:** `.github/workflows/ci.yml` JS job (frozen pnpm install, typecheck, shared/server/web tests, web+server builds, secret sweep) + Ubuntu Rust `cargo test` job for `contracts/registry`. Windows local Rust linker config documented in D-013.
+- **Real command outputs (2026-12-29 ~03:50–03:53 UTC):** server **84/84** (10 files, 56.82 s), shared **31/31**, web **3/3**, `pnpm typecheck` exit 0, web build exit 0 (798.92 kB JS gzip 220.29 kB, 32.22 s), server build exit 0, `node scripts/secret-sweep.mjs` -> `SECRET SWEEP CLEAN: scanned 120 tracked files, 7 .env secret values, 0 leaks`. Full output in `docs/EVIDENCE.md` §12.
+- **P6-T2 in progress:** docs worker generating README/JUDGE_GUIDE/LICENSE/ROADMAP/FEATURE-GUIDE/tour/go-live/video script/submission copy; blind judge running on current snapshot.
