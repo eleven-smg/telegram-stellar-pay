@@ -134,7 +134,8 @@ export function registerCoreRoutes(app: FastifyInstance, ctx: AppContext): void 
         return record;
       });
 
-      return reply.status(201).send({ user, txHash, contractId, mode: config.registryMode, renamed: isRename });
+      const responseUser = publicUser(user);
+      return reply.status(201).send({ user: responseUser, txHash, contractId, mode: config.registryMode, renamed: isRename });
     } catch (err) {
       if (err instanceof HttpError) return sendError(reply, err);
       return sendError(reply, err);

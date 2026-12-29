@@ -302,7 +302,7 @@
         "P4-T3",
         "P3-T3"
       ],
-      "status": "in-progress",
+      "status": "done",
       "files": [
         "apps/web/src/pages/Register.tsx",
         "apps/web/src/pages/Judge.tsx",

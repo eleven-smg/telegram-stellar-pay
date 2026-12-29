@@ -1,11 +1,11 @@
 {
   "current_version": "v0.3",
   "current_phase": "P4",
-  "current_task": "P4-T4: Registration, Judge Mode, demo chat panel",
+  "current_task": "P5-T1: End-to-end testnet script + bug bash",
   "last_commit": "49713aa",
-  "updated_at": "2026-12-29T06:30:00Z",
-  "test_status": "registry 25/25 · server 75/75 · shared 31/31 · workspace typecheck green · web build green; P4-T3 done (request memo fix, path links, Buffer polyfill, browser evidence); P4-T4 next",
-  "next_up": "P4-T4: Registration, Judge Mode, demo chat panel, then P5-T1 e2e testnet script, P5-T2, P6-T1/T2, P7-T1, P8-T1",
+  "updated_at": "2026-12-29T07:00:00Z",
+  "test_status": "registry 25/25 · server 75/75 · shared 31/31 · workspace typecheck green · web build green; P4-T3 done (request memo fix, path links, Buffer polyfill, browser evidence); P4-T4 done (chat bubble, bot guard, seed secrets, force option); P5-T1 next",
+  "next_up": "P5-T1 e2e testnet script + bug bash, then P5-T2 indexer, P6-T1 hardening/CI, P6-T2 docs, P7-T1 video script, P8-T1 fresh-clone verification",
   "blockers": [
     "Human-only: TELEGRAM_BOT_TOKEN from BotFather (Demo Mode covers judging meanwhile)",
     "Human-only: public HTTPS host for a live Mini App link (local run + guide provided)"
