@@ -182,3 +182,31 @@ Tests: `apps/server/src/__tests__/indexer.test.ts` 4/4 green (fixture Horizon pa
 mapped to activity, other asset/issuer/outgoing filtered, dedupe across repeated runs, page-2 new
 payments added, error capture + recovery, concurrent sync coalescing); full server suite **80/80**
 green.
+
+## 10. P5-T1 end-to-end testnet script (2026-12-29 03:17–03:18 UTC)
+
+Command run from repo root: `pnpm e2e` (`tsx scripts/e2e-testnet.ts`) against the live server on
+`http://localhost:8787` (contract registry mode, asset `TUSD` / `Test USDC (TUSD)`, registry
+contract `CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75`). Started
+`2026-12-29T03:17:39.304Z`, finished `2026-12-29T03:18:10.627Z`, total `31,321 ms`, `ok: true`.
+
+```text
+[PASS] health (1779 ms)
+[PASS] demo (55 ms)                      alreadySeeded:true (no fresh seed)
+[PASS] register (4099 ms)  @e2e_a86721fd  tx=a7085ec2ecc56dc72173e5ff4f8838dec09659e49f2976915cb089648114d53f  ledger=6498120
+[PASS] tip (5175 ms)       memo=e2e-tip-080881  tx=c47c935eaf696d824b5575ed4aad52c4f4269d8d3b8cc76efe79761c59a84bae  ledger=6498121
+[PASS] split (10097 ms)    token=bd1fmnv35  memo=split:bd1fmnv35  total=0.9 (0.3 each)
+        bob   tx=ebba3f9179efd57ba2472c71e466af6cc84e0672f4f2d8eb880a4f2f225c9ebd  ledger=6498122  (status stayed open)
+        carol tx=a7291e9b5c1349c7052161a502bf4d96781e858a8a21e8de55aeac473425f6b6  ledger=6498123  (settled 2026-12-29T03:18:00.504Z)
+[PASS] request (3935 ms)   token=va69r0has  memo=req:va69r0has  amount=0.4
+        tx=778d843122df174848db86da6202db8fd54f1f02403f733bfd7945d2b48a2be3  ledger=6498124  paidBy=alice  secondPay=409
+[PASS] x402 (6172 ms)      402 challenge nonce=e96f39587cf1474f  memo=x402:e96f39587cf1474f
+        tx=05acb89b9773cbcd031be9b376f63a01824e72a1c5b41d6d92b81b23b6e212b6  ledger=6498125
+        receipt=x4r_my84yzcm96ui7e  X-PAYMENT-RESPONSE success=true, insight sections=5, replay=409
+```
+
+Every hash above was fetched from Horizon testnet (`successful: true` + ledger + timestamp checked
+by the script before printing). The script prints a machine-readable JSON summary and exits non-zero
+on any failed assertion. A previous independent run at `03:13:08Z` also passed (`ok: true`, 31.393 s)
+with register tx `42aec29d...`, tip tx `36ca15f3...`, split token `ady17e472`, request token
+`q5upbbjw7`, x402 tx `3dbca66b...`.

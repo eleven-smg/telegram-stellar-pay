@@ -146,11 +146,30 @@ EOF
 - **Tests:** server **75/75** (7 files; added indexer-upgrade test plus request-memo test),
   shared 31/31, workspace `pnpm typecheck` exit 0 (fixed `packages/shared/src/crypto.ts`
   `BufferSource` by adding DOM lib to shared tsconfig), web build exit 0.
-- **Blind judge (fresh, read-only): 82/100 — PASS threshold met.** Gaps recorded for follow-up:
-  missing README.md / JUDGE_GUIDE.md / VIDEO_SCRIPT.md (advertised but not yet committed);
-  broken `pnpm e2e` target (package.json references missing scripts/e2e-testnet.ts); UI flows
-  browser-verified (P4-T3 committed with request memo fix, path-style deep links, Buffer polyfill;
-  P4-T4 complete: chat bubble fix, bot guard, seed secrets leak fix, force option honor); no live bot/hosted URL
-  (human-only: TELEGRAM_BOT_TOKEN, public HTTPS host); no CI workflow (.github/workflows/ci.yml absent);
-  test counts unverified from clean clone (75/75 depends on store.json seed state). Top fixes:
-  P5-T1 e2e testnet script, P5-T2 indexer, P6-T1 hardening/CI, P6-T2 docs.
+- **Blind judge (fresh, read-only, snapshot `eef4213`): 64/100 — BLOCK (<97).**
+  Working product 20/30 · Innovation 14/25 · Market fit 18/25 · Code quality 12/20.
+  Verified: real testnet txs, deployed registry contract, server 81/81 (at snapshot), shared 31/31,
+  web 3/3, builds/typecheck green. Gaps: missing README/JUDGE_GUIDE/LICENSE/CI/VIDEO_SCRIPT/ROADMAP/
+  FEATURE-GUIDE/tour; e2e script was uncommitted; remote 9 commits behind local; x402 is 402-style
+  (v1-style header, classic payment, not official x402 v2); Telegram initData HMAC not verified
+  server-side; wallet secret in localStorage; thin web test coverage; demo TUSD not official USDC.
+  Top fixes: ship docs/CI + push; working committed e2e; real Telegram bot + initData HMAC; x402
+  spec alignment or honest "402-style" branding; security + browser tests.
+
+## 2026-12-29T03:21Z — P5-T1 + P5-T2 done (15/20)
+
+- **P5-T1 DONE** (`scripts/e2e-testnet.ts`, commit with this entry): `pnpm e2e` passed live against
+  `http://localhost:8787` and Stellar testnet in 31.321 s (`ok: true`): register `@e2e_a86721fd`
+  tx `a7085ec2...` ledger 6498120; tip tx `c47c935e...` ledger 6498121; 3-way split token
+  `bd1fmnv35` bob tx `ebba3f91...` ledger 6498122 + carol tx `a7291e9b...` ledger 6498123 settled;
+  request token `va69r0has` tx `778d8431...` ledger 6498124 (second pay 409); x402 tx `05acb89b...`
+  ledger 6498125 receipt `x4r_my84yzcm96ui7e` replay 409. Full output in `docs/EVIDENCE.md` §10.
+- **P5-T2 DONE** (commit `eef4213`): `/api/indexer/status` + `POST /api/indexer/sync`, per-store
+  run coalescing, persisted cursor/last-result, fixture-page tests (`indexer.test.ts` 4/4), live
+  evidence: status 200 `{running:false,intervalMs:20000,lastIndexerAt:"2026-12-29T03:11:12.358Z",
+  lastIndexerError:null,indexerCursor:"2026-12-28T23:00:36Z",lastResult:{added:0,scanned:50,errors:0,
+  durationMs:706}}`; manual sync 200 `{ok:true,added:0,scanned:50,errors:[],durationMs:706}`.
+- **P6-T1 in progress:** fixed rate limiter returning 500 instead of 429 (errorResponseBuilder now
+  attaches statusCode), added hardening tests (429 + health exempt, oversized body 413, malformed
+  JSON 4xx, botToken simulate guard), seed summary selection/seedTxs persistence + secret-redaction
+  test. Remaining: CI workflow, docs, secret sweep, .env.example check.

@@ -1,11 +1,11 @@
 {
   "current_version": "v0.3",
-  "current_phase": "P4",
-  "current_task": "P5-T1: End-to-end testnet script + bug bash",
-  "last_commit": "69a7b25",
-  "updated_at": "2026-12-29T07:30:00Z",
-  "test_status": "registry 25/25 · server 75/75 · shared 31/31 · workspace typecheck green · web build green; P4-T3 done (request memo fix, path links, Buffer polyfill, browser evidence); P4-T4 done (chat bubble, bot guard, seed secrets, force option); P5-T1 in progress; P5-T2 indexer, P6-T1 hardening/CI, P6-T2 docs, P7-T1 video, P8-T1 fresh-clone next",
-  "next_up": "P5-T1 e2e testnet script + bug bash completed → P5-T2 indexer, P6-T1 hardening/CI, P6-T2 docs, P7-T1 video script, P8-T1 fresh-clone verification",
+  "current_phase": "P5",
+  "current_task": "P6-T1: Hardening: validation, rate limits, secret sweep, CI",
+  "last_commit": "eef4213",
+  "updated_at": "2026-12-29T03:21:08Z",
+  "test_status": "server 84/84 (after hardening + seed tests; 81/81 at blind judge snapshot) · shared 31/31 · web 3/3 · typecheck green · web build green · pnpm e2e PASS 31.3s on testnet; P4-T3/P4-T4/P5-T1/P5-T2 done; blind judge 64/100 BLOCK (docs/CI/x402/initData gaps)",
+  "next_up": "P6-T1 hardening + CI workflow, P6-T2 docs/README/JUDGE_GUIDE/LICENSE/go-live, P7-T1 video script + submission copy, P8-T1 fresh-clone verification + tag v1.0.0; reconcile P2-T2 tracker",
   "blockers": [
     "Human-only: TELEGRAM_BOT_TOKEN from BotFather (Demo Mode covers judging meanwhile)",
     "Human-only: public HTTPS host for a live Mini App link (local run + guide provided)"
