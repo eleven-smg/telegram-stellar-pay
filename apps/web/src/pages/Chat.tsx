@@ -269,10 +269,10 @@ function ChatInner({ config }: { config: WebConfig }): React.JSX.Element {
 }
 
 function Bubble({ message, onCommand }: { message: BotMessage; onCommand: (text: string) => void }): React.JSX.Element {
-  const out = message.kind === 'out';
+  const mine = message.kind === 'in';
   return (
-    <div className={cx('flex flex-col gap-1', out ? 'items-end' : 'items-start')}>
-      <div className={cx('bubble', out ? 'bubble-out' : 'bubble-in')}>
+    <div className={cx('flex flex-col gap-1', mine ? 'items-start' : 'items-end')}>
+      <div className={cx('bubble', mine ? 'bubble-in' : 'bubble-out')}>
         {stripMarkup(message.text)}
         {message.buttons && message.buttons.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -302,7 +302,7 @@ function Bubble({ message, onCommand }: { message: BotMessage; onCommand: (text:
         )}
       </div>
       <span className="px-1 text-[10px] text-[var(--tg-hint)]">
-        {out ? 'you' : message.fromName || message.fromUsername || 'bot'} · {timeAgo(message.createdAt)}
+        {mine ? message.fromName || message.fromUsername || 'you' : message.fromName || message.fromUsername || 'OrbitPay'} · {timeAgo(message.createdAt)}
       </span>
     </div>
   );
