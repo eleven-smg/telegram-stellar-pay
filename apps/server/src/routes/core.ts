@@ -53,7 +53,7 @@ export function registerCoreRoutes(app: FastifyInstance, ctx: AppContext): void 
       }
       const byAddress = findUserByAddress(snapshot, body.address);
       if (byAddress && byAddress.username === body.username) {
-        return reply.send({ user: byAddress, txHash: byAddress.txHash, contractId: byAddress.contractId, mode: config.registryMode, unchanged: true });
+        return reply.send({ user: publicUser(byAddress), txHash: byAddress.txHash, contractId: byAddress.contractId, mode: config.registryMode, unchanged: true });
       }
       const isRename = Boolean(byAddress);
 

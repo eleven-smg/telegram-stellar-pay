@@ -87,6 +87,81 @@ describe('Demo / Judge Mode endpoints', () => {
     const resp = await app.inject({ method: 'POST', url: '/api/demo/reset', body: {} });
     expect(resp.statusCode).toBe(403);
   });
+
+  it('POST /api/demo/seed returns the already-seeded summary without leaking demo secrets', async () => {
+    const alice = Keypair.random();
+    const bob = Keypair.random();
+    const carol = Keypair.random();
+    const { app, store } = await makeTestApp({
+      demoAccounts: { alice: alice.secret(), bob: bob.secret(), carol: carol.secret() },
+    });
+    const now = new Date().toISOString();
+    const user = (username: string, address: string, txHash: string) => ({
+      id: `usr_${username}`,
+      username,
+      address,
+      tgHash: null,
+      source: 'contract' as const,
+      contractId: null,
+      txHash,
+      createdAt: now,
+      updatedAt: now,
+    });
+    await store.mutate((db) => {
+      db.meta.seededAt = '2026-12-22T21:06:47.664Z';
+      db.meta.seedTxs = { fund_alice: 'f'.repeat(64) };
+      db.users.push(user('alice', alice.publicKey(), '1'.repeat(64)), user('bob', bob.publicKey(), '2'.repeat(64)), user('carol', carol.publicKey(), '3'.repeat(64)));
+      // An older unrelated tip plus the canonical seed tip ("coffee").
+      db.tips.push(
+        {
+          id: 'tip_old', fromAddress: bob.publicKey(), fromUsername: 'bob', toUsername: 'alice', toAddress: alice.publicKey(),
+          amount: '1', asset: 'TUSD', memo: 'later-user-tip', txHash: 'a'.repeat(64), createdAt: now, source: 'e2e',
+        },
+        {
+          id: 'tip_seed', fromAddress: alice.publicKey(), fromUsername: 'alice', toUsername: 'bob', toAddress: bob.publicKey(),
+          amount: '1.5', asset: 'TUSD', memo: 'coffee', txHash: 'b'.repeat(64), createdAt: now, source: 'seed',
+        },
+      );
+      db.splits.push({
+        id: 'spl_seed', token: 'seedtok', creatorUsername: 'alice', creatorAddress: alice.publicKey(), mode: 'equal',
+        total: '30', asset: 'TUSD', memo: null, status: 'settled', createdAt: now, settledAt: now, source: 'seed',
+        participants: [
+          { username: 'alice', address: alice.publicKey(), amount: '10', status: 'paid', txHash: null, paidAt: now },
+          { username: 'bob', address: bob.publicKey(), amount: '10', status: 'paid', txHash: 'c'.repeat(64), paidAt: now },
+          { username: 'carol', address: carol.publicKey(), amount: '10', status: 'paid', txHash: 'd'.repeat(64), paidAt: now },
+        ],
+      });
+      db.requests.push({
+        id: 'req_seed', token: 'reqtok', creatorUsername: 'bob', creatorAddress: bob.publicKey(), amount: '4.5', asset: 'TUSD',
+        memo: 'movie tickets', status: 'paid', paidByAddress: alice.publicKey(), paidByUsername: 'alice',
+        txHash: 'e'.repeat(64), createdAt: now, paidAt: now, source: 'seed',
+      });
+      db.x402.push({
+        id: 'x402_seed', resource: '/api/x402/insight', payer: alice.publicKey(), payTo: bob.publicKey(), amount: '0.05',
+        asset: 'TUSD', txHash: '9'.repeat(64), nonce: 'n1', createdAt: now,
+      });
+    });
+
+    const resp = await app.inject({ method: 'POST', url: '/api/demo/seed', body: {} });
+    expect(resp.statusCode).toBe(200);
+    const body = resp.json();
+    expect(body.alreadySeeded).toBe(true);
+    expect(body.accounts.map((a: { username: string }) => a.username)).toEqual(['alice', 'bob', 'carol']);
+    expect(body.txs).toMatchObject({
+      fund_alice: 'f'.repeat(64),
+      tip: 'b'.repeat(64),
+      split_bob: 'c'.repeat(64),
+      split_carol: 'd'.repeat(64),
+      request: 'e'.repeat(64),
+      x402: '9'.repeat(64),
+      register_alice: '1'.repeat(64),
+    });
+    const raw = resp.body;
+    for (const secret of [alice.secret(), bob.secret(), carol.secret()]) {
+      expect(raw).not.toContain(secret);
+    }
+    expect(raw).not.toContain('"secret"');
+  });
 });
 
 describe('Indexer reconciliation', () => {

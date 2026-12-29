@@ -5,4 +5,3 @@
 # unaffected (it never invokes a native linker). See DECISIONS.md D-013.
 [target.x86_64-pc-windows-gnu]
 linker = "rust-lld"
-rustflags = ["-C", "link-arg=-flavor", "-C", "link-arg=gnu-lld-cc"]

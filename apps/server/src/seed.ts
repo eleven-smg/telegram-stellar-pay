@@ -195,6 +195,7 @@ async function runSeed(ctx: AppContext, opts: { reset?: boolean; force?: boolean
   const seededAt = new Date(ctx.clock()).toISOString();
   await store.mutate((db) => {
     db.meta.seededAt = seededAt;
+    db.meta.seedTxs = { ...txs };
     db.botFeed.sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0));
   });
 
@@ -283,19 +284,27 @@ async function registerDemoUser(ctx: AppContext, username: string, secret: strin
 }
 
 function summaryFromDb(db: Db, alreadySeeded: boolean): SeedSummary {
-  const txs: Record<string, string> = {};
-  const tip = db.tips[0];
-  if (tip) txs.tip = tip.txHash;
-  const split = db.splits[0];
+  // Prefer the links persisted by the canonical seed run, then fall back to the newest matching
+  // records (the store may also contain later user-created tips/splits/requests).
+  const txs: Record<string, string> = { ...(db.meta.seedTxs ?? {}) };
+  const tip = db.tips.find((t) => t.memo === TIP_MEMO) ?? db.tips[db.tips.length - 1];
+  if (tip?.txHash) txs.tip = tip.txHash;
+
+  const split =
+    [...db.splits].reverse().find((s) => s.status === 'settled' && s.participants.length === 3 && s.creatorUsername === 'alice') ??
+    [...db.splits].reverse().find((s) => s.status === 'settled') ??
+    db.splits[db.splits.length - 1];
   if (split) {
-    const paid = split.participants.filter((p) => p.txHash);
-    if (paid[0]?.txHash) txs.split_bob = paid[0].txHash;
-    if (paid[1]?.txHash) txs.split_carol = paid[1].txHash;
+    const bobShare = split.participants.find((p) => p.username === 'bob' && p.txHash);
+    const carolShare = split.participants.find((p) => p.username === 'carol' && p.txHash);
+    if (bobShare?.txHash) txs.split_bob = bobShare.txHash;
+    if (carolShare?.txHash) txs.split_carol = carolShare.txHash;
   }
-  const req = db.requests[0];
+
+  const req = [...db.requests].reverse().find((r) => r.status === 'paid') ?? db.requests[db.requests.length - 1];
   if (req?.txHash) txs.request = req.txHash;
-  const x402 = db.x402[0];
-  if (x402) txs.x402 = x402.txHash;
+  const x402 = db.x402[db.x402.length - 1];
+  if (x402?.txHash) txs.x402 = x402.txHash;
   for (const u of db.users) if (u.txHash) txs[`register_${u.username}`] = u.txHash;
 
   return {

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, orbit/telegram-stellar-pay-v1]
+  pull_request:
+
+jobs:
+  js:
+    name: JS typecheck + tests + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm --filter @orbitpay/shared test
+      - run: pnpm --filter @orbitpay/server test
+      - run: pnpm --filter @orbitpay/web test
+      - run: pnpm --filter @orbitpay/web build
+      - run: pnpm --filter @orbitpay/server build
+      - run: node scripts/secret-sweep.mjs
+
+  contracts:
+    name: Soroban registry cargo test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --manifest-path contracts/registry/Cargo.toml

@@ -234,3 +234,29 @@ Command run from repo root: `npx tsx scripts/p4t4-evidence.ts` against the live 
   `source:"contract"`, `contractId`, `txHash`; response user has no internal `id`.
   `GET /api/registry/resolve/p4t4_1f3d7ac1` -> `found:true, source:"contract"`; activity row
   `act_my856szbzcmzg6` (`kind:"register"`, same txHash). Repeat POST -> `200 {unchanged:true}`.
+
+## 12. P6-T1 hardening, CI, secret sweep (2026-12-29 03:53 UTC)
+
+Commands run from repo root on Windows (Node 22, pnpm 11.15.0):
+
+- `pnpm --filter @orbitpay/server test` -> **84/84 passed**, 10 test files, 56.82 s.
+  Includes new `hardening.test.ts` (3 tests): 429 `rate_limited` after `RATE_LIMIT_MAX` with
+  `/api/health` exempt; `/api/bot/simulate` returns 403 when a bot token is configured; oversized
+  body returns 413 and malformed JSON returns 4xx without leaking internals. `demo.test.ts` now
+  7/7 with already-seeded `/api/demo/seed` secret redaction + persisted `seedTxs` summary selection.
+- `pnpm --filter @orbitpay/shared test` -> **31/31 passed** (2 files).
+- `pnpm --filter @orbitpay/web test` -> **3/3 passed** (1 file).
+- `pnpm typecheck` -> exit **0** (shared, server, web all Done).
+- `pnpm --filter @orbitpay/server build` -> exit **0** (`tsc -p tsconfig.json --noEmit`).
+- `pnpm --filter @orbitpay/web build` -> exit **0**; `dist/index.html` 0.64 kB,
+  `dist/assets/index-BaEGq_8C.css` 31.39 kB, `dist/assets/index-Cwa5CQQ1.js` 798.92 kB
+  (gzip 220.29 kB), built in 32.22 s (chunk-size warning only).
+- `node scripts/secret-sweep.mjs` -> `SECRET SWEEP CLEAN: scanned 120 tracked files, 7 .env
+  secret values, 0 leaks` (scans tracked + untracked non-ignored files; fails on any `.env`
+  SECRET/TOKEN value, Stellar `S...` 56-char seed, or private-key block).
+- CI workflow added at `.github/workflows/ci.yml`: JS job (pnpm install frozen, typecheck,
+  shared/server/web tests, web+server build, secret sweep) and Soroban job
+  (`cargo test --manifest-path contracts/registry/Cargo.toml`) on Ubuntu with Rust stable.
+  Local Windows `cargo test` is not the CI target; see DECISIONS D-013 for the Windows linker
+  configuration in `contracts/registry/.cargo/config.toml`.
+- `.env.example` now documents `APP_VERSION`, `DATA_DIR`, and `LOG_LEVEL` alongside existing vars.

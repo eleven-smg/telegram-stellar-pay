@@ -48,6 +48,8 @@ export interface Db {
     lastIndexerAt: string | null;
     indexerCursor: string | null;
     lastIndexerError: string | null;
+    /** Transaction links from the canonical seed run (fund/register/tip/split/request/x402). */
+    seedTxs?: Record<string, string> | null;
   };
 }
 
@@ -62,7 +64,7 @@ export function emptyDb(): Db {
     x402: [],
     nonces: [],
     botFeed: [],
-    meta: { seededAt: null, lastIndexerAt: null, indexerCursor: null, lastIndexerError: null },
+    meta: { seededAt: null, lastIndexerAt: null, indexerCursor: null, lastIndexerError: null, seedTxs: null },
   };
 }
 

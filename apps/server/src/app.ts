@@ -43,7 +43,14 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
       max: opts.config.rateLimitMax,
       timeWindow: '1 minute',
       allowList: (req) => req.url === '/api/health',
-      errorResponseBuilder: () => ({ error: 'Too many requests — slow down a little', code: 'rate_limited' }),
+      // @fastify/rate-limit throws the returned error; attach statusCode so the global error
+      // handler answers 429 (a plain object without statusCode would surface as a 500).
+      errorResponseBuilder: (_req, context) => {
+        const err = new Error('Too many requests — slow down a little') as Error & { statusCode: number; code: string };
+        err.statusCode = context.statusCode;
+        err.code = 'rate_limited';
+        return err;
+      },
     });
   }
 

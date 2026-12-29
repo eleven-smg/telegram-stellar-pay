@@ -17,6 +17,7 @@
     "seed": "tsx scripts/seed-demo.ts",
     "e2e": "tsx scripts/e2e-testnet.ts",
     "deploy:registry": "tsx scripts/deploy-registry.ts",
+    "secret-sweep": "node scripts/secret-sweep.mjs",
     "check": "pnpm typecheck && pnpm test"
   },
   "devDependencies": {
