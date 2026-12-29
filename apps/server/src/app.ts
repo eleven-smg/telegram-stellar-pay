@@ -12,6 +12,7 @@ import { registerPaymentRoutes } from './routes/payments';
 import { registerX402Routes } from './routes/x402';
 import { registerDemoRoutes } from './routes/demo';
 import { registerBotRoutes } from './routes/bot';
+import { registerIndexerRoutes } from './routes/indexer';
 
 export interface BuildAppOptions extends AppContext {
   logger?: boolean;
@@ -66,6 +67,7 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
   registerX402Routes(app, ctx);
   registerDemoRoutes(app, ctx);
   registerBotRoutes(app, ctx);
+  registerIndexerRoutes(app, ctx);
 
   app.get('/api', async () => ({
     name: 'OrbitPay — Telegram Stellar Pay API',

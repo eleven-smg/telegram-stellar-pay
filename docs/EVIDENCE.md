@@ -140,3 +140,45 @@ records the business payment, so `txHashSeen()` no longer treats `receive`/`inde
 activity rows as an already-recorded transaction; app flows upgrade the placeholder (see
 `apps/server/src/db.ts` `dropIndexerPlaceholders` and the regression test in
 `apps/server/src/__tests__/payments.test.ts`).
+
+## 8. P4-T3 live payment request + 3-way split (2026-12-28 23:00 UTC)
+
+Command run from repo root: `npx tsx scripts/p4t3-evidence.ts` (live server on `127.0.0.1:8787`,
+contract registry mode). Real output recorded at the time:
+
+- Payment request token `yxirxh1wl`: `GET /api/requests/yxirxh1wl` returned pay memo `req:yxirxh1wl`;
+  alice paid `0.4 TUSD` to bob with tx
+  `016273674c41e7cfb26b518c41d6f2ff0beaa5dc86723fe3ab18b3c257b64fdf`
+  (Horizon `successful: true`, ledger `6495033`, op asset `TUSD` amount `0.4000000`).
+  Second pay attempt returned HTTP `409`.
+- 3-way equal split token `2pb1rruwf` (total `0.9 TUSD`, 0.3 each; alice kept her own share):
+  - bob share tx `90e1291f1d3a8182428a9d516ac3ec52ba65cd4829af1e711a1c1305f733bfc9`
+    (Horizon successful, ledger `6495034`, memo `split:2pb1rruwf`, 0.3000000 TUSD bob → alice)
+  - carol share tx `3dfc17ed6c010e8c81cd942631f6593695f7d649e1554a543384bde3792a511b`
+    (Horizon successful, ledger `6495035`, memo `split:2pb1rruwf`, 0.3000000 TUSD carol → alice)
+  - split status became `settled`, `settledAt: 2026-12-28T23:00:39.015Z`.
+
+Browser verification (headless Edge via CDP against the rebuilt web bundle served on `:8787`):
+`#/home` showed `@alice` and balance `555.05`; `#/receive` rendered a 480px PNG QR data URL;
+`#/activity` listed 16 rows including tx `c88416ea...` and memo `p4t2-proof`; `#/tip/bob` showed
+`Tip @bob`; `#/pay/yxirxh1wl` showed Paid + tx link; `#/split/2pb1rruwf` showed Settled + bob/carol
+tx links; `#/send` rendered the form; zero console errors/exceptions. Screenshot:
+`docs/evidence-receive-page.png` (78,431 bytes, 750x438 PNG). Tests: server 76/76 at that commit
+(`request-memo`, `static`, `bot`, `demo`, `payments`, `registry`, `store`, `x402`), web router 3/3,
+web build + workspace typecheck exit 0.
+
+## 9. P5-T2 live indexer status + manual sync (2026-12-29 03:11 UTC)
+
+Against the live server on `127.0.0.1:8787` (real testnet store):
+`GET /api/indexer/status` -> `200`:
+
+```json
+{"running":false,"intervalMs":20000,"lastIndexerAt":"2026-12-29T03:10:49.483Z","lastIndexerError":null,"indexerCursor":"2026-12-28T23:00:36Z","lastResult":{"added":0,"scanned":50,"errors":0,"durationMs":1152,"finishedAt":"2026-12-29T03:10:49.483Z"}}
+```
+
+`POST /api/indexer/sync` -> `200`: `{"ok":true,"added":0,"scanned":50,"errors":[],"durationMs":706,"status":{"running":false,"intervalMs":20000,"lastIndexerAt":"2026-12-29T03:11:12.358Z","lastIndexerError":null,"indexerCursor":"2026-12-28T23:00:36Z","lastResult":{"added":0,"scanned":50,"errors":0,"durationMs":706,"finishedAt":"2026-12-29T03:11:12.358Z"}}}`
+
+Tests: `apps/server/src/__tests__/indexer.test.ts` 4/4 green (fixture Horizon pages: incoming TUSD
+mapped to activity, other asset/issuer/outgoing filtered, dedupe across repeated runs, page-2 new
+payments added, error capture + recovery, concurrent sync coalescing); full server suite **80/80**
+green.
