@@ -4,11 +4,26 @@ on:
   push:
     branches: [main, orbit/telegram-stellar-pay-v1]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
+  # Independent JS job: typecheck, workspace tests, web build, server build, secret sweep.
+  # Node 20 is intentionally not in the matrix: package.json declares engines.node >=22.11.
   js:
-    name: JS typecheck + tests + build
+    name: JS (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -16,7 +31,7 @@ jobs:
           version: 11.15.0
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
@@ -27,10 +42,15 @@ jobs:
       - run: pnpm --filter @orbitpay/server build
       - run: node scripts/secret-sweep.mjs
 
+  # Independent Rust job: a failure here does not hide the JS results (and vice versa).
   contracts:
-    name: Soroban registry cargo test
+    name: Rust registry contract tests
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test --manifest-path contracts/registry/Cargo.toml
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: contracts/registry -> target
+      - run: cargo test --lib --manifest-path contracts/registry/Cargo.toml

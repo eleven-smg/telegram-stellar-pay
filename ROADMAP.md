@@ -1,0 +1,205 @@
+# OrbitPay — Product Vision, Roadmap and Completion Audit
+
+**Project:** OrbitPay — Telegram Stellar Pay
+**Repo:** <https://github.com/eleven-smg/telegram-stellar-pay> (branch `orbit/telegram-stellar-pay-v1`)
+**Roadmap last audited:** 2026-12-29 (local Windows machine, Node v24.18.0, pnpm 11.15.0,
+rustc/cargo 1.100.1; P2-T2 changes — server hardening/CORS allowlist, Telegram initData HMAC
+validation, web lib tests, Vite dev proxy — are committed in `c18721c`; trackers in `11fd959`;
+CI workflow in `55f3b42`; docs edits remain uncommitted and the branch is ahead of `origin`, so
+the remote is stale).
+
+Status meanings:
+
+- **DONE** — the artifact exists and the verification command/observation was actually run and
+  recorded.
+- **PARTIAL** — part of the step exists/works, but at least one required check or artifact is
+  missing or not reproducible on this host.
+- **NOT DONE** — the artifact/step does not exist or has not been executed.
+- **BROKEN** — a command/control that should work fails, with a documented workaround.
+
+---
+
+## 1. Product vision
+
+**OrbitPay is a non-custodial Stellar wallet and social payments layer that lives inside
+Telegram.** A `@username` is the address. `/tip`, `/split` and `/pay` work in chat; the Mini App
+handles signing, balances, receipts and username registration against a Soroban registry on
+**Stellar testnet**. Agents can pay for chat-native services over an HTTP 402 flow where every
+receipt is backed by a real testnet transaction hash.
+
+**This is a testnet hackathon build, not a production wallet.** The demo asset is a repo-issued
+test token labelled **"Test USDC (TUSD)"** (symbol `TUSD`), not Circle USDC. No real funds are
+involved.
+
+### Final acceptance criteria (what a judge must be able to run, see and independently verify)
+
+| # | Criterion | Status | Evidence |
+|---|---|---|---|
+| A1 | Fresh clone can install, configure testnet, build and start the app on `:8787` | **PARTIAL** | Commands and scripts exist and were run on the original build machine; a **clean-clone** run (`git clone` -> `pnpm install` -> `pnpm setup` -> `pnpm build` -> `pnpm start`) has **not** been executed and recorded. |
+| A2 | Judge Mode seeds/returns real Stellar testnet transactions (registration, tip, settled 3-way split, paid request, x402 purchase) with explorer links | **DONE** | Canonical seed txs in `docs/EVIDENCE.md` §4; live already-seeded response in 31 ms and contract registration in §11; P5-T1 e2e run in §10. Fresh seed is slow (not directly timed in EVIDENCE). |
+| A3 | Core flows (register, tip, split, request, x402) execute against real testnet and verify on Horizon | **DONE** | `docs/EVIDENCE.md` §4, §7, §8, §10, §11; server tests 90/90; `pnpm e2e` recorded `ok: true` in 31,321 ms (§10). |
+| A4 | Mini App pages render and work in a real browser | **PARTIAL** | `docs/EVIDENCE.md` §8 browser-verified `#/home`, `#/receive`, `#/activity`, `#/tip/bob`, `#/pay/yxirxh1wl`, `#/split/2pb1rruwf`, `#/send` with zero console errors; real headless-Edge screenshots in `docs/assets/` (2026-12-29) additionally render `#/judge`, `#/chat`, `#/register` and `#/settings` (10 routes captured, interactive verification still 7 routes). |
+| A5 | JS tests, typecheck, builds and secret sweep pass | **DONE** | 2026-12-29 local run: server 90/90 (12 files), shared 31/31 (2 files), web 12/12 (2 files), typecheck PASS, web build PASS (799.06 kB JS / 220.24 kB gzip), server build PASS, `secret-sweep` clean (132 tracked files, 7 `.env` secret values, 0 leaks); Vite `/api` proxy verified on an alternate dev port against `:8787`. |
+| A6 | Rust contract tests pass and CI runs both JS and Rust jobs | **PARTIAL** | 11 tests defined in `contracts/registry/src/test.rs`; `cargo test --lib` passes 11/11 locally on Windows GNU (2026-12-29); earlier 11/11 pass 2026-12-22 recorded in `DECISIONS.md` D-013; plain `cargo test` (all targets) fails at the host-cdylib link step on Windows (BROKEN on this host); `.github/workflows/ci.yml` is committed locally (`55f3b42`) but has **no GitHub Actions run URL** yet. |
+| A7 | All required documentation deliverables exist and match the shipped build | **DONE** | `README.md`, `JUDGE_GUIDE.md`, `LICENSE`, `docs/FEATURE-GUIDE.md`, `docs/tour/onboarding.html`, `ROADMAP.md`, `SUBMISSION.md`, `docs/GO_LIVE.md`, `docs/VIDEO_SCRIPT.md`, `docs/SUBMISSION_COPY.md` all written/updated 2026-12-29; links updated in README/JUDGE_GUIDE/SUBMISSION. |
+| A8 | Repository pushed, public, CI green, submission form submitted | **NOT DONE** | Branch is ahead of `origin/orbit/telegram-stellar-pay-v1` (local commits not pushed by this pass); no CI run; no hackathon portal submission; no release tag. Human/lead steps. |
+| A9 | Live Telegram bot, public HTTPS hosted demo, and demo video exist | **NOT DONE** | No `TELEGRAM_BOT_TOKEN`, no hosted URL, no video file. `docs/GO_LIVE.md` and `docs/VIDEO_SCRIPT.md` provide the human runbooks. |
+| A10 | Production-hardening items (secure key storage, official x402 v2 alignment, real USDC, security audit) | **NOT DONE** | Explicitly listed in Phase 6; not claimed as shipped. |
+| A11 | Server-side Telegram initData HMAC validation on Mini App registration when a bot token is configured | **DONE** | `apps/server/src/telegram-auth.ts`, `apps/server/src/routes/core.ts`; `telegram-auth.test.ts` 3/3 (server 90/90); frontend attaches `X-Telegram-Init-Data` (`apps/web/src/lib/api.ts`); Demo Mode (no bot token) intentionally does not require initData. |
+
+**Audit conclusion (2026-12-29):** the local testnet product, JS test suite, and documentation
+deliverables are complete and verified as described above. Telegram initData HMAC validation is
+implemented and tested for Mini App registration when `TELEGRAM_BOT_TOKEN` is configured, CORS is
+restricted to an allowlist, and the Vite dev proxy is present and verified. The submission is
+**not complete**: clean-clone verification, CI run, push/public repo, hosted HTTPS deployment, live
+Telegram bot, demo video, and hackathon portal submission remain NOT DONE; all-target Rust tests
+are not passing on this Windows host (`cargo test --lib` passes 11/11); secure key storage,
+official x402 v2 alignment, real USDC support and an independent security audit are NOT DONE.
+
+---
+
+## 2. Roadmap (numbered phases and steps)
+
+Every step has an owner artifact and a verification command or observation.
+
+### Phase 0 — Product definition and scope lock
+
+| Step | Owner artifact | Verification command / observation | Status |
+|---|---|---|---|
+| 0.1 Vision, users, architecture, data model, scope lock | `MAP.md` | File exists; scope frozen note in `PROGRESS.md` 2026-12-20 | DONE |
+| 0.2 Decisions and deferred backlog separated | `DECISIONS.md` (D-001..D-014), `BACKLOG.md` | Files exist; post-v1 items listed in BACKLOG | DONE |
+| 0.3 Living roadmap + completion audit | `ROADMAP.md` (this file) | Re-read against repository on 2026-12-29; statuses above | DONE |
+
+### Phase 1 — Monorepo, shared core, testnet setup, registry contract
+
+| Step | Owner artifact | Verification command / observation | Status |
+|---|---|---|---|
+| 1.1 pnpm workspace skeleton (server, web, shared, contracts) | `pnpm-workspace.yaml`, `package.json`, `apps/*`, `packages/shared`, `contracts/registry` | `pnpm typecheck` -> PASS (2026-12-29) | DONE |
+| 1.2 Shared money/split/validate/crypto/format/links/types | `packages/shared/src/*`, `packages/shared/src/__tests__/*` | `pnpm --filter @orbitpay/shared test` -> 2 files, 31/31 passed | DONE |
+| 1.3 Demo asset clearly labelled "Test USDC (TUSD)" (TUSD), not Circle USDC | `apps/server/src/env.ts`, `apps/web/src/**`, `.env.example`, `README.md`, `deployment.json` | `deployment.json` asset `{code:"TUSD", official:false, label:"Test USDC (TUSD)"}`; UI badges show label; env default `ASSET_MODE=demo` | DONE |
+| 1.4 Testnet setup script (keys, friendbot, TUSD issuance, SAC, trustlines, deployment.json) | `scripts/setup-testnet.ts`, `deployment.json`, `docs/EVIDENCE.md` §1–2 | Recorded real testnet txs in `deployment.json` / EVIDENCE; idempotency re-issuance tx `56632493...` | DONE |
+| 1.5 Soroban username registry contract built, deployed, verified | `contracts/registry/src/lib.rs`, `scripts/deploy-registry.ts`, `docs/EVIDENCE.md` §3 | Contract `CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75`, deploy tx `57bbe844...`, WASM sha256 `3f24ce96...`, `resolve_name` verified | DONE |
+| 1.6 Registry contract unit tests (11 tests) passing | `contracts/registry/src/test.rs`, `contracts/registry/.cargo/config.toml` | 11 `#[test]` functions defined; `cargo test --lib` passes 11/11 locally on Windows GNU (2026-12-29); earlier 11/11 pass 2026-12-22 in `DECISIONS.md` D-013; plain `cargo test` (all targets) fails at host-cdylib link step on Windows (`rust-lld: too many exported symbols` / MinGW `export ordinal too large`); CI job committed but not run yet | PARTIAL |
+
+### Phase 2 — Server API, bot, indexer, Judge Mode, hardening
+
+| Step | Owner artifact | Verification command / observation | Status |
+|---|---|---|---|
+| 2.1 Core routes: health, config, registry register/resolve/entries, users, wallet, faucet, activity | `apps/server/src/routes/core.ts`, `apps/server/src/__tests__/registry.test.ts` | Server test suite 90/90; `/api/health` live 200 in EVIDENCE §7, §10 | DONE |
+| 2.2 Payments: tips, splits (equal + per-person), requests; Horizon verification, replay/pay-once guards | `apps/server/src/payments.ts`, `apps/server/src/routes/payments.ts`, `payments.test.ts`, `request-memo.test.ts` | Server tests 90/90; real tip/split/request txs in EVIDENCE §4, §7, §8, §10; second request pay 409 in §8/§10 | DONE |
+| 2.3 x402-style paid insight endpoint + offer + receipts + replay rejection | `apps/server/src/x402.ts`, `apps/server/src/routes/x402.ts`, `x402.test.ts` | Tests 8/8 in suite; live 402 -> X-PAYMENT -> 200 receipt + replay 409 in EVIDENCE §10 | DONE |
+| 2.4 Bot engine commands + grammY long-polling adapter + Demo Mode simulate/feed | `apps/server/src/bot/engine.ts`, `bot/telegram.ts`, `bot/demo.ts`, `routes/bot.ts`, `bot.test.ts` | `bot.test.ts` in 90/90 suite; live `/api/bot/feed` + `/help` simulate in EVIDENCE §11 | DONE |
+| 2.5 Live Telegram bot connected with BotFather token | `TELEGRAM_BOT_TOKEN`, `apps/server/src/bot/telegram.ts` | No token committed; not verified live. Runbook: `docs/GO_LIVE.md` | NOT DONE |
+| 2.6 Background indexer + status/sync endpoints + coalescing | `apps/server/src/indexer.ts`, `routes/indexer.ts`, `indexer.test.ts` | `indexer.test.ts` 4/4; live status + manual sync 200 in EVIDENCE §9 | DONE |
+| 2.7 Judge Mode status/seed/reset with secret redaction and persisted seed summary | `apps/server/src/routes/demo.ts`, `apps/server/src/seed.ts`, `demo.test.ts` | `demo.test.ts` 7/7; live status/seed 31 ms/already-seeded no secrets in EVIDENCE §11 | DONE |
+| 2.8 Hardening: rate-limit 429 + health exempt, body limit 413, malformed JSON 4xx, zod validation, bot-token simulate guard, CORS allowlist | `apps/server/src/app.ts`, `apps/server/src/__tests__/hardening.test.ts`, `schemas.ts` | `hardening.test.ts` 4/4 (includes CORS allowlist test); server 90/90; EVIDENCE §13 | DONE |
+| 2.9 Telegram initData HMAC validation server-side | `apps/server/src/telegram-auth.ts`, `apps/server/src/routes/core.ts`, `apps/server/src/__tests__/telegram-auth.test.ts`, `apps/web/src/lib/telegram.ts`, `apps/web/src/lib/api.ts` | `telegram-auth.test.ts` 3/3: valid signed payload accepted; tampered/expired/future/wrong-key rejected; registration with bot token requires header (401 `telegram_auth_failed` when missing/forged) and derives `tgHash` from verified user id. Enforced only when `TELEGRAM_BOT_TOKEN` is set; Demo Mode (no token) is intentionally unauthenticated | DONE (bot-token mode) |
+| 2.10 Public HTTPS deployment of API + built Mini App | Hosting config (none in repo), `.env` `PUBLIC_BASE_URL` | No hosted URL exists; local run verified on `:8787`; runbook `docs/GO_LIVE.md` | NOT DONE |
+
+### Phase 3 — Web Mini App
+
+| Step | Owner artifact | Verification command / observation | Status |
+|---|---|---|---|
+| 3.1 Shell, Telegram theme adapter, hash router, toasts, menu sheet | `apps/web/src/main.tsx`, `lib/router.tsx`, `styles.css`, `__tests__` | Web tests 12/12 (2 files: router 3 + lib 9 covering wallet store, Telegram adapter, API header, registration proofs); browser-verified header/tabs in EVIDENCE §8 | DONE |
+| 3.2 Non-custodial wallet create/import/export/new/disconnect in `localStorage` | `apps/web/src/lib/wallet.ts`, `state/AppContext.tsx`, `pages/Settings.tsx` | Typecheck/build PASS; UI in source; browser verification for Home balance in EVIDENCE §8 | DONE (demo-only; see 6.2) |
+| 3.3 Pages: Home, Send, Receive, Activity, Tip, Split, Pay/Request, Register, Chat, Judge, Settings | `apps/web/src/pages/*` | Web build PASS; 7 routes browser-verified in EVIDENCE §8; other pages code/API-verified | DONE |
+| 3.4 Receive QR generation + evidence files | `apps/web/src/pages/Receive.tsx`, `docs/evidence-receive-qr.svg`, `docs/evidence-receive-qr.png`, `docs/evidence-receive-page.png` | Evidence files exist; EVIDENCE §8: 480 px PNG QR data URL rendered; screenshot 750x438 | DONE |
+| 3.5 Browser verification of every UI screen (Judge Mode, Demo chat, Register, Settings included) | `docs/EVIDENCE.md` §8, `docs/assets/` | Interactive browser verification recorded for 7 routes in §8; real headless-Edge screenshots (2026-12-29) also captured Judge/Chat/Register/Settings and 6 other routes in `docs/assets/` (10 routes total) | PARTIAL |
+| 3.6 Browser E2E test suite (e.g. Playwright) | No E2E browser test dependency in `package.json` | 12 web unit tests exist (router + lib); no Playwright/Cypress suite; browser checks were manual CDP scripts recorded in EVIDENCE | NOT DONE |
+| 3.7 Funded-wallet top-up control reachable | `apps/web/src/components/FundCard.tsx` | Component has a `Top up` state but pages only render the card while unfunded; dead control documented in FEATURE-GUIDE §19 | NOT DONE (low priority) |
+| 3.8 `pnpm dev` Vite `/api` proxy | `apps/web/vite.config.ts` | Proxy configured: `/api` -> `http://127.0.0.1:8787` (or `VITE_API_TARGET`). Verified 2026-12-29: a Vite dev server on an alternate port proxied `/api/config` to the live API on `:8787` (200 JSON). `pnpm build && pnpm start` on `:8787` remains the recommended judging path | DONE |
+
+### Phase 4 — Packaging, tests, CI/release, clean clone
+
+| Step | Owner artifact | Verification command / observation | Status |
+|---|---|---|---|
+| 4.1 Root scripts and engine/package-manager pin | `package.json` | Scripts `dev`, `build`, `start`, `setup`, `seed`, `e2e`, `deploy:registry`, `test`, `typecheck`, `secret-sweep`, `check`; `engines.node >=22.11`; `packageManager pnpm@11.15.0` | DONE |
+| 4.2 Environment documentation and defaults | `.env.example`, `apps/server/src/env.ts`, `README.md`, `docs/FEATURE-GUIDE.md` §18 | Variables listed match `.env.example`; `APP_VERSION`, `DATA_DIR`, `LOG_LEVEL` documented | DONE |
+| 4.3 JS tests (server/shared/web) | `apps/server/src/__tests__/*`, `packages/shared/src/__tests__/*`, `apps/web/src/__tests__/*` | 2026-12-29: server 90/90 (12 files), shared 31/31 (2 files), web 12/12 (2 files) — 133 JS tests; includes `telegram-auth.test.ts`, `hardening.test.ts` CORS test, `lib.test.ts` | DONE |
+| 4.4 Typecheck and builds | workspace `tsconfig.json`, `apps/web/vite.config.ts` | `pnpm typecheck` PASS; `pnpm --filter @orbitpay/web build` PASS (799.06 kB JS / 220.24 kB gzip); `pnpm --filter @orbitpay/server build` PASS | DONE |
+| 4.5 Secret sweep | `scripts/secret-sweep.mjs` | `pnpm secret-sweep` -> `SECRET SWEEP CLEAN: scanned 132 tracked files, 7 .env secret values, 0 leaks` | DONE |
+| 4.6 Live end-to-end testnet script | `scripts/e2e-testnet.ts` | Recorded live run 2026-12-29: `ok: true`, 31,321 ms, all flows + replay 409 — EVIDENCE §10. Requires live server + `.env` + testnet; not in CI | DONE (recorded run) |
+| 4.7 CI workflow with independent JS and Rust jobs | `.github/workflows/ci.yml` | Committed locally (`55f3b42`; branch not pushed to `origin`). Jobs: `js` (Node 22/24 matrix, frozen install, typecheck, tests, builds, secret sweep) and `contracts` (`cargo test --lib` on ubuntu-latest). **No GitHub Actions run URL exists yet** | PARTIAL |
+| 4.8 Release tag / GitHub release | Git tags | `git tag --list` is empty | NOT DONE |
+| 4.9 Clean-clone verification (fresh clone -> install -> setup -> build -> start -> Judge Mode -> verify tx) | This roadmap / `docs/EVIDENCE.md` (no clean-clone log) | Not performed in this docs pass; local store and `.env` already existed on build machine. `docs/GO_LIVE.md` covers fresh-host steps | NOT DONE |
+| 4.10 Windows GNU host Rust test link | `contracts/registry/.cargo/config.toml`, `DECISIONS.md` D-013 | `cargo test --lib` passes 11/11 locally; plain `cargo test --manifest-path contracts/registry/Cargo.toml` (all targets) fails at host-cdylib link step on this Windows GNU toolchain (`too many exported symbols`); Linux/macOS/CI is the target | BROKEN (all-targets host-only; `cargo test --lib` passes 11/11; workaround: `cargo test --lib` / Linux / CI) |
+
+### Phase 5 — Documentation and submission
+
+| Step | Owner artifact | Verification command / observation | Status |
+|---|---|---|---|
+| 5.1 README (pitch, what works, quickstart, env, architecture, testnet IDs, docs links) | `README.md` | Updated 2026-12-29 with links to all new docs; no stale "not present" notes | DONE |
+| 5.2 Judge Guide (fastest check, local run, click-by-click, demo vs live, timing, tests, troubleshooting) | `JUDGE_GUIDE.md` | Written 2026-12-29; commands/routes/ports match repo; limitations describe conditional initData HMAC validation, localStorage demo custody, x402 v2 scope; updated test counts (90/12/31) and Vite proxy | DONE |
+| 5.3 License | `LICENSE` | MIT License, Copyright (c) 2026 OrbitPay contributors | DONE |
+| 5.4 Canonical evidence log | `docs/EVIDENCE.md` | Real testnet IDs/txs/Horizon checks/browser notes, §1–§12 (not edited by this pass) | DONE |
+| 5.5 Feature guide (every shipped feature, click paths, defaults, limits, dead controls, honest limitations) | `docs/FEATURE-GUIDE.md` | Written 2026-12-29 from shipped source and verified tests/EVIDENCE | DONE |
+| 5.6 Guided tour (single self-contained HTML, real screenshot + numbered callouts, Back/Next + arrow keys, Judge Mode walkthrough, no side effects) | `docs/tour/onboarding.html` | Written 2026-12-29; embeds `docs/evidence-receive-page.png` as base64; no external requests; Judge Mode has no screenshot and says so | DONE |
+| 5.7 Living roadmap and completion audit | `ROADMAP.md` (this file) | Written 2026-12-29; every step has artifact + verification + status | DONE |
+| 5.8 Submission checklist and self-assessment | `SUBMISSION.md` | Updated 2026-12-29; repo link `https://github.com/eleven-smg/telegram-stellar-pay` branch `orbit/telegram-stellar-pay-v1`; honest TODO items | DONE |
+| 5.9 Go-live runbook (BotFather, hosting, HTTPS, env, verification, security, rollback) | `docs/GO_LIVE.md` | Written 2026-12-29; human steps clearly marked; no invented deployment URLs | DONE |
+| 5.10 Demo video script (2–3 min shot list, verified vs to-record) | `docs/VIDEO_SCRIPT.md` | Written 2026-12-29; clearly marked NOT RECORDED | DONE (script) |
+| 5.11 Submission copy blocks (no invented deployment URLs/prizes) | `docs/SUBMISSION_COPY.md` | Written 2026-12-29; copy blocks for forms/README blurbs; honest limitations included | DONE |
+| 5.12 Demo video recorded | Video file (not in repo) | No video file exists; recording is a human step using `docs/VIDEO_SCRIPT.md` | NOT DONE |
+| 5.13 Branch pushed and GitHub repo confirmed public | Git remote `origin` | Local branch `orbit/telegram-stellar-pay-v1` is ahead of `origin` by local commits (code/tests/CI/trackers committed in `c18721c`, `11fd959`, `55f3b42`; docs edits uncommitted); push + public visibility are lead/human steps; remote is stale | NOT DONE |
+| 5.14 Hackathon portal submission form completed | Submission portal (external) | Not performed; use `docs/SUBMISSION_COPY.md` and `SUBMISSION.md` | NOT DONE |
+
+### Phase 6 — Post-v1 / honest future items
+
+| Step | Owner artifact | Verification command / observation | Status |
+|---|---|---|---|
+| 6.1 Telegram initData HMAC validation on Mini App registration (bot-token mode) | `apps/server/src/telegram-auth.ts`, `apps/server/src/routes/core.ts`, `apps/server/src/__tests__/telegram-auth.test.ts`, `apps/web/src/lib/api.ts` | DONE 2026-12-29: HMAC-SHA256 WebAppData verification, 24 h max age/5 min future skew, verified user id -> `tgHash`, 401 `telegram_auth_failed`; 3 tests pass; frontend sends `X-Telegram-Init-Data`. Demo Mode without a bot token intentionally does not require initData | DONE (bot-token mode) |
+| 6.1b Extend initData/session authentication to any future identity-sensitive endpoint beyond registration | `apps/server/src/**` | Not needed for current endpoints (other Mini App actions are wallet-signature/on-chain verified); add tests if new endpoints trust Telegram identity | NOT DONE (future) |
+| 6.2 Passkey/WebAuthn smart wallet or encrypted keystore replacing plaintext `localStorage` secret | `apps/web/src/lib/wallet.ts`, `BACKLOG.md` | Not implemented; secret stored in `localStorage` (`orbitpay:secret:v1`) for demo | NOT DONE |
+| 6.3 Official Stellar x402 v2 alignment / public facilitator compatibility | `apps/server/src/x402.ts`, `DECISIONS.md` D-008 | Current flow is 402-style x402 v1 HTTP wire shape with in-process verifier; not official v2 | NOT DONE |
+| 6.4 Public HTTPS deployment + live Telegram bot + Mini App menu button | `docs/GO_LIVE.md`, hosting/BotFather (human) | No hosted URL, no `TELEGRAM_BOT_TOKEN`, no BotFather setup | NOT DONE |
+| 6.5 Real USDC support (`ASSET_MODE=official`, Circle testnet USDC faucet/trustlines; mainnet later) | `apps/server/src/env.ts`, `.env.example`, `docs/GO_LIVE.md` | Only a config switch exists; not verified with Circle USDC; mainnet out of scope | NOT DONE |
+| 6.6 Independent security audit / penetration review | External audit (none) | No audit performed; code is a hackathon testnet demo | NOT DONE |
+| 6.7 Web E2E browser test suite in CI | `package.json`, `apps/web/**` | 12 web unit tests (router + lib); no Playwright/Cypress suite | NOT DONE |
+| 6.8 SQLite (or other durable DB) store migration | `apps/server/src/store.ts`, `BACKLOG.md` | JSON file store with atomic writes is used; fine for demo volume | NOT DONE (deferred) |
+| 6.9 Telegram inline-mode group tips, subscriptions, SEP-24 ramp, etc. | `BACKLOG.md` | Deliberately deferred post-v1 | NOT DONE |
+| 6.10 CI green run URL and release tag after push | `.github/workflows/ci.yml`, GitHub Actions | Workflow committed (`55f3b42`); pending push to `origin` and first run | NOT DONE |
+
+---
+
+## 3. Known defects and workarounds (do not hide)
+
+| Defect | Owner artifact | Evidence | Workaround / next action |
+|---|---|---|---|
+| Windows GNU `cargo test` link failure (all targets) | `contracts/registry/.cargo/config.toml` | `rust-lld: error: too many exported symbols (got 84090, max 65535)` / MinGW `export ordinal too large`; `cargo test --lib` passes 11/11 locally | Run `cargo test --lib` locally, or run all-target contract tests on Linux/macOS or GitHub Actions `ubuntu-latest`; 11/11 passed earlier 2026-12-22 (D-013) |
+| FundCard `Top up` state unreachable | `apps/web/src/components/FundCard.tsx`, pages | Card only rendered when `!balance.funded` | Future UI change: render FundCard for funded wallets on Home/Settings |
+| Demo Mode has no Telegram authentication | `apps/server/src/routes/core.ts`, `apps/server/src/telegram-auth.ts` | initData HMAC is enforced only when `TELEGRAM_BOT_TOKEN` is configured; Demo Mode (no token) accepts client tgHash/tgId by design for local judging | Live deployment sets `TELEGRAM_BOT_TOKEN` so registration requires verified initData; keep Demo Mode local/private |
+| Raw `G…` Send not recorded in activity | `apps/web/src/pages/Send.tsx` | `recorded = false` for raw address path | Documented in UI and guide; future: indexer picks up incoming payment for known users only |
+| Split UI only creates equal splits | `apps/web/src/pages/Split.tsx` | `mode: 'equal'` hardcoded | Use bot `/split 30 40 30 ...` for per-person amounts; future form |
+| No request cancel endpoint/UI | `apps/server/src/routes/payments.ts`, `apps/web/src/pages/Pay.tsx` | No cancel route; UI only displays status | Future feature; not claimed |
+
+---
+
+## 4. Resume/progress notes
+
+- **Completed evidence:** P2-T2 DONE (17/20) at commit `c18721c`, trackers committed at `11fd959`;
+  docs deliverables 5.1–5.11; JS tests 133/133 (server 90, shared 31, web 12), typecheck, builds
+  and secret sweep clean (132 files, 0 leaks); Vite dev proxy verified on an alternate port
+  against `:8787` (HTTP 200 JSON); Telegram initData HMAC validation tests 3/3; `cargo test --lib`
+  11/11 on Windows GNU; live e2e run (EVIDENCE §10); Judge Mode seed/status and contract
+  registration (EVIDENCE §11); indexer live status/sync (EVIDENCE §9); browser verification subset
+  (EVIDENCE §8).
+- **Current defects:** Windows GNU all-target Rust link failure (`cargo test --lib` passes 11/11);
+  FundCard Top up unreachable; Demo Mode has no Telegram authentication (initData validation is
+  bot-token-mode only); x402 not official v2; browser E2E suite absent; CI not run; clean-clone
+  not verified; remote `origin` is stale.
+- **Exact next actions (dependency order):**
+  1. Commit the docs edits (code/tests/CI/trackers already committed in `c18721c`, `11fd959`,
+     `55f3b42`) and push `orbit/telegram-stellar-pay-v1`.
+  2. Confirm the GitHub repo is public and capture the first Actions run URL; fix any CI failures.
+  3. Perform a clean-clone verification on a fresh directory/host using `docs/GO_LIVE.md` / README
+     commands and record the log in `docs/EVIDENCE.md` (or a new evidence file).
+  4. Deploy to an HTTPS host, set `PUBLIC_BASE_URL` + `TELEGRAM_BOT_TOKEN` + bot username, disable
+     `JUDGE_MODE`/`DEMO_MODE` for a public production-like instance, verify live bot + Mini App
+     (registration will require the Telegram initData header in this mode).
+  5. Record the demo video using `docs/VIDEO_SCRIPT.md`.
+  6. Submit using `docs/SUBMISSION_COPY.md` / `SUBMISSION.md`.
+  7. Post-v1: implement 6.2 secure key storage/passkey, 6.3 x402 v2 alignment, 6.5 real USDC
+     support, 6.6 security audit, 6.7 browser E2E suite.
+- **Decisions needed from user/lead:** hosting provider/domain; whether to keep Judge/Demo Mode
+  enabled on the public instance; whether to spend time on official Circle testnet USDC vs demo
+  TUSD; whether to add a full browser E2E suite before submission.

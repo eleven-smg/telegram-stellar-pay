@@ -290,3 +290,26 @@ Commands run from repo root on Windows (Node 22, pnpm 11.15.0):
   (0.21 s) on Windows GNU with `rust-lld`. Plain `cargo test` (all targets) fails on Windows at
   the host cdylib link step (`too many exported symbols (got 84090, max 65535)`); CI should run
   `cargo test --lib`.
+
+## 14. P6-T2 docs + P7-T1 assets (2026-12-29 05:22 UTC)
+
+- **Docs committed:** `README.md`, `JUDGE_GUIDE.md`, `LICENSE` (MIT), `ROADMAP.md`,
+  `SUBMISSION.md`, `docs/FEATURE-GUIDE.md`, `docs/GO_LIVE.md`, `docs/tour/onboarding.html`
+  (self-contained offline tour with embedded real Receive screenshot, Back/Next and arrow-key
+  navigation, no network calls/forms), and `.github/workflows/ci.yml` (Node 22/24 JS job; Rust job
+  now runs the locally verified `cargo test --lib`).
+- **Docs reconciled with committed P2-T2 fixes:** server **90/90** (12 files), web **12/12**
+  (2 files), shared **31/31** = 133 JS tests; Vite `/api` proxy verified 200 JSON; initData HMAC
+  validation documented as conditional on `TELEGRAM_BOT_TOKEN`; CORS allowlist; branch still
+  unpushed so remote is stale and has no CI run URL.
+- **P7-T1 assets populated:** `docs/assets/` contains 10 real browser screenshots captured with
+  headless Microsoft Edge (`--headless=new`, 1280x900, `--virtual-time-budget=6000`) against the
+  built app served on `http://127.0.0.1:8787` on 2026-12-29: `home.png`, `judge.png`,
+  `receive.png`, `activity.png`, `tip-bob.png`, `split.png`, `pay.png`, `chat.png`,
+  `register.png`, `settings.png`, plus `docs/assets/README.md` mapping each file to its hash route.
+  `docs/VIDEO_SCRIPT.md` (2:45 shot-by-shot script, marked **NOT RECORDED**) references the stills.
+- **Secret sweep:** `SECRET SWEEP CLEAN: scanned 143 tracked files, 7 .env secret values, 0 leaks`.
+- **Blind judge (fresh, read-only, local working tree): 72/100 BLOCK** (Working product 23/30,
+  Innovation 18/25, Market fit 17/25, Code quality 14/20). Remaining gaps: push/public remote + CI
+  run URL, true clean-clone run, hosted HTTPS Mini App + live BotFather bot, recorded video,
+  official x402 v2/Circle USDC/security audit, browser E2E suite.
