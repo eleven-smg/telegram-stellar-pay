@@ -260,3 +260,33 @@ Commands run from repo root on Windows (Node 22, pnpm 11.15.0):
   Local Windows `cargo test` is not the CI target; see DECISIONS D-013 for the Windows linker
   configuration in `contracts/registry/.cargo/config.toml`.
 - `.env.example` now documents `APP_VERSION`, `DATA_DIR`, and `LOG_LEVEL` alongside existing vars.
+
+## 13. P2-T2 tests + security hardening (2026-12-29 04:11 UTC)
+
+- **Server-side Telegram initData HMAC validation** added in `apps/server/src/telegram-auth.ts`
+  (`verifyTelegramInitData` + `signTelegramInitData` test helper): HMAC-SHA256 with
+  `HMAC("WebAppData", bot_token)`, sorted `key=value` data-check string, constant-time hash
+  compare, `auth_date` freshness (24 h max, rejects future >5 min), user JSON parse. When
+  `TELEGRAM_BOT_TOKEN` is configured, `POST /api/registry/register` requires the
+  `X-Telegram-Init-Data` header (401 `telegram_auth_failed` otherwise) and derives `tgHash` from
+  the verified Telegram user id. The web client sends `X-Telegram-Init-Data` automatically when
+  inside Telegram (`apps/web/src/lib/telegram.ts` + `api.ts`).
+- **CORS allowlist** (`apps/server/src/app.ts`): allows `PUBLIC_BASE_URL` plus local
+  `:5173`/`:8787` origins; unknown browser origins get no `Access-Control-Allow-Origin` header.
+  `X-Telegram-Init-Data` added to allowed headers. Tested in `hardening.test.ts` (4/4).
+- **Vite dev proxy fixed** (`apps/web/vite.config.ts`): `/api` proxies to
+  `http://127.0.0.1:8787` (override with `VITE_API_TARGET`). Live probe against Vite on
+  `127.0.0.1:5188`: `GET /api/config` -> `STATUS=200 CT=application/json; charset=utf-8`,
+  `NAME=Test USDC (TUSD) NETWORK=testnet REGISTRY=contract` (previously returned `index.html`).
+- **P2-T2 tests:** `apps/web/src/__tests__/lib.test.ts` covers wallet storage/import/clear,
+  Telegram adapter, API header injection, registration signatures, `buildPaymentTx` against
+  mocked Horizon (decoded XDR: sequence 12346, TUSD payment, amount `1.2500000`, memo, valid
+  ed25519 signature, hash match) and Horizon error mapping. `stellar-args.test.ts` covers
+  Soroban `register`/`rename` arg order and ScVal types. Web tests **12/12** (2 files).
+- **Server tests:** **90/90** (12 files, 23.24 s), including `telegram-auth.test.ts` 3/3,
+  `stellar-args.test.ts` 2/2, `hardening.test.ts` 4/4. Shared **31/31**.
+  `pnpm typecheck` exit 0.
+- **Soroban contract tests:** `cargo test --lib` in `contracts/registry` -> **11 passed; 0 failed**
+  (0.21 s) on Windows GNU with `rust-lld`. Plain `cargo test` (all targets) fails on Windows at
+  the host cdylib link step (`too many exported symbols (got 84090, max 65535)`); CI should run
+  `cargo test --lib`.

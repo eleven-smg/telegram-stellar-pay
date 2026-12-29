@@ -4,6 +4,7 @@ import { activityFor, findUserByAddress, findUserByName, upsertUser, addActivity
 import { publicConfig } from '../env';
 import { HttpError, badRequest, conflict, notFound, parseTgHash, publicKeyToHex, sendError, verifyBackendProof, verifyContractProof } from '../lib';
 import { faucetBody, parseBody, registerBody } from '../schemas';
+import { verifyTelegramInitData } from '../telegram-auth';
 import type { AppContext } from '../context';
 
 export function registerCoreRoutes(app: FastifyInstance, ctx: AppContext): void {
@@ -47,6 +48,24 @@ export function registerCoreRoutes(app: FastifyInstance, ctx: AppContext): void 
       const now = Date.now();
       const snapshot = await store.read();
 
+      // When a live Telegram bot token is configured, registration requires a
+      // server-verified Mini App initData payload and derives tgHash from its user id.
+      let verifiedTgId: string | number | undefined;
+      if (config.botToken) {
+        const rawInitData = req.headers['x-telegram-init-data'];
+        const initData = Array.isArray(rawInitData) ? rawInitData[0] ?? '' : rawInitData ?? '';
+        const verified = verifyTelegramInitData(initData, config.botToken, {
+          now: Math.floor(ctx.clock() / 1000),
+        });
+        if (!verified.ok) {
+          throw new HttpError(401, verified.reason ?? 'Telegram authentication failed', 'telegram_auth_failed');
+        }
+        if (!verified.user) {
+          throw new HttpError(401, 'Telegram user is missing from initData', 'telegram_auth_failed');
+        }
+        verifiedTgId = verified.user.id;
+      }
+
       const byName = findUserByName(snapshot, body.username);
       if (byName && byName.address !== body.address) {
         throw conflict(`@${body.username} is already taken`, { username: body.username });
@@ -57,10 +76,11 @@ export function registerCoreRoutes(app: FastifyInstance, ctx: AppContext): void 
       }
       const isRename = Boolean(byAddress);
 
-      // The Telegram handle for this wallet: supplied hash > hashed tg id > deterministic web hash.
+      // The Telegram handle for this wallet: verified initData user > supplied hash > hashed tg id > deterministic web hash.
       let tgHash = byAddress?.tgHash ?? body.tgHash ?? null;
       if (tgHash) tgHash = parseTgHash(tgHash);
       if (!tgHash && body.tgId !== undefined && body.tgId !== '') tgHash = await tgIdToHash(body.tgId);
+      if (config.botToken && verifiedTgId !== undefined) tgHash = await tgIdToHash(verifiedTgId);
       if (!tgHash) tgHash = await sha256Hex(`orbitpay:web:v1:${body.address}`);
       tgHash = parseTgHash(tgHash);
 

@@ -10,6 +10,7 @@ import type {
   X402Receipt,
 } from '@shared/types';
 import { encodeBase64 } from './bytes';
+import { getTelegramInitData } from './telegram';
 
 /**
  * Typed client for the OrbitPay HTTP API. The base URL is '' (same origin):
@@ -280,6 +281,8 @@ export function toApiError(status: number, data: unknown): ApiError {
 /** Raw fetch with JSON handling; throws ApiError on network failure. */
 export async function apiFetchRaw(path: string, opts: RequestOptions = {}): Promise<Response> {
   const headers: Record<string, string> = { Accept: 'application/json', ...(opts.headers ?? {}) };
+  const initData = getTelegramInitData();
+  if (initData) headers['X-Telegram-Init-Data'] = initData;
   const init: RequestInit = { method: opts.method ?? 'GET', headers, signal: opts.signal, cache: 'no-store' };
   if (opts.body !== undefined) {
     headers['Content-Type'] = 'application/json';

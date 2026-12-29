@@ -96,4 +96,18 @@ describe('Hardening: rate limits & bot guard (P6-T1)', () => {
     expect(bad.statusCode).toBeLessThan(500);
     expect(bad.body).not.toMatch(/at .*\.ts:\d+/);
   });
+
+  it('allows configured CORS origins and withholds the header for unknown origins', async () => {
+    const config = makeConfig({ rateLimitMax: 999 });
+    const store = new MemoryStore();
+    const chain = new FakeChain(config);
+    const app = await buildApp({ config, store, chain, clock: Date.now, logger: false, rateLimit: false, serveWeb: false });
+    const allowed = await app.inject({ method: 'GET', url: '/api/config', headers: { origin: 'http://localhost:5173' } });
+    expect(allowed.statusCode).toBe(200);
+    expect(allowed.headers['access-control-allow-origin']).toBe('http://localhost:5173');
+
+    const evil = await app.inject({ method: 'GET', url: '/api/config', headers: { origin: 'https://evil.example' } });
+    expect(evil.statusCode).toBe(200);
+    expect(evil.headers['access-control-allow-origin']).toBeUndefined();
+  });
 });

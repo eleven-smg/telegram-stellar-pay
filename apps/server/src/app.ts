@@ -31,10 +31,28 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
     trustProxy: true,
   });
 
+  const allowedOrigins = new Set<string>();
+  for (const candidate of [
+    opts.config.publicBaseUrl,
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+    'http://localhost:8787',
+    'http://127.0.0.1:8787',
+  ]) {
+    try {
+      allowedOrigins.add(new URL(candidate).origin);
+    } catch {
+      // ignore malformed publicBaseUrl
+    }
+  }
   await app.register(cors, {
-    origin: true,
+    origin: (origin, cb) => {
+      // Non-browser clients omit Origin; allow same-origin/dev origins only.
+      if (!origin || allowedOrigins.has(origin)) return cb(null, true);
+      cb(null, false);
+    },
     methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-PAYMENT'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-PAYMENT', 'X-Telegram-Init-Data'],
     exposedHeaders: ['X-PAYMENT-RESPONSE'],
   });
 

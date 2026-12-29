@@ -88,6 +88,12 @@ export function getTelegramUser(): TelegramUser | null {
   return getTelegram()?.initDataUnsafe?.user ?? null;
 }
 
+/** Raw signed Mini App initData string, or null outside Telegram. */
+export function getTelegramInitData(): string | null {
+  const initData = getTelegram()?.initData;
+  return initData && initData.trim() ? initData : null;
+}
+
 /** The Telegram start_param deep-link payload, or null. */
 export function getStartParam(): string | null {
   const param = getTelegram()?.initDataUnsafe?.start_param;

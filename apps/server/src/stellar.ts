@@ -244,20 +244,11 @@ export class StellarService implements Chain {
 
   /** Fee-sponsored registry write: the server submits, the contract verifies the user's signature. */
   async registryRegister(input: RegistryRegisterInput): Promise<{ txHash: string; contractId: string }> {
-    return this.invokeRegistry('register', [
-      xdr.ScVal.scvBytes(Buffer.from(input.pubkeyHex, 'hex')),
-      xdr.ScVal.scvBytes(Buffer.from(input.tgHashHex, 'hex')),
-      nativeToScVal(input.username, { type: 'string' }),
-      xdr.ScVal.scvBytes(Buffer.from(input.signatureHex, 'hex')),
-    ]);
+    return this.invokeRegistry('register', registryRegisterArgs(input));
   }
 
   async registryRename(input: RegistryRenameInput): Promise<{ txHash: string; contractId: string }> {
-    return this.invokeRegistry('rename', [
-      xdr.ScVal.scvBytes(Buffer.from(input.pubkeyHex, 'hex')),
-      nativeToScVal(input.newUsername, { type: 'string' }),
-      xdr.ScVal.scvBytes(Buffer.from(input.signatureHex, 'hex')),
-    ]);
+    return this.invokeRegistry('rename', registryRenameArgs(input));
   }
 
   private async invokeRegistry(fn: string, args: xdr.ScVal[]): Promise<{ txHash: string; contractId: string }> {
@@ -379,6 +370,31 @@ export class StellarService implements Chain {
 
 export function isTransactionLike(tx: unknown): tx is Transaction {
   return tx instanceof Transaction;
+}
+
+/**
+ * Soroban argument encoding for the registry contract:
+ * register(pubkey: BytesN<32>, tg_hash: BytesN<32>, username: String, signature: BytesN<64>)
+ */
+export function registryRegisterArgs(input: RegistryRegisterInput): xdr.ScVal[] {
+  return [
+    xdr.ScVal.scvBytes(Buffer.from(input.pubkeyHex, 'hex')),
+    xdr.ScVal.scvBytes(Buffer.from(input.tgHashHex, 'hex')),
+    nativeToScVal(input.username, { type: 'string' }),
+    xdr.ScVal.scvBytes(Buffer.from(input.signatureHex, 'hex')),
+  ];
+}
+
+/**
+ * Soroban argument encoding for the registry contract:
+ * rename(pubkey: BytesN<32>, new_username: String, signature: BytesN<64>)
+ */
+export function registryRenameArgs(input: RegistryRenameInput): xdr.ScVal[] {
+  return [
+    xdr.ScVal.scvBytes(Buffer.from(input.pubkeyHex, 'hex')),
+    nativeToScVal(input.newUsername, { type: 'string' }),
+    xdr.ScVal.scvBytes(Buffer.from(input.signatureHex, 'hex')),
+  ];
 }
 
 /** Build + sign a classic payment envelope client-side style (used by seeding and e2e scripts). */
