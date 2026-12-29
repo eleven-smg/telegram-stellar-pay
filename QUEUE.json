@@ -302,11 +302,14 @@
         "P4-T3",
         "P3-T3"
       ],
-      "status": "todo",
+      "status": "in-progress",
       "files": [
         "apps/web/src/pages/Register.tsx",
         "apps/web/src/pages/Judge.tsx",
-        "apps/server/src/routes/demo.ts"
+        "apps/server/src/routes/demo.ts",
+        "apps/server/src/routes/bot.ts",
+        "apps/server/src/seed.ts",
+        "apps/web/src/pages/Chat.tsx"
       ]
     },
     {
