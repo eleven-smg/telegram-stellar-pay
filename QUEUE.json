@@ -273,11 +273,18 @@
         "P4-T2",
         "P3-T2"
       ],
-      "status": "in-progress",
+      "status": "done",
       "files": [
         "apps/web/src/pages/Split.tsx",
         "apps/web/src/pages/Request.tsx",
-        "apps/web/src/pages/Tip.tsx"
+        "apps/web/src/pages/Tip.tsx",
+        "apps/server/src/__tests__/request-memo.test.ts",
+        "apps/server/src/__tests__/static.test.ts",
+        "apps/web/src/lib/router.tsx",
+        "apps/web/src/main.tsx",
+        "apps/web/src/polyfills.ts",
+        "scripts/p4t3-evidence.ts",
+        "docs/evidence-receive-page.png"
       ]
     },
     {
