@@ -111,14 +111,14 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
 - Server tests — **90/90** (12 files); shared — **31/31** (2 files); web — **12/12** (2 files);
   **133 JS tests** total.
 - Web build — PASS (799.06 kB JS / 220.24 kB gzip); server build — PASS.
-- `pnpm secret-sweep` — clean (132 tracked files, 7 `.env` secret values, 0 leaks).
+- `pnpm secret-sweep` — clean (143 tracked files, 7 `.env` secret values, 0 leaks).
 - Vite dev proxy — `/api` proxied to `127.0.0.1:8787`; verified 2026-12-29 on an alternate dev
   port against the live API.
 - `pnpm e2e` — recorded live run PASS (`ok: true`, 31,321 ms; requires live server + `.env` +
   testnet; not in CI).
 - `cargo test --lib --manifest-path contracts/registry/Cargo.toml` — PASS, 11/11 on Windows GNU
   (2026-12-29). Plain `cargo test` (all targets) currently fails at the Windows host-cdylib link
-  step. CI runs `cargo test` on `ubuntu-latest`; **no GitHub Actions run URL exists yet**.
+  step. CI runs `cargo test --lib` on `ubuntu-latest`; **no GitHub Actions run URL exists yet**.
 
 ### Links
 
@@ -128,6 +128,8 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
 - Evidence: [`docs/EVIDENCE.md`](EVIDENCE.md)
 - Feature Guide: [`docs/FEATURE-GUIDE.md`](FEATURE-GUIDE.md)
 - Guided tour: [`docs/tour/onboarding.html`](tour/onboarding.html)
+- Reference screenshots: [`docs/assets/README.md`](assets/README.md) (10 real headless-Edge
+  captures, 2026-12-29)
 - Roadmap: [`ROADMAP.md`](../ROADMAP.md)
 - Go-live runbook: [`docs/GO_LIVE.md`](GO_LIVE.md)
 - Video script: [`docs/VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md) (video **not recorded yet**)

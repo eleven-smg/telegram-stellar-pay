@@ -312,9 +312,9 @@ Telegram chat and local reset/seed controls.
 | `POST /api/demo/seed` when the store is already seeded | **31 ms**, `alreadySeeded: true` | `docs/EVIDENCE.md` section 11 (2026-12-29) |
 | Fresh `pnpm seed -- --reset` / Judge Mode seed on an unseeded store | **Slow** - submits multiple real testnet transactions (friendbot, registrations, tip, 2 split shares, request, x402) and waits for ledger inclusion; budget tens of seconds to a few minutes depending on testnet | Seed code `apps/server/src/seed.ts`; no hard timing claimed |
 | Page loads / balance / activity | Depend on Horizon testnet latency | - |
-| `pnpm --filter @orbitpay/server test` | ~19 s locally on Windows (12 files, 90 tests) | Local run 2026-12-29 |
-| `pnpm --filter @orbitpay/web test` | ~3 s (2 files, 12 tests) | Local run 2026-12-29 |
-| `pnpm --filter @orbitpay/shared test` | ~1.5 s (2 files, 31 tests) | Local run 2026-12-29 |
+| `pnpm --filter @orbitpay/server test` | ~90 s locally on Windows (12 files, 90 tests; parallel worker load can vary) | Local run 2026-12-29 |
+| `pnpm --filter @orbitpay/web test` | ~8 s (2 files, 12 tests) | Local run 2026-12-29 |
+| `pnpm --filter @orbitpay/shared test` | ~10 s (2 files, 31 tests) | Local run 2026-12-29 |
 | `pnpm --filter @orbitpay/web build` | ~7 s | Local run 2026-12-29 |
 | `pnpm e2e` against a live seeded server | **31,321 ms**, `ok: true` | `docs/EVIDENCE.md` section 10 (2026-12-29) |
 
@@ -345,7 +345,7 @@ lib tests, Vite dev proxy — are committed in `c18721c`, trackers in `11fd959`,
 - `pnpm --filter @orbitpay/shared test` - PASS, 2 files, **31/31 tests**.
 - `pnpm --filter @orbitpay/web build` - PASS (Vite 6.4.6, 336 modules; 799.06 kB JS / 220.24 kB
   gzip, 31.39 kB CSS / 6.57 kB gzip; chunk-size warning only).
-- `pnpm secret-sweep` - PASS, clean (132 tracked files scanned, 7 `.env` secret values, 0 leaks).
+- `pnpm secret-sweep` - PASS, clean (143 tracked files scanned, 7 `.env` secret values, 0 leaks).
 - `cargo test --lib --manifest-path contracts/registry/Cargo.toml` - PASS, 11/11 tests on this
   Windows GNU host (2026-12-29). Plain `cargo test` (all targets) is **not passing on this Windows
   GNU host**: linking the host cdylib fails (`rust-lld: error: too many exported symbols (got
@@ -379,7 +379,7 @@ No secrets are required by CI.
 | Seed fails with Horizon unreachable | Check internet access to `https://horizon-testnet.stellar.org`; testnet can be flaky. |
 | Seed says already seeded | The store already has `meta.seededAt`. Use `pnpm seed -- --reset` or click **Reset** in Judge Mode, or click **Seed demo transactions** to show existing txs. |
 | Balance / activity looks empty after Reset | Reset clears the local store; click **Seed demo transactions** again (real testnet txs) or import a funded key in Settings. |
-| `cargo test` link error on Windows GNU | Known host-cdylib PE export limit; run `cargo test --lib` (passes 11/11 locally) or run all-target `cargo test` on Linux/macOS or via CI. See `DECISIONS.md` D-013. |
+| `cargo test` link error on Windows GNU | Known host-cdylib PE export limit; run `cargo test --lib` (passes 11/11 locally); CI runs `cargo test --lib` on `ubuntu-latest`. See `DECISIONS.md` D-013. |
 | Demo asset looks like USDC | It is **Test USDC (TUSD)**, a repo-issued test token with no cash value, not Circle USDC. |
 
 ---
@@ -393,8 +393,9 @@ No secrets are required by CI.
 3. **Demo video:** record using [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md).
 4. **Optional official testnet USDC:** set `ASSET_MODE=official` and fund accounts via Circle's
    faucet (needs trustlines; not verified here).
-5. **Docs:** feature guide, guided tour, roadmap, go-live runbook and submission copy are
-   present: [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md),
+5. **Docs:** feature guide, guided tour, roadmap, go-live runbook, submission copy and reference
+   screenshots are present: [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md),
    [`docs/tour/onboarding.html`](docs/tour/onboarding.html), [`ROADMAP.md`](ROADMAP.md),
-   [`docs/GO_LIVE.md`](docs/GO_LIVE.md), [`docs/SUBMISSION_COPY.md`](docs/SUBMISSION_COPY.md).
+   [`docs/GO_LIVE.md`](docs/GO_LIVE.md), [`docs/SUBMISSION_COPY.md`](docs/SUBMISSION_COPY.md),
+   [`docs/assets/README.md`](docs/assets/README.md) (10 real headless-Edge captures, 2026-12-29).
    Open the tour by double-clicking the HTML file (no network needed).

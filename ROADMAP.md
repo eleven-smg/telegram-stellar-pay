@@ -5,8 +5,9 @@
 **Roadmap last audited:** 2026-12-29 (local Windows machine, Node v24.18.0, pnpm 11.15.0,
 rustc/cargo 1.100.1; P2-T2 changes — server hardening/CORS allowlist, Telegram initData HMAC
 validation, web lib tests, Vite dev proxy — are committed in `c18721c`; trackers in `11fd959`;
-CI workflow in `55f3b42`; docs edits remain uncommitted and the branch is ahead of `origin`, so
-the remote is stale).
+CI workflow in `55f3b42`; docs in `efff581`/`cb31757`; fresh-clone setup fix in `edef903`;
+deploy-registry fresh-clone fix in `b13dd27`; this reconciliation pass's docs edits are
+uncommitted and the branch is ahead of `origin` by 19 commits, so the remote is stale).
 
 Status meanings:
 
@@ -39,7 +40,7 @@ involved.
 | A2 | Judge Mode seeds/returns real Stellar testnet transactions (registration, tip, settled 3-way split, paid request, x402 purchase) with explorer links | **DONE** | Canonical seed txs in `docs/EVIDENCE.md` §4; live already-seeded response in 31 ms and contract registration in §11; P5-T1 e2e run in §10. Fresh seed is slow (not directly timed in EVIDENCE). |
 | A3 | Core flows (register, tip, split, request, x402) execute against real testnet and verify on Horizon | **DONE** | `docs/EVIDENCE.md` §4, §7, §8, §10, §11; server tests 90/90; `pnpm e2e` recorded `ok: true` in 31,321 ms (§10). |
 | A4 | Mini App pages render and work in a real browser | **PARTIAL** | `docs/EVIDENCE.md` §8 browser-verified `#/home`, `#/receive`, `#/activity`, `#/tip/bob`, `#/pay/yxirxh1wl`, `#/split/2pb1rruwf`, `#/send` with zero console errors; real headless-Edge screenshots in `docs/assets/` (2026-12-29) additionally render `#/judge`, `#/chat`, `#/register` and `#/settings` (10 routes captured, interactive verification still 7 routes). |
-| A5 | JS tests, typecheck, builds and secret sweep pass | **DONE** | 2026-12-29 local run: server 90/90 (12 files), shared 31/31 (2 files), web 12/12 (2 files), typecheck PASS, web build PASS (799.06 kB JS / 220.24 kB gzip), server build PASS, `secret-sweep` clean (132 tracked files, 7 `.env` secret values, 0 leaks); Vite `/api` proxy verified on an alternate dev port against `:8787`. |
+| A5 | JS tests, typecheck, builds and secret sweep pass | **DONE** | 2026-12-29 local run: server 90/90 (12 files), shared 31/31 (2 files), web 12/12 (2 files), typecheck PASS, web build PASS (799.06 kB JS / 220.24 kB gzip), server build PASS, `secret-sweep` clean (143 tracked files, 7 `.env` secret values, 0 leaks); Vite `/api` proxy verified on an alternate dev port against `:8787`. |
 | A6 | Rust contract tests pass and CI runs both JS and Rust jobs | **PARTIAL** | 11 tests defined in `contracts/registry/src/test.rs`; `cargo test --lib` passes 11/11 locally on Windows GNU (2026-12-29); earlier 11/11 pass 2026-12-22 recorded in `DECISIONS.md` D-013; plain `cargo test` (all targets) fails at the host-cdylib link step on Windows (BROKEN on this host); `.github/workflows/ci.yml` is committed locally (`55f3b42`) but has **no GitHub Actions run URL** yet. |
 | A7 | All required documentation deliverables exist and match the shipped build | **DONE** | `README.md`, `JUDGE_GUIDE.md`, `LICENSE`, `docs/FEATURE-GUIDE.md`, `docs/tour/onboarding.html`, `ROADMAP.md`, `SUBMISSION.md`, `docs/GO_LIVE.md`, `docs/VIDEO_SCRIPT.md`, `docs/SUBMISSION_COPY.md` all written/updated 2026-12-29; links updated in README/JUDGE_GUIDE/SUBMISSION. |
 | A8 | Repository pushed, public, CI green, submission form submitted | **NOT DONE** | Branch is ahead of `origin/orbit/telegram-stellar-pay-v1` (local commits not pushed by this pass); no CI run; no hackathon portal submission; no release tag. Human/lead steps. |
@@ -117,7 +118,7 @@ Every step has an owner artifact and a verification command or observation.
 | 4.2 Environment documentation and defaults | `.env.example`, `apps/server/src/env.ts`, `README.md`, `docs/FEATURE-GUIDE.md` §18 | Variables listed match `.env.example`; `APP_VERSION`, `DATA_DIR`, `LOG_LEVEL` documented | DONE |
 | 4.3 JS tests (server/shared/web) | `apps/server/src/__tests__/*`, `packages/shared/src/__tests__/*`, `apps/web/src/__tests__/*` | 2026-12-29: server 90/90 (12 files), shared 31/31 (2 files), web 12/12 (2 files) — 133 JS tests; includes `telegram-auth.test.ts`, `hardening.test.ts` CORS test, `lib.test.ts` | DONE |
 | 4.4 Typecheck and builds | workspace `tsconfig.json`, `apps/web/vite.config.ts` | `pnpm typecheck` PASS; `pnpm --filter @orbitpay/web build` PASS (799.06 kB JS / 220.24 kB gzip); `pnpm --filter @orbitpay/server build` PASS | DONE |
-| 4.5 Secret sweep | `scripts/secret-sweep.mjs` | `pnpm secret-sweep` -> `SECRET SWEEP CLEAN: scanned 132 tracked files, 7 .env secret values, 0 leaks` | DONE |
+| 4.5 Secret sweep | `scripts/secret-sweep.mjs` | `pnpm secret-sweep` -> `SECRET SWEEP CLEAN: scanned 143 tracked files, 7 .env secret values, 0 leaks` | DONE |
 | 4.6 Live end-to-end testnet script | `scripts/e2e-testnet.ts` | Recorded live run 2026-12-29: `ok: true`, 31,321 ms, all flows + replay 409 — EVIDENCE §10. Requires live server + `.env` + testnet; not in CI | DONE (recorded run) |
 | 4.7 CI workflow with independent JS and Rust jobs | `.github/workflows/ci.yml` | Committed locally (`55f3b42`; branch not pushed to `origin`). Jobs: `js` (Node 22/24 matrix, frozen install, typecheck, tests, builds, secret sweep) and `contracts` (`cargo test --lib` on ubuntu-latest). **No GitHub Actions run URL exists yet** | PARTIAL |
 | 4.8 Release tag / GitHub release | Git tags | `git tag --list` is empty | NOT DONE |
@@ -133,14 +134,14 @@ Every step has an owner artifact and a verification command or observation.
 | 5.3 License | `LICENSE` | MIT License, Copyright (c) 2026 OrbitPay contributors | DONE |
 | 5.4 Canonical evidence log | `docs/EVIDENCE.md` | Real testnet IDs/txs/Horizon checks/browser notes, §1–§12 (not edited by this pass) | DONE |
 | 5.5 Feature guide (every shipped feature, click paths, defaults, limits, dead controls, honest limitations) | `docs/FEATURE-GUIDE.md` | Written 2026-12-29 from shipped source and verified tests/EVIDENCE | DONE |
-| 5.6 Guided tour (single self-contained HTML, real screenshot + numbered callouts, Back/Next + arrow keys, Judge Mode walkthrough, no side effects) | `docs/tour/onboarding.html` | Written 2026-12-29; embeds `docs/evidence-receive-page.png` as base64; no external requests; Judge Mode has no screenshot and says so | DONE |
+| 5.6 Guided tour (single self-contained HTML, real screenshots + numbered callouts, Back/Next + arrow keys, Judge Mode walkthrough, no side effects) | `docs/tour/onboarding.html` | Updated 2026-12-29; embeds `docs/evidence-receive-page.png` and `docs/assets/judge.png` as base64; numbered callouts on visible controls; no external requests/fetch; Judge Mode step uses the real screenshot (below-fold card noted) | DONE |
 | 5.7 Living roadmap and completion audit | `ROADMAP.md` (this file) | Written 2026-12-29; every step has artifact + verification + status | DONE |
 | 5.8 Submission checklist and self-assessment | `SUBMISSION.md` | Updated 2026-12-29; repo link `https://github.com/eleven-smg/telegram-stellar-pay` branch `orbit/telegram-stellar-pay-v1`; honest TODO items | DONE |
 | 5.9 Go-live runbook (BotFather, hosting, HTTPS, env, verification, security, rollback) | `docs/GO_LIVE.md` | Written 2026-12-29; human steps clearly marked; no invented deployment URLs | DONE |
 | 5.10 Demo video script (2–3 min shot list, verified vs to-record) | `docs/VIDEO_SCRIPT.md` | Written 2026-12-29; clearly marked NOT RECORDED | DONE (script) |
 | 5.11 Submission copy blocks (no invented deployment URLs/prizes) | `docs/SUBMISSION_COPY.md` | Written 2026-12-29; copy blocks for forms/README blurbs; honest limitations included | DONE |
 | 5.12 Demo video recorded | Video file (not in repo) | No video file exists; recording is a human step using `docs/VIDEO_SCRIPT.md` | NOT DONE |
-| 5.13 Branch pushed and GitHub repo confirmed public | Git remote `origin` | Local branch `orbit/telegram-stellar-pay-v1` is ahead of `origin` by local commits (code/tests/CI/trackers committed in `c18721c`, `11fd959`, `55f3b42`; docs edits uncommitted); push + public visibility are lead/human steps; remote is stale | NOT DONE |
+| 5.13 Branch pushed and GitHub repo confirmed public | Git remote `origin` | Local branch `orbit/telegram-stellar-pay-v1` is ahead of `origin` by 19 local commits (code/tests/CI/trackers in `c18721c`, `11fd959`, `55f3b42`; docs/assets in `efff581`, `cb31757`; fresh-clone fixes in `edef903`, `b13dd27`; reconciliation edits uncommitted); push + public visibility are lead/human steps; remote is stale | NOT DONE |
 | 5.14 Hackathon portal submission form completed | Submission portal (external) | Not performed; use `docs/SUBMISSION_COPY.md` and `SUBMISSION.md` | NOT DONE |
 
 ### Phase 6 — Post-v1 / honest future items
@@ -177,19 +178,25 @@ Every step has an owner artifact and a verification command or observation.
 ## 4. Resume/progress notes
 
 - **Completed evidence:** P2-T2 DONE (17/20) at commit `c18721c`, trackers committed at `11fd959`;
-  docs deliverables 5.1–5.11; JS tests 133/133 (server 90, shared 31, web 12), typecheck, builds
-  and secret sweep clean (132 files, 0 leaks); Vite dev proxy verified on an alternate port
+  docs deliverables 5.1–5.11 committed in `efff581`/`cb31757` (plus fresh-clone fixes
+  `edef903`, `b13dd27`; with a reconciliation pass uncommitted: initData/CORS/proxy counts, 10
+  reference screenshots in `docs/assets/`, Judge Mode screenshot embedded in the tour); JS tests
+  133/133
+  (server 90, shared 31, web 12), typecheck,
+  builds and secret sweep clean (143 files, 0 leaks); Vite dev proxy verified on an alternate port
   against `:8787` (HTTP 200 JSON); Telegram initData HMAC validation tests 3/3; `cargo test --lib`
   11/11 on Windows GNU; live e2e run (EVIDENCE §10); Judge Mode seed/status and contract
-  registration (EVIDENCE §11); indexer live status/sync (EVIDENCE §9); browser verification subset
-  (EVIDENCE §8).
+  registration (EVIDENCE §11); indexer live status/sync (EVIDENCE §9); interactive browser
+  verification subset 7 routes (EVIDENCE §8) plus 10 headless-Edge reference screenshots
+  (`docs/assets/`).
 - **Current defects:** Windows GNU all-target Rust link failure (`cargo test --lib` passes 11/11);
   FundCard Top up unreachable; Demo Mode has no Telegram authentication (initData validation is
   bot-token-mode only); x402 not official v2; browser E2E suite absent; CI not run; clean-clone
   not verified; remote `origin` is stale.
 - **Exact next actions (dependency order):**
-  1. Commit the docs edits (code/tests/CI/trackers already committed in `c18721c`, `11fd959`,
-     `55f3b42`) and push `orbit/telegram-stellar-pay-v1`.
+  1. Commit the current reconciliation docs edits (code/tests/CI/trackers already committed in
+     `c18721c`, `11fd959`, `55f3b42`; docs/assets in `efff581`, `cb31757`; fresh-clone fixes in
+     `edef903`, `b13dd27`) and push `orbit/telegram-stellar-pay-v1`.
   2. Confirm the GitHub repo is public and capture the first Actions run URL; fix any CI failures.
   3. Perform a clean-clone verification on a fresh directory/host using `docs/GO_LIVE.md` / README
      commands and record the log in `docs/EVIDENCE.md` (or a new evidence file).

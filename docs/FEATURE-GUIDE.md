@@ -204,7 +204,8 @@ Telegram `start_param` deep links are decoded at startup and mapped onto the sam
   `PUBLIC_BASE_URL` / `TELEGRAM_BOT_USERNAME`.
 - Info card explains the asset is a demo asset with no cash value and shows the registered
   `@username` badge when present.
-- Evidence images: `docs/evidence-receive-page.png`, `docs/evidence-receive-qr.png`,
+- Evidence images: `docs/assets/receive.png` (headless-Edge capture, 2026-12-29, 1280x900),
+  `docs/evidence-receive-page.png`, `docs/evidence-receive-qr.png`,
   `docs/evidence-receive-qr.svg`.
 
 ---
@@ -635,9 +636,9 @@ limit is **200 KB**; errors return `{error, code, details?}`. CORS allows only t
 | `pnpm --filter @orbitpay/web test` | PASS — 2 files, 12/12 tests (router 3, lib 9) |
 | `pnpm --filter @orbitpay/web build` | PASS (Vite 6.4.6, 336 modules; 799.06 kB JS / 220.24 kB gzip; chunk-size warning only) |
 | `pnpm --filter @orbitpay/server build` | PASS (`tsc --noEmit`) |
-| `pnpm secret-sweep` | PASS — clean (132 tracked files scanned, 7 `.env` secret values, 0 leaks) |
+| `pnpm secret-sweep` | PASS — clean (143 tracked files scanned, 7 `.env` secret values, 0 leaks) |
 | Vite dev proxy | PASS — Vite dev server on an alternate port proxied `/api/config` to the live API on `:8787` (200 JSON), 2026-12-29 |
-| `cargo test --lib --manifest-path contracts/registry/Cargo.toml` | PASS — 11/11 tests on Windows GNU (2026-12-29); plain `cargo test` (all targets) FAILED locally at host-cdylib link step; CI runs `cargo test` on `ubuntu-latest`; earlier 11/11 pass 2026-12-22 recorded in `DECISIONS.md` D-013 |
+| `cargo test --lib --manifest-path contracts/registry/Cargo.toml` | PASS — 11/11 tests on Windows GNU (2026-12-29); plain `cargo test` (all targets) FAILED locally at host-cdylib link step; CI runs `cargo test --lib` on `ubuntu-latest`; earlier 11/11 pass 2026-12-22 recorded in `DECISIONS.md` D-013 |
 | `pnpm e2e` | Last recorded live run PASS (`ok: true`, 31,321 ms, `docs/EVIDENCE.md` §10); requires live server + `.env` + testnet; not in CI |
 | GitHub Actions CI run | Not run yet — no run URL exists |
 

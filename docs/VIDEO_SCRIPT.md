@@ -14,8 +14,9 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
   `#/split/2pb1rruwf`, `#/send`; zero console errors/exceptions).
 - **[EXPLORER-VERIFIED]** - the transaction hash was checked against Horizon testnet and recorded
   in `docs/EVIDENCE.md` with an explorer link.
-- **[CODE-VERIFIED]** - the feature exists in source and has API/test evidence, but no browser
-  screenshot is recorded yet; verify on screen while recording.
+- **[CODE-VERIFIED]** - the feature exists in source and has API/test evidence; `docs/EVIDENCE.md`
+  section 8 does not record an interactive browser run for it, though a real headless-Edge still
+  may exist in `docs/assets/` (see `docs/assets/README.md`). Verify on screen while recording.
 - **[TO BE RECORDED]** - this video shot has not been recorded yet.
 
 ## Before you hit record

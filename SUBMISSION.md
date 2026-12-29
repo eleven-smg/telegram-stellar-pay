@@ -79,7 +79,9 @@ transactions and takes longer. Full click-by-click steps are in [`JUDGE_GUIDE.md
 - [`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md) - every shipped feature, click paths, defaults,
   limits, disabled/dead controls and honest limitations.
 - [`docs/tour/onboarding.html`](docs/tour/onboarding.html) - offline guided tour (single
-  self-contained HTML file; real screenshot callouts, Back/Next + arrow keys, Judge Mode).
+  self-contained HTML file; real Receive + Judge Mode screenshot callouts, Back/Next + arrow keys).
+- [`docs/assets/README.md`](docs/assets/README.md) - 10 real headless-Edge reference screenshots
+  (home, judge, receive, activity, tip, split, pay, chat, register, settings; 2026-12-29).
 - [`ROADMAP.md`](ROADMAP.md) - product vision, acceptance criteria, numbered roadmap steps with
   owner artifact + verification + status, and known defects/workarounds.
 - [`docs/GO_LIVE.md`](docs/GO_LIVE.md) - go-live runbook for a public HTTPS testnet demo + live
@@ -119,7 +121,7 @@ transactions and takes longer. Full click-by-click steps are in [`JUDGE_GUIDE.md
 - **Local test counts** (2026-12-29; P2-T2 code/tests committed in `c18721c`, trackers in
   `11fd959`, CI in `55f3b42`; branch not pushed so remote is stale): server 90/90 (12 files), web
   12/12 (2 files), shared 31/31 (2 files) = **133 JS tests**, typecheck PASS, web build PASS
-  (799.06 kB JS / 220.24 kB gzip), secret sweep clean (132 tracked files, 7 `.env` secret values,
+  (799.06 kB JS / 220.24 kB gzip), secret sweep clean (143 tracked files, 7 `.env` secret values,
   0 leaks); `cargo test --lib` 11/11 on Windows GNU, while plain `cargo test` (all targets) fails
   at the Windows host-cdylib link step (see above); `pnpm e2e` last recorded PASS in
   `docs/EVIDENCE.md` section 10 (requires live server + `.env` + testnet, not in CI).

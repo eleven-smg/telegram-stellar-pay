@@ -122,7 +122,7 @@ still ahead of `origin` (remote is stale).
 | `pnpm --filter @orbitpay/web test` | PASS - 2 files, **12/12 tests** (router 3, lib 9) |
 | `pnpm --filter @orbitpay/shared test` | PASS - 2 files, **31/31 tests** |
 | `pnpm --filter @orbitpay/web build` | PASS - Vite 6.4.6, 336 modules, `dist/assets/index-*.js` 799.06 kB (gzip 220.24 kB), CSS 31.39 kB (gzip 6.57 kB); chunk-size warning only |
-| `pnpm secret-sweep` | PASS - clean (132 tracked files scanned, 7 `.env` secret values, 0 leaks) |
+| `pnpm secret-sweep` | PASS - clean (143 tracked files scanned, 7 `.env` secret values, 0 leaks) |
 | Vite dev proxy | PASS - Vite dev server on an alternate port proxied `/api/config` to the live API on `:8787` (HTTP 200 JSON), 2026-12-29 |
 | `cargo test --lib --manifest-path contracts/registry/Cargo.toml` | PASS - 11/11 tests on Windows GNU (2026-12-29); plain `cargo test` (all targets) fails at the host cdylib link step (see above); CI runs on `ubuntu-latest` |
 | `pnpm e2e` | Not re-run by this docs pass; recorded PASS in `docs/EVIDENCE.md` section 10 (requires a live server + `.env` + testnet) |
@@ -270,8 +270,11 @@ Later live evidence (all in `docs/EVIDENCE.md`):
 - **[`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)** - every shipped feature grouped by area:
   exact click paths/routes, defaults, limits, disabled/dead controls, and honest limitations.
 - **[`docs/tour/onboarding.html`](docs/tour/onboarding.html)** - offline guided tour (single
-  self-contained HTML file; open by double-click): real Receive screenshot with numbered callouts,
-  Back/Next + arrow keys, main user flow and Judge Mode walkthrough.
+  self-contained HTML file; open by double-click): real Receive and Judge Mode screenshots with
+  numbered callouts, Back/Next + arrow keys, main user flow and Judge Mode walkthrough.
+- **[`docs/assets/README.md`](docs/assets/README.md)** - 10 real headless-Edge reference
+  screenshots of the built app (home, judge, receive, activity, tip, split, pay, chat, register,
+  settings; captured 2026-12-29) and the route behind each image.
 - **[`ROADMAP.md`](ROADMAP.md)** - product vision, acceptance criteria and numbered roadmap steps
   with owner artifact, verification command/observation and DONE/PARTIAL/NOT DONE/BROKEN status.
 - **[`docs/GO_LIVE.md`](docs/GO_LIVE.md)** - human runbook for BotFather, HTTPS hosting,
