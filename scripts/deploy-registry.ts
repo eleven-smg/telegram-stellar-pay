@@ -39,10 +39,10 @@ const WASM_DIR = path.join(ROOT_DIR, 'contracts', 'registry', 'target', 'wasm32v
 function toolchainEnv(): NodeJS.ProcessEnv {
   const rustupHome = path.join(ROOT_DIR, '.toolchain', 'rustup');
   const cargoHome = path.join(ROOT_DIR, '.toolchain', 'cargo');
-  // Only use the repo-local toolchain when it actually exists (the original build machine).
-  // A fresh clone has no .toolchain folder, so use the normal system Rust toolchain instead
-  // of forcing cargo/rustup at non-existent directories.
-  if (!fs.existsSync(rustupHome) && !fs.existsSync(cargoHome)) {
+  // Only use the repo-local toolchain when its rustup home and cargo binaries actually exist
+  // (the original build machine). A fresh clone may contain partial cache folders such as
+  // `.toolchain/cargo/registry`; forcing CARGO_HOME there would make offline builds fail.
+  if (!fs.existsSync(rustupHome) || !fs.existsSync(path.join(cargoHome, 'bin'))) {
     return { ...process.env, CARGO_BUILD_JOBS: '1' };
   }
   return {
