@@ -1,18 +1,18 @@
-# PROGRESS
+﻿# PROGRESS
 
 Reverse-chronological log. One entry per completed task (Definition of Done).
 
-## 2026-12-20 — Phase 0 (P0-T1) ✅
+## 2026-12-20 â€” Phase 0 (P0-T1) âœ…
 - Repo created at `C:\Users\Devine\full-orbit\telegram-pay`, git initialised.
 - Wrote `MAP.md` (north star, users, architecture, data model, registry interface, primitives, demo
   script, scope lock, risks, Definition of Done).
-- Wrote `QUEUE.json` (18 tasks across P0–P8), `STATE.json`, `DECISIONS.md`, `BACKLOG.md`,
+- Wrote `QUEUE.json` (18 tasks across P0â€“P8), `STATE.json`, `DECISIONS.md`, `BACKLOG.md`,
   `SUBMISSION.md`, `PROGRESS.md`.
 - **Scope frozen.** New ideas go to `BACKLOG.md` only.
 - Environment probe: Node 24.18, pnpm 11.15, stellar CLI 30.1.0, Horizon testnet reachable (200),
   friendbot reachable (400 without address = expected), Rust toolchain syncing in background.
 
-## 2026-12-22 — Phase 1 complete (P1-T1, P1-T2, P1-T3) + P2-T1 shared core verified ✅
+## 2026-12-22 â€” Phase 1 complete (P1-T1, P1-T2, P1-T3) + P2-T1 shared core verified âœ…
 - **P1-T1 done.** Monorepo skeleton committed (`1f4d7ec`) and finished (`e593c33`): pnpm workspace,
   Fastify server (config/store/routes/bot/x402/seed/indexer), shared package (money/split/validate/
   crypto/format/links/types + 31 tests), Vite React web shell (lib layer: api/wallet/stellar/flows/
@@ -42,7 +42,7 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
   on-chain resolve_name check; root tsconfig.json so tsx scripts resolve @shared/*.
 - **P2-T1 verified done:** 31/31 shared tests green (money/split/validate rounding + edge cases).
 
-## 2026-12-22 — Phase 3 complete (P3-T1..T4) + Phase 4 web app built (P4-T1 done) ✅
+## 2026-12-22 â€” Phase 3 complete (P3-T1..T4) + Phase 4 web app built (P4-T1 done) âœ…
 - **Server route tests: 73/73 green** (`pnpm --filter @orbitpay/server test`), typecheck clean:
   - `registry.test.ts` (25): backend + contract registration modes, signature/timestamp/replay
     guards, strict schema, resolve fallback to contract, wallet, faucet, health/config secret sweep.
@@ -56,9 +56,9 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
     mutations, demo status/seed guards/reset, indexer dedupe (incoming once, outgoing ignored).
 - **Split semantics fixed:** in equal mode the creator's own share is *kept* (marked paid at
   creation, no self-payment tx) so the split can actually settle; the other participants pay real
-  testnet txs. Seed chat message corrected to match ("@bob + @carol paid 10 each · @alice kept her
+  testnet txs. Seed chat message corrected to match ("@bob + @carol paid 10 each Â· @alice kept her
   share"). Tests pin the new behaviour.
-- **P4 web app built** (sub-agent + review): Tailwind 4 Mini App shell — Telegram theme adapter,
+- **P4 web app built** (sub-agent + review): Tailwind 4 Mini App shell â€” Telegram theme adapter,
   hash router, non-custodial wallet context (localStorage keypair), 12 pages (Home, Send, Receive,
   Activity, Register, Tip, Split, Pay/Request, Chat+demo panel+x402 buyer, Judge, Settings), shared
   UI kit, QR receive, explorer links everywhere. `pnpm --filter @orbitpay/web typecheck` + `build`
@@ -68,7 +68,7 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
 
 ## 2026-12-25 ~14:30 UTC ? P4-T2 PARTIAL verification
 
-- **P4-T2 PARTIAL** ✅: Wallet home, Send, Receive code verified — Send page has send flow
+- **P4-T2 PARTIAL** âœ…: Wallet home, Send, Receive code verified â€” Send page has send flow
   with @username resolve + review + sign + submit (code verified), Receive page QR renders
   via qrcode library (library verified, actual browser render not verified from execute tool), 
   Activity row shows tx hashes with explorer links (code verified). Server verified live on :8787:
@@ -82,7 +82,7 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
   QR render verification requires actual browser/headless browser which is not available in execute 
   environment.
 
-- **P4-T3 in progress**: Tip, pay-request and split pages — Split page shows paid/unpaid + settles
+- **P4-T3 in progress**: Tip, pay-request and split pages â€” Split page shows paid/unpaid + settles
   (creator's own share "kept" at creation), Request page pays once via share link, Tip page has
   one-tip flow with username resolve. All 3 pages typecheck + build green.
 
@@ -108,7 +108,7 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
 - **P4-T2 PARTIAL**: Send/Receive code verified, but cannot verify real send/QR/activity on testnet 
   from execute tool environment (Horizon API timeouts, PowerShell quoting issues). Server on :8787 
   currently down.
-- **P4-T3 IN PROGRESS**: Tip, pay-request and split pages — Split page shows paid/unpaid + settles
+- **P4-T3 IN PROGRESS**: Tip, pay-request and split pages â€” Split page shows paid/unpaid + settles
   (creator's own share "kept" at creation), Request page pays once via share link, Tip page has
   one-tip flow with username resolve. All 3 pages typecheck + build green.
 - **P4-T4**: not yet started
@@ -119,9 +119,8 @@ Reverse-chronological log. One entry per completed task (Definition of Done).
 2. Public HTTPS host for live Mini App link
 
 **Current task count: 10/20 done (50%)**
-EOF
 
-## 2026-12-28T22:59:39Z — P4-T2 done — real testnet send + tip recorded (tx c88416ea)
+## 2026-12-28T22:59:39Z â€” P4-T2 done â€” real testnet send + tip recorded (tx c88416ea)
 
 - **Task commit:** `aab0286` `task(P4-T2): real testnet send+tip record fix, indexer placeholder upgrade, QR evidence (tx c88416ea)`.
 - **Real testnet tx:** `c88416ea2344f43a4b860a610aa3ce179bd70c25239601f39aefeef2bf246a20`
@@ -146,8 +145,8 @@ EOF
 - **Tests:** server **75/75** (7 files; added indexer-upgrade test plus request-memo test),
   shared 31/31, workspace `pnpm typecheck` exit 0 (fixed `packages/shared/src/crypto.ts`
   `BufferSource` by adding DOM lib to shared tsconfig), web build exit 0.
-- **Blind judge (fresh, read-only, snapshot `eef4213`): 64/100 — BLOCK (<97).**
-  Working product 20/30 · Innovation 14/25 · Market fit 18/25 · Code quality 12/20.
+- **Blind judge (fresh, read-only, snapshot `eef4213`): 64/100 â€” BLOCK (<97).**
+  Working product 20/30 Â· Innovation 14/25 Â· Market fit 18/25 Â· Code quality 12/20.
   Verified: real testnet txs, deployed registry contract, server 81/81 (at snapshot), shared 31/31,
   web 3/3, builds/typecheck green. Gaps: missing README/JUDGE_GUIDE/LICENSE/CI/VIDEO_SCRIPT/ROADMAP/
   FEATURE-GUIDE/tour; e2e script was uncommitted; remote 9 commits behind local; x402 is 402-style
@@ -156,14 +155,14 @@ EOF
   Top fixes: ship docs/CI + push; working committed e2e; real Telegram bot + initData HMAC; x402
   spec alignment or honest "402-style" branding; security + browser tests.
 
-## 2026-12-29T03:21Z — P5-T1 + P5-T2 done (15/20)
+## 2026-12-29T03:21Z â€” P5-T1 + P5-T2 done (15/20)
 
 - **P5-T1 DONE** (`scripts/e2e-testnet.ts`, commit with this entry): `pnpm e2e` passed live against
   `http://localhost:8787` and Stellar testnet in 31.321 s (`ok: true`): register `@e2e_a86721fd`
   tx `a7085ec2...` ledger 6498120; tip tx `c47c935e...` ledger 6498121; 3-way split token
   `bd1fmnv35` bob tx `ebba3f91...` ledger 6498122 + carol tx `a7291e9b...` ledger 6498123 settled;
   request token `va69r0has` tx `778d8431...` ledger 6498124 (second pay 409); x402 tx `05acb89b...`
-  ledger 6498125 receipt `x4r_my84yzcm96ui7e` replay 409. Full output in `docs/EVIDENCE.md` §10.
+  ledger 6498125 receipt `x4r_my84yzcm96ui7e` replay 409. Full output in `docs/EVIDENCE.md` Â§10.
 - **P5-T2 DONE** (commit `eef4213`): `/api/indexer/status` + `POST /api/indexer/sync`, per-store
   run coalescing, persisted cursor/last-result, fixture-page tests (`indexer.test.ts` 4/4), live
   evidence: status 200 `{running:false,intervalMs:20000,lastIndexerAt:"2026-12-29T03:11:12.358Z",
@@ -174,10 +173,17 @@ EOF
   JSON 4xx, botToken simulate guard), seed summary selection/seedTxs persistence + secret-redaction
   test. Remaining: CI workflow, docs, secret sweep, .env.example check.
 
-## 2026-12-29T03:54:09Z — P6-T1 DONE (16/20)
+## 2026-12-29T03:54:09Z â€” P6-T1 DONE (16/20)
 
 - **Task commit:** `55f3b42` `task(P6-T1): hardening tests (429/413/bot guard), seed summary fix, CI workflow, secret sweep, env docs`.
 - **Code/evidence:** rate limiter now returns real 429 `rate_limited` (`errorResponseBuilder` returns an Error with `statusCode`); `hardening.test.ts` 3/3 (429 + `/api/health` exempt, bot simulate 403 when token configured, 413 oversized body + malformed JSON 4xx with no internals); seed summary prefers persisted `meta.seedTxs` and `/api/demo/seed` already-seeded response is secret-redacted (`demo.test.ts` 7/7); `GET /api/registry/register` unchanged path returns `publicUser`.
 - **CI:** `.github/workflows/ci.yml` JS job (frozen pnpm install, typecheck, shared/server/web tests, web+server builds, secret sweep) + Ubuntu Rust `cargo test` job for `contracts/registry`. Windows local Rust linker config documented in D-013.
-- **Real command outputs (2026-12-29 ~03:50–03:53 UTC):** server **84/84** (10 files, 56.82 s), shared **31/31**, web **3/3**, `pnpm typecheck` exit 0, web build exit 0 (798.92 kB JS gzip 220.29 kB, 32.22 s), server build exit 0, `node scripts/secret-sweep.mjs` -> `SECRET SWEEP CLEAN: scanned 120 tracked files, 7 .env secret values, 0 leaks`. Full output in `docs/EVIDENCE.md` §12.
+- **Real command outputs (2026-12-29 ~03:50â€“03:53 UTC):** server **84/84** (10 files, 56.82 s), shared **31/31**, web **3/3**, `pnpm typecheck` exit 0, web build exit 0 (798.92 kB JS gzip 220.29 kB, 32.22 s), server build exit 0, `node scripts/secret-sweep.mjs` -> `SECRET SWEEP CLEAN: scanned 120 tracked files, 7 .env secret values, 0 leaks`. Full output in `docs/EVIDENCE.md` Â§12.
 - **P6-T2 in progress:** docs worker generating README/JUDGE_GUIDE/LICENSE/ROADMAP/FEATURE-GUIDE/tour/go-live/video script/submission copy; blind judge running on current snapshot.
+
+## 2026-12-29T04:14:07Z â€” P2-T2 DONE (17/20) + blind judge re-audit
+
+- **Task commit:** `c18721c` `task(P2-T2): tx-building/signature/registry-arg tests; server-side Telegram initData HMAC, CORS allowlist, Vite dev proxy`.
+- **P2-T2 evidence:** web tests **12/12** (2 files) incl. mocked-Horizon `buildPaymentTx` decoded XDR (sequence, TUSD payment, amount, memo, ed25519 signature, hash), wallet storage, Telegram adapter/API header, registration signatures, Horizon error mapping; server `stellar-args.test.ts` 2/2 for Soroban `register`/`rename` arg order + ScVal types. Server **90/90** (12 files), shared **31/31**, typecheck exit 0, `cargo test --lib` **11/11**, Vite `/api` proxy live 200 JSON. Full output in `docs/EVIDENCE.md` Â§13.
+- **Blind judge (fresh, read-only): remote `origin` = 62/100 BLOCK; local-if-pushed = 72/100 BLOCK** (PASS only 97â€“100). Subscores remote: Working product 20/30, Innovation 15/25, Market fit 17/25, Code quality 10/20. Local-if-pushed: 23/30, 17/25, 19/25, 13/20. Real gaps recorded: remote 13 commits behind local (judges see no README/JUDGE_GUIDE/LICENSE/CI); no hosted HTTPS demo/live bot/video; x402 is custom v1-style not official v2; wallet secret in localStorage; CI never ran; thin web tests (now improved to 12); CORS `origin:true` (now allowlisted); `pnpm dev` Vite proxy gap (now fixed); missing FEATURE-GUIDE/tour (worker generating); initData HMAC missing (now implemented + tested); stray `EOF` in PROGRESS; TUSD not official USDC (honest).
+- **Next:** finish P6-T2 docs/tour, P7-T1 assets, P8-T1 fresh clone + tag, try push to origin.

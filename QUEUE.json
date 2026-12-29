@@ -1,6 +1,6 @@
 {
   "project": "OrbitPay — Telegram Stellar Pay",
-  "updated_at": "2026-12-29T03:54:09Z",
+  "updated_at": "2026-12-29T04:14:07Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -129,11 +129,14 @@
         "P2-T1",
         "P1-T3"
       ],
-      "status": "todo",
+      "status": "done",
       "files": [
-        "packages/shared/src/stellar.ts",
-        "packages/shared/src/registry.ts",
-        "packages/shared/src/auth.ts"
+        "packages/shared/src/crypto.ts",
+        "apps/web/src/lib/stellar.ts",
+        "apps/web/src/lib/register.ts",
+        "apps/web/src/__tests__/lib.test.ts",
+        "apps/server/src/stellar.ts",
+        "apps/server/src/__tests__/stellar-args.test.ts"
       ]
     },
     {
