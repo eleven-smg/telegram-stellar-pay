@@ -53,7 +53,7 @@ const DISTRIBUTOR_BALANCE = '1000000';
 async function main(): Promise<void> {
   banner('OrbitPay testnet setup (TUSD demo asset)');
   const env = loadEnvFile();
-  const existing = readDeployment();
+  const previous = readDeployment();
 
   // ---------------------------------------------------------------- 1. keypairs
   banner('1/6 Key pairs');
@@ -79,6 +79,12 @@ async function main(): Promise<void> {
     }
     secrets[role] = secret;
   }
+
+  // A fresh clone has no .env, so new keypairs are generated even though the committed
+  // deployment.json describes the original 2026-12-22 deployment. Only reuse the old SAC,
+  // txs and registry when the issuer public key matches this run; otherwise start clean.
+  const sameDeployment = previous?.asset.issuer === publics.issuer;
+  const existing = sameDeployment ? previous : null;
 
   // ---------------------------------------------------------------- 2. friendbot funding
   banner('2/6 Friendbot funding');
@@ -129,7 +135,8 @@ async function main(): Promise<void> {
 
   // ---------------------------------------------------------------- 4. SAC
   banner('4/6 Stellar Asset Contract for TUSD');
-  let sac = existing?.asset.sac ?? env.ASSET_SAC ?? null;
+  const envSacMatchesIssuer = env.ASSET_ISSUER === publics.issuer;
+  let sac = existing?.asset.sac ?? (envSacMatchesIssuer ? env.ASSET_SAC : null) ?? null;
   if (!sac) {
     log('  deploying SAC via stellar CLI (this can take a minute)…');
     const output = stellarCli(
