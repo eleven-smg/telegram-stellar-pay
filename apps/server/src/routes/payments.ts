@@ -130,9 +130,10 @@ export function registerPaymentRoutes(app: FastifyInstance, ctx: AppContext): vo
       const request = db.requests.find((r) => r.token === req.params.token || r.id === req.params.token);
       if (!request) return reply.status(404).send({ error: 'Payment request not found', code: 'not_found' });
       const creator = findUserByName(db, request.creatorUsername);
+      const hydrated = { ...request, creatorAddress: request.creatorAddress ?? creator?.address ?? null };
       return reply.send({
-        request: { ...request, creatorAddress: request.creatorAddress ?? creator?.address ?? null },
-        pay: payInfo(ctx, { creatorAddress: request.creatorAddress, token: request.token }),
+        request: hydrated,
+        pay: requestPayInfo(ctx, hydrated),
       });
     } catch (err) {
       return sendError(reply, err);
@@ -143,7 +144,7 @@ export function registerPaymentRoutes(app: FastifyInstance, ctx: AppContext): vo
     try {
       const body = parseBody(requestPayBody, req.body);
       const request = await payRequest(ctx, req.params.token, body);
-      return reply.send({ request, pay: payInfo(ctx, request) });
+      return reply.send({ request, pay: requestPayInfo(ctx, request) });
     } catch (err) {
       return sendError(reply, err);
     }
@@ -189,7 +190,7 @@ export function payInfo(ctx: AppContext, split: { creatorAddress: string | null;
   };
 }
 
-export function requestPayInfo(ctx: AppContext, request: { token: string; creatorAddress: string }) {
+export function requestPayInfo(ctx: AppContext, request: { token: string; creatorAddress: string | null }) {
   return {
     to: request.creatorAddress,
     asset: { code: ctx.config.asset.code, issuer: ctx.config.asset.issuer, sac: ctx.config.asset.sac, label: ctx.config.asset.label },

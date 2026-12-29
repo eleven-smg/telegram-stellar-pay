@@ -1,4 +1,5 @@
 // Must be the first import: stellar-base's crypto shim needs the Buffer global.
+import './polyfills';
 import { useEffect, useState, type ReactNode } from 'react';
 import ReactDOM from 'react-dom/client';
 import './styles.css';

@@ -19,6 +19,8 @@ export interface BuildAppOptions extends AppContext {
   rateLimit?: boolean;
   /** Serve apps/web/dist when present (default true). */
   serveWeb?: boolean;
+  /** Override the built web bundle directory (used by tests). */
+  webDistDir?: string;
 }
 
 export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> {
@@ -72,12 +74,20 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
   }));
 
   if (opts.serveWeb !== false) {
-    const indexFile = path.join(ROOT_DIR, 'apps/web/dist/index.html');
+    const webDist = opts.webDistDir ?? path.join(ROOT_DIR, 'apps/web/dist');
+    const indexFile = path.join(webDist, 'index.html');
     if (fs.existsSync(indexFile)) {
-      await app.register(fastifyStatic, { root: path.dirname(indexFile), prefix: '/', wildcard: false });
+      // wildcard: true serves assets present on disk even if the bundle was rebuilt after server
+      // start (wildcard: false snapshots filenames at boot). Missing asset paths must 404 as
+      // real 404s — falling back to index.html with 200 makes module scripts fail MIME checks.
+      await app.register(fastifyStatic, { root: webDist, prefix: '/', wildcard: true });
       app.setNotFoundHandler((req, reply) => {
+        const pathname = (req.url.split('?')[0] ?? '').toLowerCase();
         if (req.url.startsWith('/api/')) {
           return reply.status(404).send({ error: 'Endpoint not found', code: 'not_found' });
+        }
+        if (pathname.startsWith('/assets/') || /\.[a-z0-9]{2,8}$/.test(pathname)) {
+          return reply.status(404).type('text/plain').send('Asset not found');
         }
         return reply.type('text/html').send(fs.readFileSync(indexFile));
       });

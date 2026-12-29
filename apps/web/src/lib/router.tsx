@@ -46,8 +46,14 @@ function parseHash(hash: string): Route {
       params[key] = value;
     });
   }
-  // Allow `#/split/new` as an alias for the create-split screen.
-  if (name === 'split' && segments[1] === 'new') params.__create = '1';
+  // Path-style links are accepted alongside query-style links so public links such as
+  // `#/tip/bob`, `#/pay/<token>` and `#/split/<id>` open directly in a normal browser.
+  const segment = segments[1] ? decodeURIComponent(segments[1]) : '';
+  if (name === 'tip' && segment && params.to === undefined) params.to = segment.replace(/^@/, '');
+  if (name === 'pay' && segment && params.token === undefined) params.token = segment;
+  // Allow `#/split/new` as an alias for the create-split screen; `#/split/<id>` opens that split.
+  if (name === 'split' && segment === 'new') params.__create = '1';
+  else if (name === 'split' && segment && params.id === undefined && params.token === undefined) params.id = segment;
   return { name, params, path: h };
 }
 
@@ -71,6 +77,11 @@ function subscribe(callback: () => void): () => void {
 /** Current route + query params, kept in sync with location.hash. */
 export function useRoute(): Route {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+}
+
+/** Parse a raw hash for tests and deep links (exported for verification). */
+export function parseRouteHash(hash: string): Route {
+  return parseHash(hash);
 }
 
 /** Build a hash string from a route name and params. */
