@@ -210,3 +210,27 @@ by the script before printing). The script prints a machine-readable JSON summar
 on any failed assertion. A previous independent run at `03:13:08Z` also passed (`ok: true`, 31.393 s)
 with register tx `42aec29d...`, tip tx `36ca15f3...`, split token `ady17e472`, request token
 `q5upbbjw7`, x402 tx `3dbca66b...`.
+
+## 11. P4-T4 live registration (contract + mirror), Judge Mode timing, demo chat (2026-12-29 03:24 UTC)
+
+Command run from repo root: `npx tsx scripts/p4t4-evidence.ts` against the live server on
+`127.0.0.1:8787` (contract registry mode).
+
+- `GET /api/demo/status` -> `200`: `seeded:true`, `seededAt:"2026-12-22T21:06:47.664Z"`,
+  accounts alice/bob/carol with public addresses only, counts `{users:5,tips:4,splits:4,requests:4,x402:3,activity:58}`.
+- `POST /api/demo/seed` (already seeded) -> `200` in **31 ms** (<10 s), `alreadySeeded:true`,
+  accounts `{username,address}` only, **no secret field or secret value** in the raw response,
+  canonical tx links returned (`tip ed5ef34b...`, `split_bob ebba3f91...`, `split_carol a7291e9b...`,
+  `request 778d8431...`, `x402 05acb89b...`, `register_e2e_*`).
+- `GET /api/bot/feed` -> `200`: mode `demo`, 14 messages (5 in / 9 out), `/start` bot reply with
+  buttons `🚀 Open OrbitPay` and `🏷️ Claim your @username`; `POST /api/bot/simulate {"text":"/help"}`
+  -> `200 ok:true` with `/help` reply listing `/tip` and `/split`; feed grew to 16.
+- Fresh random wallet registration `@p4t4_1f3d7ac1`
+  (`GCYIU3CGMFFEVTB2WGUJELMDJDYCU54XAR5DDGQSWVF5DASHNRDVUAMZ`):
+  `POST /api/registry/register` -> `201`, mode `contract`, contractId
+  `CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75`,
+  tx `b0a37d9d717426d6322f0d64c52e0cc7ece6c6aa5144de07d5db3dce3c61dea1`; Horizon
+  `successful:true`, ledger `6498198`, created_at `2026-12-29T03:24:11Z`. Mirror user stored with
+  `source:"contract"`, `contractId`, `txHash`; response user has no internal `id`.
+  `GET /api/registry/resolve/p4t4_1f3d7ac1` -> `found:true, source:"contract"`; activity row
+  `act_my856szbzcmzg6` (`kind:"register"`, same txHash). Repeat POST -> `200 {unchanged:true}`.
