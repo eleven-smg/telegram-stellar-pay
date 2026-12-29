@@ -45,7 +45,10 @@ export function registerDemoRoutes(app: FastifyInstance, ctx: AppContext): void 
       const body = parseBody(seedBody, req.body ?? {}) ?? {};
       const summary = await seedDemo(ctx, { reset: body.reset, force: body.force });
       reply.header('cache-control', 'no-store');
-      return reply.send(summary);
+      // Strip demo account secrets from the HTTP response; they are kept only for
+      // internal seed logic and never sent to callers or logged.
+      const safeAccounts = summary.accounts.map(({ username, address, secret }) => ({ username, address }));
+      return reply.send({ ...summary, accounts: safeAccounts });
     } catch (err) {
       return sendError(reply, err);
     }

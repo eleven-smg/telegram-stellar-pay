@@ -53,7 +53,9 @@ async function runSeed(ctx: AppContext, opts: { reset?: boolean; force?: boolean
   if (opts.reset) await store.reset();
 
   const existing = await store.read();
-  if (existing.meta.seededAt && !opts.reset) {
+  // If the store is already seeded and force is not set, return early.
+  // If force is set, still reset (if requested) and re-run the full seed.
+  if (existing.meta.seededAt && !opts.force) {
     const summary = summaryFromDb(existing, true);
     summary.accounts = configuredAccounts(config.demoAccounts);
     return summary;

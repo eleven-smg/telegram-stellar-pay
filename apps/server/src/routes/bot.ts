@@ -24,7 +24,7 @@ export function registerBotRoutes(app: FastifyInstance, ctx: AppContext): void {
    */
   app.post('/api/bot/simulate', async (req, reply) => {
     try {
-      if (!ctx.config.demoMode) return reply.status(403).send({ error: 'Demo chat is disabled', code: 'forbidden' });
+      if (!ctx.config.demoMode || ctx.config.botToken) return reply.status(403).send({ error: 'Demo chat is disabled', code: 'forbidden' });
       const body = parseBody(simulateBody, req.body);
       const result = await chat.simulate({
         text: body.text,
