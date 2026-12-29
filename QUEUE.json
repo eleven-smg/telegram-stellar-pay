@@ -327,7 +327,7 @@
         "P4-T4",
         "P3-T4"
       ],
-      "status": "todo",
+      "status": "in-progress",
       "files": [
         "scripts/e2e-testnet.ts"
       ]
