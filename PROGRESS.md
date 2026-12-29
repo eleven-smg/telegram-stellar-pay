@@ -150,6 +150,7 @@ EOF
   missing README.md / JUDGE_GUIDE.md / VIDEO_SCRIPT.md (advertised but not yet committed);
   broken `pnpm e2e` target (package.json references missing scripts/e2e-testnet.ts); UI flows
   browser-verified (P4-T3 committed with request memo fix, path-style deep links, Buffer polyfill;
-  P4-T4 in progress); no live bot/hosted URL (human-only: TELEGRAM_BOT_TOKEN, public HTTPS host);
-  no CI workflow (.github/workflows/ci.yml absent); test counts unverified from clean clone (75/75
-  depends on store.json seed state). Top fixes: P4-T4, P5-T1 e2e script, P6-T1 hardening/CI, P6-T2 docs.
+  P4-T4 chat bubble fix committed; Registration + Judge Mode in progress); no live bot/hosted URL
+  (human-only: TELEGRAM_BOT_TOKEN, public HTTPS host); no CI workflow (.github/workflows/ci.yml absent);
+  test counts unverified from clean clone (75/75 depends on store.json seed state). Top fixes:
+  P4-T4 Registration + Judge Mode, P5-T1 e2e script, P6-T1 hardening/CI, P6-T2 docs.

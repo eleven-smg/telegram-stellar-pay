@@ -2,8 +2,8 @@
   "current_version": "v0.3",
   "current_phase": "P4",
   "current_task": "P4-T4: Registration, Judge Mode, demo chat panel",
-  "last_commit": "6bc714e",
-  "updated_at": "2026-12-29T05:41:00Z",
+  "last_commit": "5b5dad7",
+  "updated_at": "2026-12-29T06:00:00Z",
   "test_status": "registry 25/25 · server 75/75 · shared 31/31 · workspace typecheck green · web build green; P4-T3 done (request memo fix, path links, Buffer polyfill, browser evidence); P4-T4 next",
   "next_up": "P4-T4: Registration, Judge Mode, demo chat panel, then P5-T1 e2e testnet script, P5-T2, P6-T1/T2, P7-T1, P8-T1",
   "blockers": [
