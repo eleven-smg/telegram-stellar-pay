@@ -2,9 +2,12 @@
 
 This runbook covers taking OrbitPay from a local checkout to a **public HTTPS demo with a live
 Telegram bot** on **Stellar testnet**. It is written for a human operator. Nothing here has been
-executed against a public host in this repository yet: the repo has **no hosted URL**, **no
-committed bot token**, and **no production deployment configuration**. Treat every hosting step
-as a template to verify on your provider.
+executed against a public host in this repository yet: there is **no hosted public HTTPS live URL
+yet** (tunnels tried failed: trycloudflare NXDOMAIN, localtunnel HTTP 408, localhost.run URL not
+captured; local run verified at <http://127.0.0.1:8788>), **no committed bot token** (the token
+for `@StellarPayOrbitBot` was validated, but no chat updates/webhook or end-to-end chat proof),
+and **no production deployment configuration**. Treat every hosting step as a template to verify
+on your provider.
 
 > **Testnet only.** The demo asset is **"Test USDC (TUSD)"** (symbol `TUSD`), a repo-issued test
 > token with no cash value, **not** Circle USDC. Do not put real funds or mainnet keys into this
@@ -97,6 +100,13 @@ request, x402). It is **slow** (multiple real ledger waits). If you do not seed 
 **Seed demo transactions** in Judge Mode later (only if `JUDGE_MODE=1`), or set `AUTO_SEED=1` to
 run the seed at server startup (hosted demo convenience; only when `JUDGE_MODE`/demo keys are
 configured).
+
+> **Known clean-clone fresh-seed defect:** fresh `pnpm seed -- --reset` in a clean clone FAILED
+> with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0` (`SorobanDataBuilder.fromXDR`
+> parsing protocol-23 `SorobanTransactionData` via `rpc.simulateTransaction`); `registryResolve`
+> swallows the same error and returns null. The canonical seeded demo store works locally.
+> Fixing needs an SDK upgrade (out of scope for this round). Budget time for this before relying
+> on a fresh seed on a new host.
 
 ---
 
@@ -341,14 +351,26 @@ manually if needed.
 
 ## 11. What is still human-only after go-live
 
-- Hosted HTTPS deployment and live Telegram bot proof: still pending (no hosted URL, no
-  `TELEGRAM_BOT_TOKEN` in this repository).
+- Hosted public HTTPS URL and live Telegram bot end-to-end chat proof: still pending. No hosted
+  public HTTPS live URL yet (tunnels tried failed: trycloudflare NXDOMAIN, localtunnel HTTP 408,
+  localhost.run URL not captured; local run verified at <http://127.0.0.1:8788>). No
+  `TELEGRAM_BOT_TOKEN` is committed; the token for `@StellarPayOrbitBot` was validated, but no
+  chat updates/webhook or end-to-end chat flow was exercised.
 - Optional post-v1 hardening: passkey/encrypted key storage, official x402 v2 alignment, real
   USDC support, security audit (`ROADMAP.md` Phase 6). Server-side Telegram initData HMAC
   validation for registration is already implemented for bot-token mode (see `ROADMAP.md` 2.9 /
   6.1); it was verified by unit/API tests, not against a live Telegram client in this repo.
+- Known clean-clone fresh-seed defect: fresh `pnpm seed -- --reset` in a clean clone failed with
+  `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0` (`SorobanDataBuilder.fromXDR`
+  parsing protocol-23 `SorobanTransactionData` via `rpc.simulateTransaction`); `registryResolve`
+  swallows the same error and returns null. Canonical seeded demo store works locally.
 
-Already done (recorded 2026-12-29): branch `orbit/telegram-stellar-pay-v1` pushed to `origin` at
-`d948662` with green CI (<https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>);
-demo video recorded as `demo-video.mp4` (DoraHacks upload/edit pending); DoraHacks BUIDL submitted
-for review at <https://dorahacks.io/build/57508> (submission 63276, Stellar Hacks: Full Orbit).
+Already done (recorded 2026-12-29): repo is public (verified `private:false` via GitHub API) and
+branch `orbit/telegram-stellar-pay-v1` is pushed to `origin` at `d948662` with green CI
+(<https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>, completed success
+2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib`); demo video committed as
+`demo-video.mp4` at repo root (commit `98b1aa6`; 4,332,379 bytes, 1920x1080, 30 fps, H.264 + AAC,
+137.661 s, 17 scenes, Windows SAPI Zira); DoraHacks video upload/edit pending (not confirmed).
+Public DoraHacks BUIDL page <https://dorahacks.io/build/57508> exists but its text is stale; the
+signed-in edit/video upload could not be confirmed and the earlier submission ID `63276` is
+unverified/not visible on the public page.

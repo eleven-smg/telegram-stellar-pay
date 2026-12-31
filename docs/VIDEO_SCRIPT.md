@@ -1,11 +1,13 @@
 # OrbitPay - Demo Video Script (2-3 minutes)
 
-**Status: RECORDED.** `demo-video.mp4` is at the repo root: 1920x1080, 30 fps, H.264 + AAC, 137.7 s,
-4.3 MB, 17 narrated scenes using Windows SAPI Zira via the `demo-video` skill. It covers home,
-Judge Mode seed, chat `/help` + `/balance` + x402 buy, tip form, split, request, receive QR,
-activity filter, register and outro. DoraHacks video upload/edit is still pending. The shot list
-below is the original planning script; the recorded video follows the same flow in 17 shorter
-scenes.
+**Status: RECORDED + COMMITTED.** `demo-video.mp4` is committed at the repo root (commit `98b1aa6`,
+4,332,379 bytes): 1920x1080, 30 fps, H.264 + AAC, 137.661 s, 17 narrated scenes using Windows SAPI
+Zira via the `demo-video` skill. It covers home, Judge Mode seed, chat `/help` + `/balance` + x402
+buy, tip form, split, request, receive QR, activity filter, register and outro. DoraHacks video
+upload/edit pending (not confirmed). The shot list below is the original planning script; the
+recorded video follows the same flow in 17 shorter scenes. Status annotations below reflect the
+current verified state (the recorded narration in `demo-video.mp4` was generated from the earlier
+script text).
 
 **Length target:** 2:45 (hard cap 3:00). **Format:** 1280x720 or 1920x1080 screen capture with
 voiceover, plus two short cutaways to stellar.expert transaction pages.
@@ -26,20 +28,30 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 ## Before you hit record
 
 1. Run the app on `:8787` (the verified browser path; `pnpm dev` now proxies `/api` from Vite
-   `:5173` to `:8787`, but record against the built bundle on `:8787`):
+   `:5173` to `:8787`; the local verification run and the recorded video used
+   `http://127.0.0.1:8788`):
    ```bash
    pnpm install
    pnpm setup            # fresh clone only
-   pnpm seed -- --reset  # optional if the store is already seeded; fresh seed is slow
+   pnpm seed -- --reset  # optional if the store is already seeded; KEEP READING
    pnpm build
    pnpm start
    ```
-2. Open `http://localhost:8787` in a clean browser window.
+
+   > **Known clean-clone fresh-seed defect:** fresh `pnpm seed -- --reset` in a clean clone FAILED
+   > with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0`
+   > (`SorobanDataBuilder.fromXDR` parsing protocol-23 `SorobanTransactionData` via
+   > `rpc.simulateTransaction`); `registryResolve` swallows the same error and returns null. The
+   > canonical seeded demo store works locally. Fixing needs an SDK upgrade (out of scope for this
+   > round). Record against the canonical seeded store.
+2. Open `http://localhost:8787` (or the port you started on; local verification used
+   `http://127.0.0.1:8788`) in a clean browser window.
 3. Pre-import the seeded @alice wallet **before recording**: menu (top-right) -> **Settings** ->
    **Import secret key** -> paste `ALICE_SECRET` from the local `.env`. Do not record the secret
    key, `.env`, or the export modal.
-4. Pre-seed the store so the Judge Mode click is fast (~31 ms when already seeded). If you want to
-   show a fresh seed, record that in a separate take and expect it to take a while.
+4. Pre-seed the store so the Judge Mode click is fast (~31 ms when already seeded). A fresh seed
+   in a clean clone currently fails with the defect above, so do not plan a fresh-seed take
+   without fixing it first.
 5. Have these stellar.expert pages ready in tabs for cutaways:
    - Tip: <https://stellar.expert/explorer/testnet/tx/ed5ef34b136249dc9f3ae7675e687453699df158046c10ee98dfd01d64be43b2>
    - Split share (@bob): <https://stellar.expert/explorer/testnet/tx/a7fb33b4820657c4c2ecfc0864e2f8819fb740a0a28f13a44165c275e51b9e86>
@@ -82,8 +94,11 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
   stellar.expert.
 - **Voiceover:** "Judge Mode creates the entire demo story with real testnet transactions: a tip,
   a settled three-way split, a paid payment request and an x402 purchase. Every hash is a link to
-  stellar.expert - nothing is simulated. On a fresh clone the first seed runs the real transactions
-  and takes longer; this store was already seeded."
+  stellar.expert - nothing is simulated. On a fresh clone the first seed is currently blocked by a
+  known [`@stellar/stellar-base`](https://www.npmjs.com/package/@stellar/stellar-base) defect
+  (`Bad union switch: 1`); this store was already seeded." *(Recorded narration from the earlier
+  script says the fresh-clone seed runs the real transactions and takes longer; current verified
+  status is the known clean-clone fresh-seed defect above.)*
 - **Cutaway (5 s):** stellar.expert tx `ed5ef34b...` (tip @alice -> @bob, 1.5 TUSD, memo
   `coffee`, successful). **[EXPLORER-VERIFIED]**
 
@@ -191,8 +206,12 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 - **Voiceover:** "Usernames live on a Soroban registry contract, deployed on testnet with
   fee-sponsored registrations. Everything in this demo is testnet only - the asset is a demo token
   called Test USDC, not Circle USDC. Links to the code, the judge guide and every transaction hash
-  are in the repo. The live Telegram bot token and a public host are the only human follow-ups
-  left."
+  are in the repo. A hosted public HTTPS link and an end-to-end live Telegram chat proof are the
+  main human follow-ups still pending." *(Recorded narration from the earlier script says the live
+  bot token and public host are the only follow-ups left; current verified status: bot token for
+  `@StellarPayOrbitBot` validated but no chat updates/webhook, no hosted public HTTPS live URL yet,
+  local run verified at `http://127.0.0.1:8788`, DoraHacks video upload/edit pending/not
+  confirmed, clean-clone fresh seed known defect.)*
 - **On-screen end card:** repo `https://github.com/eleven-smg/telegram-stellar-pay` (branch
   `orbit/telegram-stellar-pay-v1`), `JUDGE_GUIDE.md`, `docs/EVIDENCE.md`.
 
@@ -212,8 +231,9 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 | 8 | 2:12-2:28 | Receive QR + Activity | Recorded; both pages browser-verified |
 | 9 | 2:28-2:45 | Registry contract + close | Recorded; explorer evidence |
 
-Total: **2:45** planned; the recorded file `demo-video.mp4` runs 137.7 s in 17 narrated scenes.
-DoraHacks video upload/edit is still pending.
+Total: **2:45** planned; the recorded file `demo-video.mp4` (committed at repo root, commit
+`98b1aa6`) runs 137.661 s in 17 narrated scenes. DoraHacks video upload/edit pending (not
+confirmed).
 
 ## Reference stills (real browser screenshots, 2026-12-29)
 
@@ -221,4 +241,5 @@ The `docs/assets/` folder is populated with real headless-Edge captures of the b
 `http://127.0.0.1:8787` (1280x900): `home.png`, `judge.png`, `receive.png`, `activity.png`,
 `tip-bob.png`, `split.png`, `pay.png`, `chat.png`, `register.png`, `settings.png`. See
 `docs/assets/README.md` for the route behind each image. These are stills for planning and for
-the submission form; the demo video itself is recorded at the repo root as `demo-video.mp4`.
+the submission form; the demo video itself is committed at the repo root as `demo-video.mp4`
+(commit `98b1aa6`, 4,332,379 bytes, 137.661 s).
