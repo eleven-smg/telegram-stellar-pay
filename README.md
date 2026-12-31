@@ -104,8 +104,11 @@ pnpm build            # builds the web SPA (apps/web/dist) and typechecks the se
 pnpm start            # serves API + built Mini App on http://localhost:8787
 ```
 
-Open **<http://localhost:8787>**. A fresh clone has no `.env` and no `apps/server/data/*.json`
-store (both are gitignored), so `pnpm setup` is required before seeding. You can also skip
+Open **<http://localhost:8787>** (default `PORT`; the local verification run used
+<http://127.0.0.1:8788>). A fresh clone has no `.env` and no `apps/server/data/*.json`
+store (both are gitignored), so `pnpm setup` is required before seeding. Note: fresh
+`pnpm seed -- --reset` currently fails in a clean clone with the known `Bad union switch: 1`
+defect (see "What is not done" above); the canonical seeded demo store works locally. You can also skip
 `pnpm seed` and click **Seed demo transactions** in Judge Mode after starting the server (the
 button runs the same `seedDemo()` code).
 
@@ -143,12 +146,18 @@ Telegram initData HMAC validation, CORS allowlist, web lib tests, Vite dev proxy
 (2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib`).
 
 **Fresh-clone verification (2026-12-29)** in temp clone
-`C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2`: install, typecheck, server 90/90,
-shared 31/31, web 12/12, build and fresh `setup-testnet` (new issuer `GBR74NU...`, new SAC
-`CDTVOG...`, 105.3 s) all succeeded. Fresh `deploy-registry` succeeded with new contract
+`C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2`: install, typecheck, tests and build
+passed; fresh `setup-testnet` (new issuer `GBR74NU...`, new SAC `CDTVOG...`, 105.3 s) succeeded;
+fresh `deploy-registry` succeeded with new contract
 `CA3D4DW3EQ5BZ5TP2XVEWVOT3N4ZYFLRIJN3WTNX3RKATVQSF7YMSTFE` (deploy tx
 `8baa63878d4f10a164e7b7ca7c451ada7e64d18ba8ebd35af89fa23e4eb1dcef`) and `resolve_name` simulation
-OK. Fresh seed in the clone FAILED with `Bad union switch: 1` (protocol-23 SorobanTransactionData parse in `@stellar/stellar-base@13.1.0`); documented known defect.
+OK. **Fresh `pnpm seed -- --reset` in the clean clone FAILED** with `Bad union switch: 1` inside
+`@stellar/stellar-base@13.1.0` (`SorobanDataBuilder.fromXDR` parsing protocol-23
+`SorobanTransactionData` via `rpc.simulateTransaction`); `registryResolve` swallows the same error
+and returns null. This is a known clean-clone fresh-seed defect; the canonical seeded demo store
+works locally. Test counts below are from the local run / CI, not necessarily re-run in the clean
+clone: local run reported server 90/90, shared 31/31, web 12/12; Rust 11/11; clean-clone
+install/typecheck/build passed; clean-clone seed failed as above.
 
 | Command | Result |
 |---|---|
@@ -299,7 +308,7 @@ Later live evidence (all in `docs/EVIDENCE.md`):
 - **[`docs/EVIDENCE.md`](docs/EVIDENCE.md)** - every real testnet contract id, deploy tx, seed tx,
   Horizon check, and browser verification note.
 - **[`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md)** - demo video shot list and recording status
-  (`demo-video.mp4` recorded at repo root; DoraHacks upload pending).
+  (`demo-video.mp4` committed at repo root; DoraHacks upload pending, not confirmed).
 - **[`SUBMISSION.md`](SUBMISSION.md)** - hackathon submission checklist, limitations, human-only
   follow-ups, and self-assessment.
 - **[`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)** - every shipped feature grouped by area:

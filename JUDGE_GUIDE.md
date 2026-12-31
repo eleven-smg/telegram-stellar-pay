@@ -7,7 +7,7 @@ is **not** Circle USDC.
 - **Repo:** <https://github.com/eleven-smg/telegram-stellar-pay> (branch `orbit/telegram-stellar-pay-v1`)
 - **Full evidence:** [`docs/EVIDENCE.md`](docs/EVIDENCE.md)
 - **Video script / recording:** [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md) (`demo-video.mp4` is
-  recorded at the repo root; DoraHacks video upload pending)
+  committed at the repo root, commit `98b1aa6`; DoraHacks video upload/edit pending, not confirmed)
 - **Submission checklist:** [`SUBMISSION.md`](SUBMISSION.md)
 
 ---
@@ -99,6 +99,13 @@ Open a terminal in the repository root.
    budget a few minutes. If the store is already seeded, it returns immediately with
    `alreadySeeded` (`--force` re-runs, `--reset` clears the local store first).
 
+   > **Known defect — clean-clone fresh seed fails.** In the fresh-clone verification run
+   > (2026-12-29), this command failed with `Bad union switch: 1` inside
+   > `@stellar/stellar-base@13.1.0` (`SorobanDataBuilder.fromXDR` parsing protocol-23
+   > `SorobanTransactionData` via `rpc.simulateTransaction`); `registryResolve` swallows the same
+   > error and returns null. The canonical seeded demo store works locally. Fixing needs an SDK
+   > upgrade (out of scope for this round).
+
 4. **Build the web app and start the server**
 
    ```bash
@@ -108,7 +115,8 @@ Open a terminal in the repository root.
 
 5. **Open <http://localhost:8787>** in a browser.
 
-> **Recommended: judge on `http://localhost:8787`.** `pnpm build && pnpm start` serves the built SPA
+> **Recommended: judge on `http://localhost:8787`** (default `PORT`; the local verification run was
+> performed at `http://127.0.0.1:8788`). `pnpm build && pnpm start` serves the built SPA
 > and the API on the same origin (this is the path used for the browser verification in
 > `docs/EVIDENCE.md` section 8). `pnpm dev` starts the API on `:8787` and Vite on `:5173`, and
 > `apps/web/vite.config.ts` proxies `/api` to `http://127.0.0.1:8787` (override with
@@ -145,7 +153,11 @@ transactions and takes longer.
    - **Fresh store:** button shows `Seeding...`; the server submits real testnet transactions
      (friendbot funding if needed, registrations, tip, split shares, request, x402 purchase). When
      done the toast says `Seeded real testnet transactions` and the card lists the new tx hashes.
-     This can take a while because it waits for real ledger inclusion.
+     This can take a while because it waits for real ledger inclusion. **Known defect:** on a clean
+     clone with a fresh store, seeding currently fails with `Bad union switch: 1` inside
+     `@stellar/stellar-base@13.1.0` (`SorobanDataBuilder.fromXDR` parsing protocol-23
+     `SorobanTransactionData` via `rpc.simulateTransaction`); the canonical seeded demo store works
+     locally (see section 8).
    - If the button is disabled and the page says Judge Mode is disabled, `JUDGE_MODE` is not `1`
      on the server (the endpoint returns 403). If it says Demo accounts missing, `.env` has no
      demo account secrets - run `pnpm setup` and restart the server.
@@ -311,7 +323,7 @@ Telegram chat and local reset/seed controls.
 | Action | Time | Evidence |
 |---|---|---|
 | `POST /api/demo/seed` when the store is already seeded | **31 ms**, `alreadySeeded: true` | `docs/EVIDENCE.md` section 11 (2026-12-29) |
-| Fresh `pnpm seed -- --reset` / Judge Mode seed on an unseeded store | **Slow** - submits multiple real testnet transactions (friendbot, registrations, tip, 2 split shares, request, x402) and waits for ledger inclusion; budget tens of seconds to a few minutes depending on testnet | Seed code `apps/server/src/seed.ts`; no hard timing claimed |
+| Fresh `pnpm seed -- --reset` / Judge Mode seed on an unseeded store | **Slow**, and **currently fails on a clean clone** with `Bad union switch: 1` (see section 8); canonical seeded store works locally | Known clean-clone fresh-seed defect; seed code `apps/server/src/seed.ts`; no hard timing claimed |
 | Page loads / balance / activity | Depend on Horizon testnet latency | - |
 | `pnpm --filter @orbitpay/server test` | ~90 s locally on Windows (12 files, 90 tests; parallel worker load can vary) | Local run 2026-12-29 |
 | `pnpm --filter @orbitpay/web test` | ~8 s (2 files, 12 tests) | Local run 2026-12-29 |
@@ -387,6 +399,7 @@ No secrets are required by CI.
 | Judge Mode says "Demo accounts missing" | `.env` has no `ALICE_SECRET` / `BOB_SECRET` / `CAROL_SECRET`. Run `pnpm setup`, then restart `pnpm start`. |
 | `pnpm setup` fails at "deploying SAC via stellar CLI" | Install Stellar CLI (verified with 30.1.0) and make sure `stellar` is on `PATH`. |
 | Seed fails with Horizon unreachable | Check internet access to `https://horizon-testnet.stellar.org`; testnet can be flaky. |
+| Fresh `pnpm seed -- --reset` fails with `Bad union switch: 1` | Known clean-clone fresh-seed defect in `@stellar/stellar-base@13.1.0` (`SorobanDataBuilder.fromXDR` parsing protocol-23 `SorobanTransactionData` via `rpc.simulateTransaction`); `registryResolve` returns null for the same reason. Canonical seeded demo store works locally; fix needs an SDK upgrade (out of scope). |
 | Seed says already seeded | The store already has `meta.seededAt`. Use `pnpm seed -- --reset` or click **Reset** in Judge Mode, or click **Seed demo transactions** to show existing txs. |
 | Balance / activity looks empty after Reset | Reset clears the local store; click **Seed demo transactions** again (real testnet txs) or import a funded key in Settings. |
 | `cargo test` link error on Windows GNU | Known host-cdylib PE export limit; run `cargo test --lib` (passes 11/11 locally); CI runs `cargo test --lib` on `ubuntu-latest`. See `DECISIONS.md` D-013. |
@@ -396,13 +409,18 @@ No secrets are required by CI.
 
 ## 9. Human-only items (not verifiable in this repo)
 
-1. **Live Telegram bot:** create a bot with @BotFather, set `TELEGRAM_BOT_TOKEN` (and
-   `TELEGRAM_BOT_USERNAME`), restart the server. Demo Mode covers judging without it.
-2. **Public HTTPS host:** deploy `apps/server` (serves API + built SPA) and set
+1. **Live Telegram bot:** bot token validated for `@StellarPayOrbitBot`, but no chat updates or
+   webhook were received and no end-to-end chat flow was exercised. Create/configure the bot with
+   @BotFather, set `TELEGRAM_BOT_TOKEN` (and `TELEGRAM_BOT_USERNAME`), restart the server. Demo Mode
+   covers judging without it.
+2. **Public HTTPS host:** no hosted public HTTPS live URL yet; local run verified at
+   <http://127.0.0.1:8788>. Tunnels tried failed (trycloudflare NXDOMAIN, localtunnel HTTP 408,
+   localhost.run URL not captured). Deploy `apps/server` (serves API + built SPA) and set
    `PUBLIC_BASE_URL`; point the Telegram Mini App / menu button at it.
-3. **Demo video:** recorded as `demo-video.mp4` at the repo root (1920x1080, 30 fps, H.264 + AAC,
-   137.7 s, 4.3 MB, 17 narrated scenes using Windows SAPI Zira via the `demo-video` skill); upload
-   to DoraHacks is pending. Script/reference: [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md).
+3. **Demo video:** committed as `demo-video.mp4` at the repo root (commit `98b1aa6`, 4,332,379
+   bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s, 17 narrated scenes using Windows SAPI Zira via
+   the `demo-video` skill); DoraHacks video upload/edit pending (not confirmed). Script/reference:
+   [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md).
 4. **Optional official testnet USDC:** set `ASSET_MODE=official` and fund accounts via Circle's
    faucet (needs trustlines; not verified here).
 5. **Docs:** feature guide, guided tour, roadmap, go-live runbook, submission copy and reference
