@@ -6,7 +6,8 @@ is **not** Circle USDC.
 
 - **Repo:** <https://github.com/eleven-smg/telegram-stellar-pay> (branch `orbit/telegram-stellar-pay-v1`)
 - **Full evidence:** [`docs/EVIDENCE.md`](docs/EVIDENCE.md)
-- **Video script:** [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md)
+- **Video script / recording:** [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md) (`demo-video.mp4` is
+  recorded at the repo root; DoraHacks video upload pending)
 - **Submission checklist:** [`SUBMISSION.md`](SUBMISSION.md)
 
 ---
@@ -333,10 +334,11 @@ pnpm --filter @orbitpay/web build
 cargo test --lib --manifest-path contracts/registry/Cargo.toml
 ```
 
-Last verified locally by this docs pass on **2026-12-29** (Node v24.18.0, pnpm 11.15.0, rustc
-1.100.1; P2-T2 changes — server hardening/CORS allowlist, Telegram initData HMAC validation, web
-lib tests, Vite dev proxy — are committed in `c18721c`, trackers in `11fd959`, CI workflow in
-`55f3b42`; the branch is ahead of `origin`, so the remote is stale):
+Last verified locally on **2026-12-29** (Node v24.18.0, pnpm 11.15.0, rustc 1.100.1; P2-T2
+changes — server hardening/CORS allowlist, Telegram initData HMAC validation, web lib tests, Vite
+dev proxy — are committed in `c18721c`, trackers in `11fd959`, CI workflow last changed in
+`efff581`; branch `orbit/telegram-stellar-pay-v1` is pushed to `origin` at `d948662` and CI is
+green):
 
 - `pnpm typecheck` - PASS (shared, server, web).
 - `pnpm --filter @orbitpay/server test` - PASS, 12 files, **90/90 tests** (includes
@@ -350,19 +352,27 @@ lib tests, Vite dev proxy — are committed in `c18721c`, trackers in `11fd959`,
   Windows GNU host (2026-12-29). Plain `cargo test` (all targets) is **not passing on this Windows
   GNU host**: linking the host cdylib fails (`rust-lld: error: too many exported symbols (got
   84090, max 65535)`; MinGW `ld.exe` fails with "export ordinal too large"). CI
-  (`.github/workflows/ci.yml`) runs `cargo test` on `ubuntu-latest`. An earlier 11/11 pass on
-  2026-12-22 is recorded in `DECISIONS.md` (D-013).
+  (`.github/workflows/ci.yml`) runs `cargo test --lib` on `ubuntu-latest`. An earlier 11/11 pass
+  on 2026-12-22 is recorded in `DECISIONS.md` (D-013).
 - `pnpm e2e` - requires a live server on `http://localhost:8787` plus `.env` accounts and real
   testnet; last recorded run passed in 31.3 s (`docs/EVIDENCE.md` section 10). It is not part of CI.
-- `.github/workflows/ci.yml` is committed locally (commit `55f3b42`) but the branch is not pushed
-  to `origin` yet, and the workflow has **not run on GitHub Actions yet**; no CI run URL exists.
+- **GitHub Actions CI is green.** `.github/workflows/ci.yml` was last changed in `efff581`.
+  Run <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> succeeded on
+  2026-12-29T14:36:02Z: JS Node 22, JS Node 24 and Rust `cargo test --lib` all success.
+- **Fresh-clone verification (2026-12-29)** in temp clone
+  `C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2`: install, typecheck, server 90/90,
+  shared 31/31, web 12/12, build and fresh `setup-testnet` (new issuer `GBR74NU...`, new SAC
+  `CDTVOG...`, 105.3 s) all succeeded; fresh `deploy-registry` succeeded with new contract
+  `CA3D4DW3EQ5BZ5TP2XVEWVOT3N4ZYFLRIJN3WTNX3RKATVQSF7YMSTFE` (deploy tx
+  `8baa63878d4f10a164e7b7ca7c451ada7e64d18ba8ebd35af89fa23e4eb1dcef`) and `resolve_name` simulation
+  OK. Fresh seed in the clone FAILED with `Bad union switch: 1` (protocol-23 SorobanTransactionData parse in `@stellar/stellar-base@13.1.0`); documented known defect.
 
 CI workflow jobs (independent, so a Rust failure does not hide JS results):
 
 - `js`: Node 22 and Node 24 matrix (Node 20 is excluded because `package.json` requires
   `>=22.11`), pnpm 11.15.0, `pnpm install --frozen-lockfile`, `pnpm typecheck`, shared/server/web
   tests, web build, server build, and `pnpm secret-sweep`.
-- `contracts`: `cargo test --manifest-path contracts/registry/Cargo.toml` on `ubuntu-latest`.
+- `contracts`: `cargo test --lib --manifest-path contracts/registry/Cargo.toml` on `ubuntu-latest`.
 
 No secrets are required by CI.
 
@@ -390,7 +400,9 @@ No secrets are required by CI.
    `TELEGRAM_BOT_USERNAME`), restart the server. Demo Mode covers judging without it.
 2. **Public HTTPS host:** deploy `apps/server` (serves API + built SPA) and set
    `PUBLIC_BASE_URL`; point the Telegram Mini App / menu button at it.
-3. **Demo video:** record using [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md).
+3. **Demo video:** recorded as `demo-video.mp4` at the repo root (1920x1080, 30 fps, H.264 + AAC,
+   137.7 s, 4.3 MB, 17 narrated scenes using Windows SAPI Zira via the `demo-video` skill); upload
+   to DoraHacks is pending. Script/reference: [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md).
 4. **Optional official testnet USDC:** set `ASSET_MODE=official` and fund accounts via Circle's
    faucet (needs trustlines; not verified here).
 5. **Docs:** feature guide, guided tour, roadmap, go-live runbook, submission copy and reference

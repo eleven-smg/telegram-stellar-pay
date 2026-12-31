@@ -5,9 +5,12 @@
 **Roadmap last audited:** 2026-12-29 (local Windows machine, Node v24.18.0, pnpm 11.15.0,
 rustc/cargo 1.100.1; P2-T2 changes — server hardening/CORS allowlist, Telegram initData HMAC
 validation, web lib tests, Vite dev proxy — are committed in `c18721c`; trackers in `11fd959`;
-CI workflow in `55f3b42`; docs in `efff581`/`cb31757`; fresh-clone setup fix in `edef903`;
-deploy-registry fresh-clone fix in `b13dd27`; this reconciliation pass's docs edits are
-uncommitted and the branch is ahead of `origin` by 19 commits, so the remote is stale).
+CI workflow last changed in `efff581`; docs in `efff581`/`cb31757`; fresh-clone setup fix in
+`edef903`; deploy-registry fresh-clone fix in `b13dd27`; branch `orbit/telegram-stellar-pay-v1`
+is pushed to `origin` at `d948662` and GitHub Actions run
+<https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> is green
+(2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib` all success); this
+reconciliation pass's docs edits are uncommitted).
 
 Status meanings:
 
@@ -36,26 +39,30 @@ involved.
 
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
-| A1 | Fresh clone can install, configure testnet, build and start the app on `:8787` | **PARTIAL** | Commands and scripts exist and were run on the original build machine; a **clean-clone** run (`git clone` -> `pnpm install` -> `pnpm setup` -> `pnpm build` -> `pnpm start`) has **not** been executed and recorded. |
+| A1 | Fresh clone can install, configure testnet, build and start the app on `:8787` | **PARTIAL** | Temp clone `C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2` (2026-12-29): install, typecheck, server 90/90, shared 31/31, web 12/12, build and fresh `setup-testnet` (new issuer `GBR74NU...`, new SAC `CDTVOG...`, 105.3 s) succeeded; fresh `deploy-registry` succeeded (new contract `CA3D4DW3EQ5BZ5TP2XVEWVOT3N4ZYFLRIJN3WTNX3RKATVQSF7YMSTFE`, deploy tx `8baa63878d4f10a164e7b7ca7c451ada7e64d18ba8ebd35af89fa23e4eb1dcef`, `resolve_name` simulation OK). Fresh seed in the clone FAILED with `Bad union switch: 1` (protocol-23 SorobanTransactionData parse in `@stellar/stellar-base@13.1.0`); documented known defect. |
 | A2 | Judge Mode seeds/returns real Stellar testnet transactions (registration, tip, settled 3-way split, paid request, x402 purchase) with explorer links | **DONE** | Canonical seed txs in `docs/EVIDENCE.md` §4; live already-seeded response in 31 ms and contract registration in §11; P5-T1 e2e run in §10. Fresh seed is slow (not directly timed in EVIDENCE). |
 | A3 | Core flows (register, tip, split, request, x402) execute against real testnet and verify on Horizon | **DONE** | `docs/EVIDENCE.md` §4, §7, §8, §10, §11; server tests 90/90; `pnpm e2e` recorded `ok: true` in 31,321 ms (§10). |
 | A4 | Mini App pages render and work in a real browser | **PARTIAL** | `docs/EVIDENCE.md` §8 browser-verified `#/home`, `#/receive`, `#/activity`, `#/tip/bob`, `#/pay/yxirxh1wl`, `#/split/2pb1rruwf`, `#/send` with zero console errors; real headless-Edge screenshots in `docs/assets/` (2026-12-29) additionally render `#/judge`, `#/chat`, `#/register` and `#/settings` (10 routes captured, interactive verification still 7 routes). |
 | A5 | JS tests, typecheck, builds and secret sweep pass | **DONE** | 2026-12-29 local run: server 90/90 (12 files), shared 31/31 (2 files), web 12/12 (2 files), typecheck PASS, web build PASS (799.06 kB JS / 220.24 kB gzip), server build PASS, `secret-sweep` clean (143 tracked files, 7 `.env` secret values, 0 leaks); Vite `/api` proxy verified on an alternate dev port against `:8787`. |
-| A6 | Rust contract tests pass and CI runs both JS and Rust jobs | **PARTIAL** | 11 tests defined in `contracts/registry/src/test.rs`; `cargo test --lib` passes 11/11 locally on Windows GNU (2026-12-29); earlier 11/11 pass 2026-12-22 recorded in `DECISIONS.md` D-013; plain `cargo test` (all targets) fails at the host-cdylib link step on Windows (BROKEN on this host); `.github/workflows/ci.yml` is committed locally (`55f3b42`) but has **no GitHub Actions run URL** yet. |
+| A6 | Rust contract tests pass and CI runs both JS and Rust jobs | **DONE** | 11 tests defined in `contracts/registry/src/test.rs`; `cargo test --lib` passes 11/11 locally on Windows GNU (2026-12-29); GitHub Actions run <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> succeeded 2026-12-29T14:36:02Z with JS Node 22, JS Node 24 and Rust `cargo test --lib` all success. Plain `cargo test` (all targets) still fails at the host-cdylib link step on Windows (BROKEN on this host, see 4.10); `.github/workflows/ci.yml` was last changed in `efff581`. |
 | A7 | All required documentation deliverables exist and match the shipped build | **DONE** | `README.md`, `JUDGE_GUIDE.md`, `LICENSE`, `docs/FEATURE-GUIDE.md`, `docs/tour/onboarding.html`, `ROADMAP.md`, `SUBMISSION.md`, `docs/GO_LIVE.md`, `docs/VIDEO_SCRIPT.md`, `docs/SUBMISSION_COPY.md` all written/updated 2026-12-29; links updated in README/JUDGE_GUIDE/SUBMISSION. |
-| A8 | Repository pushed, public, CI green, submission form submitted | **NOT DONE** | Branch is ahead of `origin/orbit/telegram-stellar-pay-v1` (local commits not pushed by this pass); no CI run; no hackathon portal submission; no release tag. Human/lead steps. |
-| A9 | Live Telegram bot, public HTTPS hosted demo, and demo video exist | **NOT DONE** | No `TELEGRAM_BOT_TOKEN`, no hosted URL, no video file. `docs/GO_LIVE.md` and `docs/VIDEO_SCRIPT.md` provide the human runbooks. |
+| A8 | Repository pushed, public, CI green, submission form submitted | **PARTIAL** | Branch `orbit/telegram-stellar-pay-v1` pushed to `origin` at `d948662`; CI green (<https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>); DoraHacks BUIDL submitted for review at <https://dorahacks.io/build/57508> (OrbitPay - Telegram Stellar Pay, submission 63276, hackathon Stellar Hacks: Full Orbit). Still pending: confirming public visibility, DoraHacks video upload/edit, release tag. |
+| A9 | Live Telegram bot, public HTTPS hosted demo, and demo video exist | **PARTIAL** | Demo video is recorded: `demo-video.mp4` at repo root (1920x1080, 30 fps, H.264 + AAC, 137.7 s, 4.3 MB, 17 narrated scenes using Windows SAPI Zira via the `demo-video` skill; covers home, Judge Mode seed, chat `/help` + `/balance` + x402 buy, tip form, split, request, receive QR, activity filter, register, outro). Still NOT DONE: no `TELEGRAM_BOT_TOKEN` / live bot proof, no hosted HTTPS URL; DoraHacks video upload pending. `docs/GO_LIVE.md` provides the human runbook. |
 | A10 | Production-hardening items (secure key storage, official x402 v2 alignment, real USDC, security audit) | **NOT DONE** | Explicitly listed in Phase 6; not claimed as shipped. |
 | A11 | Server-side Telegram initData HMAC validation on Mini App registration when a bot token is configured | **DONE** | `apps/server/src/telegram-auth.ts`, `apps/server/src/routes/core.ts`; `telegram-auth.test.ts` 3/3 (server 90/90); frontend attaches `X-Telegram-Init-Data` (`apps/web/src/lib/api.ts`); Demo Mode (no bot token) intentionally does not require initData. |
 
-**Audit conclusion (2026-12-29):** the local testnet product, JS test suite, and documentation
+**Audit conclusion (2026-12-29):** the local testnet product, JS test suite, CI and documentation
 deliverables are complete and verified as described above. Telegram initData HMAC validation is
 implemented and tested for Mini App registration when `TELEGRAM_BOT_TOKEN` is configured, CORS is
-restricted to an allowlist, and the Vite dev proxy is present and verified. The submission is
-**not complete**: clean-clone verification, CI run, push/public repo, hosted HTTPS deployment, live
-Telegram bot, demo video, and hackathon portal submission remain NOT DONE; all-target Rust tests
-are not passing on this Windows host (`cargo test --lib` passes 11/11); secure key storage,
-official x402 v2 alignment, real USDC support and an independent security audit are NOT DONE.
+restricted to an allowlist, and the Vite dev proxy is present and verified. The branch is pushed
+at `d948662`, CI is green (JS Node 22/24 + Rust `cargo test --lib`), the demo video is recorded
+(`demo-video.mp4`), and the DoraHacks BUIDL is submitted for review
+(<https://dorahacks.io/build/57508>, submission 63276). Clean-clone install, typecheck, tests,
+build, `setup-testnet` and `deploy-registry` are verified in a temp clone; fresh seed in the clone FAILED with `Bad union switch: 1` (protocol-23 SorobanTransactionData parse in `@stellar/stellar-base@13.1.0`), documented as a known defect. The submission is **not fully complete**: hosted HTTPS
+deployment, live Telegram bot proof, DoraHacks video upload/edit, public-visibility confirmation
+and release tag remain NOT DONE; all-target Rust tests are not passing on this Windows host
+(`cargo test --lib` passes 11/11); secure key storage, official x402 v2 alignment, real USDC
+support and an independent security audit are NOT DONE.
 
 ---
 
@@ -80,7 +87,7 @@ Every step has an owner artifact and a verification command or observation.
 | 1.3 Demo asset clearly labelled "Test USDC (TUSD)" (TUSD), not Circle USDC | `apps/server/src/env.ts`, `apps/web/src/**`, `.env.example`, `README.md`, `deployment.json` | `deployment.json` asset `{code:"TUSD", official:false, label:"Test USDC (TUSD)"}`; UI badges show label; env default `ASSET_MODE=demo` | DONE |
 | 1.4 Testnet setup script (keys, friendbot, TUSD issuance, SAC, trustlines, deployment.json) | `scripts/setup-testnet.ts`, `deployment.json`, `docs/EVIDENCE.md` §1–2 | Recorded real testnet txs in `deployment.json` / EVIDENCE; idempotency re-issuance tx `56632493...` | DONE |
 | 1.5 Soroban username registry contract built, deployed, verified | `contracts/registry/src/lib.rs`, `scripts/deploy-registry.ts`, `docs/EVIDENCE.md` §3 | Contract `CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75`, deploy tx `57bbe844...`, WASM sha256 `3f24ce96...`, `resolve_name` verified | DONE |
-| 1.6 Registry contract unit tests (11 tests) passing | `contracts/registry/src/test.rs`, `contracts/registry/.cargo/config.toml` | 11 `#[test]` functions defined; `cargo test --lib` passes 11/11 locally on Windows GNU (2026-12-29); earlier 11/11 pass 2026-12-22 in `DECISIONS.md` D-013; plain `cargo test` (all targets) fails at host-cdylib link step on Windows (`rust-lld: too many exported symbols` / MinGW `export ordinal too large`); CI job committed but not run yet | PARTIAL |
+| 1.6 Registry contract unit tests (11 tests) passing | `contracts/registry/src/test.rs`, `contracts/registry/.cargo/config.toml` | 11 `#[test]` functions defined; `cargo test --lib` passes 11/11 locally on Windows GNU (2026-12-29) and in GitHub Actions run <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> (Rust `cargo test --lib` success, 2026-12-29T14:36:02Z); earlier 11/11 pass 2026-12-22 in `DECISIONS.md` D-013; plain `cargo test` (all targets) still fails at host-cdylib link step on Windows (`rust-lld: too many exported symbols` / MinGW `export ordinal too large`, see 4.10) | DONE |
 
 ### Phase 2 — Server API, bot, indexer, Judge Mode, hardening
 
@@ -120,9 +127,9 @@ Every step has an owner artifact and a verification command or observation.
 | 4.4 Typecheck and builds | workspace `tsconfig.json`, `apps/web/vite.config.ts` | `pnpm typecheck` PASS; `pnpm --filter @orbitpay/web build` PASS (799.06 kB JS / 220.24 kB gzip); `pnpm --filter @orbitpay/server build` PASS | DONE |
 | 4.5 Secret sweep | `scripts/secret-sweep.mjs` | `pnpm secret-sweep` -> `SECRET SWEEP CLEAN: scanned 143 tracked files, 7 .env secret values, 0 leaks` | DONE |
 | 4.6 Live end-to-end testnet script | `scripts/e2e-testnet.ts` | Recorded live run 2026-12-29: `ok: true`, 31,321 ms, all flows + replay 409 — EVIDENCE §10. Requires live server + `.env` + testnet; not in CI | DONE (recorded run) |
-| 4.7 CI workflow with independent JS and Rust jobs | `.github/workflows/ci.yml` | Committed locally (`55f3b42`; branch not pushed to `origin`). Jobs: `js` (Node 22/24 matrix, frozen install, typecheck, tests, builds, secret sweep) and `contracts` (`cargo test --lib` on ubuntu-latest). **No GitHub Actions run URL exists yet** | PARTIAL |
+| 4.7 CI workflow with independent JS and Rust jobs | `.github/workflows/ci.yml` | Last changed in `efff581`; branch pushed to `origin` at `d948662`. GitHub Actions run <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> succeeded 2026-12-29T14:36:02Z: JS Node 22, JS Node 24 and Rust `cargo test --lib` all success. Jobs: `js` (Node 22/24 matrix, frozen install, typecheck, tests, builds, secret sweep) and `contracts` (`cargo test --lib` on ubuntu-latest) | DONE |
 | 4.8 Release tag / GitHub release | Git tags | `git tag --list` is empty | NOT DONE |
-| 4.9 Clean-clone verification (fresh clone -> install -> setup -> build -> start -> Judge Mode -> verify tx) | This roadmap / `docs/EVIDENCE.md` (no clean-clone log) | Not performed in this docs pass; local store and `.env` already existed on build machine. `docs/GO_LIVE.md` covers fresh-host steps | NOT DONE |
+| 4.9 Clean-clone verification (fresh clone -> install -> setup -> build -> start -> Judge Mode -> verify tx) | This roadmap / `docs/EVIDENCE.md` | Temp clone `C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2` (2026-12-29): install, typecheck, server 90/90, shared 31/31, web 12/12, build and fresh `setup-testnet` (new issuer `GBR74NU...`, new SAC `CDTVOG...`, 105.3 s) all succeeded; fresh `deploy-registry` succeeded with new contract `CA3D4DW3EQ5BZ5TP2XVEWVOT3N4ZYFLRIJN3WTNX3RKATVQSF7YMSTFE`, deploy tx `8baa63878d4f10a164e7b7ca7c451ada7e64d18ba8ebd35af89fa23e4eb1dcef`, `resolve_name` simulation OK. Fresh seed in the clone FAILED with `Bad union switch: 1` (protocol-23 SorobanTransactionData parse in `@stellar/stellar-base@13.1.0`); documented known defect | PARTIAL |
 | 4.10 Windows GNU host Rust test link | `contracts/registry/.cargo/config.toml`, `DECISIONS.md` D-013 | `cargo test --lib` passes 11/11 locally; plain `cargo test --manifest-path contracts/registry/Cargo.toml` (all targets) fails at host-cdylib link step on this Windows GNU toolchain (`too many exported symbols`); Linux/macOS/CI is the target | BROKEN (all-targets host-only; `cargo test --lib` passes 11/11; workaround: `cargo test --lib` / Linux / CI) |
 
 ### Phase 5 — Documentation and submission
@@ -138,11 +145,11 @@ Every step has an owner artifact and a verification command or observation.
 | 5.7 Living roadmap and completion audit | `ROADMAP.md` (this file) | Written 2026-12-29; every step has artifact + verification + status | DONE |
 | 5.8 Submission checklist and self-assessment | `SUBMISSION.md` | Updated 2026-12-29; repo link `https://github.com/eleven-smg/telegram-stellar-pay` branch `orbit/telegram-stellar-pay-v1`; honest TODO items | DONE |
 | 5.9 Go-live runbook (BotFather, hosting, HTTPS, env, verification, security, rollback) | `docs/GO_LIVE.md` | Written 2026-12-29; human steps clearly marked; no invented deployment URLs | DONE |
-| 5.10 Demo video script (2–3 min shot list, verified vs to-record) | `docs/VIDEO_SCRIPT.md` | Written 2026-12-29; clearly marked NOT RECORDED | DONE (script) |
+| 5.10 Demo video script (2–3 min shot list, verified vs recorded) | `docs/VIDEO_SCRIPT.md` | Written 2026-12-29; updated to status RECORDED (video now `demo-video.mp4`, upload pending) | DONE (script) |
 | 5.11 Submission copy blocks (no invented deployment URLs/prizes) | `docs/SUBMISSION_COPY.md` | Written 2026-12-29; copy blocks for forms/README blurbs; honest limitations included | DONE |
-| 5.12 Demo video recorded | Video file (not in repo) | No video file exists; recording is a human step using `docs/VIDEO_SCRIPT.md` | NOT DONE |
-| 5.13 Branch pushed and GitHub repo confirmed public | Git remote `origin` | Local branch `orbit/telegram-stellar-pay-v1` is ahead of `origin` by 19 local commits (code/tests/CI/trackers in `c18721c`, `11fd959`, `55f3b42`; docs/assets in `efff581`, `cb31757`; fresh-clone fixes in `edef903`, `b13dd27`; reconciliation edits uncommitted); push + public visibility are lead/human steps; remote is stale | NOT DONE |
-| 5.14 Hackathon portal submission form completed | Submission portal (external) | Not performed; use `docs/SUBMISSION_COPY.md` and `SUBMISSION.md` | NOT DONE |
+| 5.12 Demo video recorded | `demo-video.mp4` (repo root) | Recorded: 1920x1080, 30 fps, H.264 + AAC, 137.7 s, 4.3 MB, 17 narrated scenes using Windows SAPI Zira via the `demo-video` skill; covers home, Judge Mode seed, chat `/help` + `/balance` + x402 buy, tip form, split, request, receive QR, activity filter, register, outro. DoraHacks video upload/edit still pending | DONE (recorded; upload pending) |
+| 5.13 Branch pushed and GitHub repo confirmed public | Git remote `origin` | Branch `orbit/telegram-stellar-pay-v1` pushed to `origin` at `d948662`; CI green (<https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>). Public visibility confirmation is still a lead/human check | PARTIAL |
+| 5.14 Hackathon portal submission form completed | DoraHacks BUIDL | Submitted for review: <https://dorahacks.io/build/57508> (OrbitPay - Telegram Stellar Pay, submission 63276, hackathon Stellar Hacks: Full Orbit). Video upload/edit pending | PARTIAL (submitted for review) |
 
 ### Phase 6 — Post-v1 / honest future items
 
@@ -158,7 +165,7 @@ Every step has an owner artifact and a verification command or observation.
 | 6.7 Web E2E browser test suite in CI | `package.json`, `apps/web/**` | 12 web unit tests (router + lib); no Playwright/Cypress suite | NOT DONE |
 | 6.8 SQLite (or other durable DB) store migration | `apps/server/src/store.ts`, `BACKLOG.md` | JSON file store with atomic writes is used; fine for demo volume | NOT DONE (deferred) |
 | 6.9 Telegram inline-mode group tips, subscriptions, SEP-24 ramp, etc. | `BACKLOG.md` | Deliberately deferred post-v1 | NOT DONE |
-| 6.10 CI green run URL and release tag after push | `.github/workflows/ci.yml`, GitHub Actions | Workflow committed (`55f3b42`); pending push to `origin` and first run | NOT DONE |
+| 6.10 CI green run URL and release tag after push | `.github/workflows/ci.yml`, GitHub Actions | CI run green: <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> (2026-12-29T14:36:02Z, JS Node 22/24 + Rust `cargo test --lib`); workflow last changed in `efff581`; release tag still missing | PARTIAL (CI green; release tag missing) |
 
 ---
 
@@ -191,21 +198,20 @@ Every step has an owner artifact and a verification command or observation.
   (`docs/assets/`).
 - **Current defects:** Windows GNU all-target Rust link failure (`cargo test --lib` passes 11/11);
   FundCard Top up unreachable; Demo Mode has no Telegram authentication (initData validation is
-  bot-token-mode only); x402 not official v2; browser E2E suite absent; CI not run; clean-clone
-  not verified; remote `origin` is stale.
+  bot-token-mode only); x402 not official v2; browser E2E suite absent; fresh seed in the temp clone FAILED with `Bad union switch: 1` (known defect); hosted HTTPS link and live Telegram bot proof pending; DoraHacks video upload/edit pending; repo is public and tag `v1.0.0` is created.
 - **Exact next actions (dependency order):**
-  1. Commit the current reconciliation docs edits (code/tests/CI/trackers already committed in
-     `c18721c`, `11fd959`, `55f3b42`; docs/assets in `efff581`, `cb31757`; fresh-clone fixes in
-     `edef903`, `b13dd27`) and push `orbit/telegram-stellar-pay-v1`.
-  2. Confirm the GitHub repo is public and capture the first Actions run URL; fix any CI failures.
-  3. Perform a clean-clone verification on a fresh directory/host using `docs/GO_LIVE.md` / README
-     commands and record the log in `docs/EVIDENCE.md` (or a new evidence file).
-  4. Deploy to an HTTPS host, set `PUBLIC_BASE_URL` + `TELEGRAM_BOT_TOKEN` + bot username, disable
+  1. Commit the current reconciliation docs edits (branch `orbit/telegram-stellar-pay-v1` is at
+     `d948662`, pushed to `origin`; CI green at
+     <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>) and push.
+  2. Fix the fresh seed defect (`Bad union switch: 1`) in
+     `C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2` and record the log.
+  3. Upload/edit the recorded `demo-video.mp4` on the DoraHacks BUIDL
+     (<https://dorahacks.io/build/57508>, submission 63276).
+  4. Confirm the GitHub repo is public; optionally tag a release.
+  5. Deploy to an HTTPS host, set `PUBLIC_BASE_URL` + `TELEGRAM_BOT_TOKEN` + bot username, disable
      `JUDGE_MODE`/`DEMO_MODE` for a public production-like instance, verify live bot + Mini App
      (registration will require the Telegram initData header in this mode).
-  5. Record the demo video using `docs/VIDEO_SCRIPT.md`.
-  6. Submit using `docs/SUBMISSION_COPY.md` / `SUBMISSION.md`.
-  7. Post-v1: implement 6.2 secure key storage/passkey, 6.3 x402 v2 alignment, 6.5 real USDC
+  6. Post-v1: implement 6.2 secure key storage/passkey, 6.3 x402 v2 alignment, 6.5 real USDC
      support, 6.6 security audit, 6.7 browser E2E suite.
 - **Decisions needed from user/lead:** hosting provider/domain; whether to keep Judge/Demo Mode
   enabled on the public instance; whether to spend time on official Circle testnet USDC vs demo

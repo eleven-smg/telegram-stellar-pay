@@ -30,18 +30,32 @@ Each item below is backed by code, tests, or a recorded testnet transaction in
 | Payment requests | Create a request, share the `#/pay/<token>` link, payer pays once with memo `req:<token>`; a second payment attempt is rejected (HTTP 409) | Mini App: Request (`#/request`, `#/pay/<token>`), Bot `/pay` |
 | Username registry | `@handle` + hashed Telegram id -> Stellar public key on a Soroban contract; registrations are fee-sponsored by the server (the wallet only signs); backend mirror kept for fast reads. When `TELEGRAM_BOT_TOKEN` is set, registration also requires a server-verified Telegram initData HMAC (`X-Telegram-Init-Data`, verified user id -> `tgHash`, 401 otherwise) | Contract `CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75` (deploy tx `57bbe844...`), Mini App: Username (`#/register`) |
 | x402 agent payments | Wire-compatible HTTP 402 flow: `402` challenge -> signed Stellar payment with memo `x402:<nonce>` -> retry with `X-PAYMENT` -> `200` + `X-PAYMENT-RESPONSE` receipt; replay returns 409. Paid resource: `/api/x402/insight` for 0.05 TUSD | Server `apps/server/src/x402.ts`; Mini App: Demo chat "Premium insight" card |
-| Telegram bot | grammY long-polling bot with `/start`, `/help`, `/wallet`, `/balance`, `/register`, `/tip`, `/split`, `/pay`; handler tests cover the commands | Server `apps/server/src/bot/`; **live bot requires `TELEGRAM_BOT_TOKEN` (human-only step, not verified live)** |
+| Telegram bot | grammY long-polling bot with `/start`, `/help`, `/wallet`, `/balance`, `/register`, `/tip`, `/split`, `/pay`; handler tests cover the commands | Server `apps/server/src/bot/`; **live bot token validated as `@StellarPayOrbitBot`, but no chat updates/webhook or end-to-end chat proof yet** |
 | Demo chat | In-app simulated bot chat when no live token is configured (`/api/bot/simulate` + `/api/bot/feed`) | Mini App: Demo chat (`#/chat`) |
 | Judge / Demo Mode | One click seeds the whole story with **real testnet transactions** (registrations, tip, settled 3-way split, paid request, x402 purchase); shows counts, demo public keys and explorer links; Reset clears the local store | Mini App: Judge Mode (`#/judge`) |
 | Background indexer | Polls Horizon for incoming TUSD payments and records activity; `GET /api/indexer/status`, `POST /api/indexer/sync` | Server `apps/server/src/indexer.ts` |
 
 ### What is not done (honest status)
 
-- **Live Telegram bot is not connected.** No `TELEGRAM_BOT_TOKEN` is committed; Demo Mode covers
-  judging. Going live needs BotFather (human step).
-- **No public HTTPS host.** Everything runs locally; hosting `apps/server` (which serves the built
-  Mini App + API) and setting `PUBLIC_BASE_URL` is a human follow-up.
-- **Demo video not recorded.** Shot-by-shot script: [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md).
+- **Live Telegram bot is not end-to-end verified.** The token for `@StellarPayOrbitBot` was validated,
+  but no chat updates/webhook or end-to-end chat flow was exercised. No `TELEGRAM_BOT_TOKEN` is
+  committed; Demo Mode covers judging. Going live needs BotFather (human step).
+- **No hosted public HTTPS live URL yet; local run verified at <http://127.0.0.1:8788>.** Tunnel
+  attempts failed (trycloudflare NXDOMAIN, localtunnel HTTP 408, localhost.run URL not captured).
+  Hosting `apps/server` (which serves the built Mini App + API) and setting `PUBLIC_BASE_URL` is a
+  human follow-up.
+- **Demo video is committed at the repo root; DoraHacks video upload/edit pending (not confirmed).**
+  `demo-video.mp4` (commit `98b1aa6`, 4,332,379 bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s,
+  17 narrated scenes using Windows SAPI Zira via the `demo-video` skill) covers home, Judge Mode
+  seed, chat `/help` + `/balance` + x402 buy, tip form, split, request, receive QR, activity filter,
+  register and outro. Shot list: [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md).
+- **Clean-clone fresh seed fails (known defect).** In a fresh clone, install/typecheck/tests/build,
+  `setup-testnet.ts` (105.3 s, new issuer/SAC) and `deploy-registry` succeeded, but
+  `pnpm seed -- --reset` failed with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0`
+  (`SorobanDataBuilder.fromXDR` parsing protocol-23 `SorobanTransactionData` via
+  `rpc.simulateTransaction`); `registryResolve` swallows the same error and returns null. The
+  canonical seeded demo store works locally. Fixing needs an SDK upgrade (out of scope for this
+  round).
 - **No Circle USDC run.** `ASSET_MODE=official` switches the configuration, but it needs the Circle
   testnet faucet and trustlines (human step). The default TUSD asset is a demo token.
 - **No mainnet, no fiat ramp, no custody** (see [`BACKLOG.md`](BACKLOG.md)).
@@ -51,9 +65,20 @@ Each item below is backed by code, tests, or a recorded testnet transaction in
   84090, max 65535)` for the host cdylib; MinGW `ld.exe` fails with "export ordinal too large").
   CI runs the contract tests on `ubuntu-latest`; an earlier 11/11 pass on 2026-12-22 is recorded
   in `DECISIONS.md` (D-013).
-- **CI workflow has not run yet.** `.github/workflows/ci.yml` is committed locally (commit
-  `55f3b42`) but the branch is not pushed to `origin` (remote is stale), and no GitHub Actions run
-  URL exists yet.
+- **CI is green; repo is public.** <https://github.com/eleven-smg/telegram-stellar-pay> is public
+  (verified `private:false` via the GitHub API). Branch `orbit/telegram-stellar-pay-v1` is pushed
+  to `origin` at `d948662`. GitHub Actions run
+  <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> completed success
+  on 2026-12-29T14:36:02Z: JS Node 22, JS Node 24 and Rust `cargo test --lib` all success.
+  `.github/workflows/ci.yml` was last changed in `efff581` (not `55f3b42`).
+- **Hackathon submission:** public DoraHacks BUIDL page
+  <https://dorahacks.io/build/57508> exists (OrbitPay - Telegram Stellar Pay, hackathon Stellar
+  Hacks: Full Orbit), but its text is stale and the signed-in submission/update could not be
+  confirmed (browser session/auth blocked). The earlier submission ID `63276` is unverified and not
+  visible on the public page. DoraHacks video upload/edit pending (not confirmed).
+- **Hosted live link and live Telegram bot proof are still pending.** No hosted public HTTPS live
+  URL yet (local run verified at <http://127.0.0.1:8788>); bot token for `@StellarPayOrbitBot`
+  validated but no chat updates/webhook. See [`docs/GO_LIVE.md`](docs/GO_LIVE.md).
 
 ---
 
@@ -112,8 +137,18 @@ button runs the same `seedDemo()` code).
 
 Environment: Node v24.18.0, pnpm 11.15.0, rustc/cargo 1.100.1. The P2-T2 changes (server-side
 Telegram initData HMAC validation, CORS allowlist, web lib tests, Vite dev proxy) are committed in
-`c18721c`; trackers are committed in `11fd959`; CI workflow committed in `55f3b42`. The branch is
-still ahead of `origin` (remote is stale).
+`c18721c`; trackers are committed in `11fd959`; CI workflow last changed in `efff581`. The branch
+`orbit/telegram-stellar-pay-v1` is pushed to `origin` at `d948662`, and GitHub Actions run
+<https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> is green
+(2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib`).
+
+**Fresh-clone verification (2026-12-29)** in temp clone
+`C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2`: install, typecheck, server 90/90,
+shared 31/31, web 12/12, build and fresh `setup-testnet` (new issuer `GBR74NU...`, new SAC
+`CDTVOG...`, 105.3 s) all succeeded. Fresh `deploy-registry` succeeded with new contract
+`CA3D4DW3EQ5BZ5TP2XVEWVOT3N4ZYFLRIJN3WTNX3RKATVQSF7YMSTFE` (deploy tx
+`8baa63878d4f10a164e7b7ca7c451ada7e64d18ba8ebd35af89fa23e4eb1dcef`) and `resolve_name` simulation
+OK. Fresh seed in the clone FAILED with `Bad union switch: 1` (protocol-23 SorobanTransactionData parse in `@stellar/stellar-base@13.1.0`); documented known defect.
 
 | Command | Result |
 |---|---|
@@ -263,8 +298,8 @@ Later live evidence (all in `docs/EVIDENCE.md`):
   behavior, timing notes, and how to verify real tx hashes on stellar.expert.
 - **[`docs/EVIDENCE.md`](docs/EVIDENCE.md)** - every real testnet contract id, deploy tx, seed tx,
   Horizon check, and browser verification note.
-- **[`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md)** - 2-3 minute demo video shot list (recording
-  is a human step; clearly marked browser-verified vs to-be-recorded).
+- **[`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md)** - demo video shot list and recording status
+  (`demo-video.mp4` recorded at repo root; DoraHacks upload pending).
 - **[`SUBMISSION.md`](SUBMISSION.md)** - hackathon submission checklist, limitations, human-only
   follow-ups, and self-assessment.
 - **[`docs/FEATURE-GUIDE.md`](docs/FEATURE-GUIDE.md)** - every shipped feature grouped by area:
@@ -293,9 +328,12 @@ Later live evidence (all in `docs/EVIDENCE.md`):
 
 - **Testnet only.** Demo asset `TUSD` ("Test USDC (TUSD)") is a repo-issued test token, not Circle
   USDC. `ASSET_MODE=official` only switches configuration and needs a manual Circle faucet step.
-- **Human-only items:** `TELEGRAM_BOT_TOKEN` from BotFather for a live bot; a public HTTPS host for
-  a live Mini App link (`PUBLIC_BASE_URL`); recording the demo video.
-- **No hosted demo link** in this repository.
+- **Human-only items:** an end-to-end live Telegram bot chat proof (`@StellarPayOrbitBot` token
+  validated, no chat updates/webhook yet) and a hosted public HTTPS live URL (no hosted public
+  HTTPS live URL yet; local run verified at <http://127.0.0.1:8788>; tunnels tried failed) are
+  still pending; the demo video is committed at `demo-video.mp4` and DoraHacks upload/edit is
+  pending (not confirmed).
+- **No hosted public HTTPS live URL yet; local run verified at <http://127.0.0.1:8788>.**
 - **x402 facilitator is in-process** (`apps/server/src/x402.ts`): wire-compatible with the x402 v1
   HTTP flow (`402`, `X-PAYMENT`, `X-PAYMENT-RESPONSE`) with our own verifier/submitter instead of
   depending on a public facilitator (see `DECISIONS.md` D-008).

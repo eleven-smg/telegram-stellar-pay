@@ -2,7 +2,10 @@
 
 Copy-paste blocks for hackathon forms, README blurbs, and judge handouts. Everything here is
 written from the shipped repository and the evidence in `docs/EVIDENCE.md`. **No hosted deployment
-URL, video URL, prize, award, user count, or benchmark is claimed** because none exists yet.
+URL, public video URL, prize, award, user count, or benchmark is claimed** because none exists
+yet. The demo video is recorded locally as `demo-video.mp4` (DoraHacks upload pending), and the
+DoraHacks BUIDL is submitted for review at <https://dorahacks.io/build/57508> (OrbitPay - Telegram
+Stellar Pay, submission 63276, hackathon Stellar Hacks: Full Orbit).
 
 **Repo:** <https://github.com/eleven-smg/telegram-stellar-pay>
 **Branch:** `orbit/telegram-stellar-pay-v1`
@@ -118,7 +121,18 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
   testnet; not in CI).
 - `cargo test --lib --manifest-path contracts/registry/Cargo.toml` — PASS, 11/11 on Windows GNU
   (2026-12-29). Plain `cargo test` (all targets) currently fails at the Windows host-cdylib link
-  step. CI runs `cargo test --lib` on `ubuntu-latest`; **no GitHub Actions run URL exists yet**.
+  step. CI runs `cargo test --lib` on `ubuntu-latest`, and GitHub Actions run
+  <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> succeeded
+  2026-12-29T14:36:02Z: JS Node 22, JS Node 24 and Rust `cargo test --lib` all success.
+  `.github/workflows/ci.yml` was last changed in `efff581`; branch
+  `orbit/telegram-stellar-pay-v1` is pushed to `origin` at `d948662`.
+- Fresh-clone verification (2026-12-29) in temp clone
+  `C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2`: install, typecheck, server 90/90,
+  shared 31/31, web 12/12, build and fresh `setup-testnet` (new issuer `GBR74NU...`, new SAC
+  `CDTVOG...`, 105.3 s) all succeeded; fresh `deploy-registry` succeeded with new contract
+  `CA3D4DW3EQ5BZ5TP2XVEWVOT3N4ZYFLRIJN3WTNX3RKATVQSF7YMSTFE`, deploy tx
+  `8baa63878d4f10a164e7b7ca7c451ada7e64d18ba8ebd35af89fa23e4eb1dcef`, and `resolve_name` simulation
+  OK. Fresh seed in the clone FAILED with `Bad union switch: 1` (protocol-23 SorobanTransactionData parse in `@stellar/stellar-base@13.1.0`); documented known defect.
 
 ### Links
 
@@ -132,8 +146,10 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
   captures, 2026-12-29)
 - Roadmap: [`ROADMAP.md`](../ROADMAP.md)
 - Go-live runbook: [`docs/GO_LIVE.md`](GO_LIVE.md)
-- Video script: [`docs/VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md) (video **not recorded yet**)
+- Video script / recording: [`docs/VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md) (`demo-video.mp4` recorded
+  at repo root; DoraHacks upload pending)
 - Submission checklist: [`SUBMISSION.md`](../SUBMISSION.md)
+- DoraHacks BUIDL: <https://dorahacks.io/build/57508> (submitted for review, submission 63276)
 
 ---
 
@@ -146,7 +162,13 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
 - **Asset:** repo-issued demo token `TUSD`, displayed as **"Test USDC (TUSD)"** — not Circle USDC.
 - **Live demo URL:** **none** — local run instructions are in `README.md` / `JUDGE_GUIDE.md`; a
   hosted HTTPS link is a human follow-up (`docs/GO_LIVE.md`).
-- **Video URL:** **none** — script only (`docs/VIDEO_SCRIPT.md`).
+- **Video URL:** **none (public URL pending)** — the demo video is recorded as `demo-video.mp4` at
+  the repo root (1920x1080, 30 fps, H.264 + AAC, 137.7 s, 4.3 MB, 17 narrated scenes using Windows
+  SAPI Zira via the `demo-video` skill; covers home, Judge Mode seed, chat `/help` + `/balance` +
+  x402 buy, tip form, split, request, receive QR, activity filter, register, outro); DoraHacks
+  video upload/edit is pending.
+- **Submission:** DoraHacks BUIDL <https://dorahacks.io/build/57508> (OrbitPay - Telegram Stellar
+  Pay, submission 63276, hackathon Stellar Hacks: Full Orbit) — submitted for review.
 - **Team/contact:** not specified in the repository; fill in from the submission portal.
 
 ---
@@ -169,10 +191,13 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
 - **No independent security audit.**
 - **x402 is a 402-style Stellar testnet paywall** wire-compatible with the x402 v1 HTTP flow using
   an in-process verifier/submitter — not official Stellar x402 v2 and not a public facilitator.
-- **CI has not run on GitHub Actions yet**; the workflow file is committed locally (`55f3b42`) but
-  the branch is not pushed to `origin`, and no run URL exists. The Windows GNU all-target
-  `cargo test` link failure is documented (`cargo test --lib` passes 11/11); CI targets
-  `ubuntu-latest`.
+- **CI is green** (run <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>,
+  2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib` all success; workflow last
+  changed in `efff581`; branch `orbit/telegram-stellar-pay-v1` pushed at `d948662`). The Windows
+  GNU all-target `cargo test` link failure is documented (`cargo test --lib` passes 11/11); CI
+  targets `ubuntu-latest`.
+- **Hosted live link and live Telegram bot proof are still pending.** No hosted URL exists and no
+  live bot proof is recorded.
 - **Fresh Judge Mode seed is slow** (multiple real testnet transactions; budget tens of seconds to
   a few minutes). The measured **31 ms** is only the already-seeded fast path.
 - **Web tests cover the lib layer, not full browser flows** (12/12 across 2 files: router, wallet
@@ -191,8 +216,11 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
 Do **not** add any of these unless they become real and are recorded in `docs/EVIDENCE.md`:
 
 - A hosted live demo URL or custom domain.
-- A YouTube/Loom/demo video URL.
-- A GitHub Actions run URL, green CI badge, or release tag.
+- A public YouTube/Loom/demo video URL (the local `demo-video.mp4` is recorded; DoraHacks upload
+  is pending, so do not claim a video is uploaded yet).
+- Any GitHub Actions run URL or green CI badge other than the verified run
+  <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>, or a release tag.
+- That the DoraHacks BUIDL is approved or a winner; it is submitted for review only.
 - A Circle USDC run, mainnet deployment, fiat on/off-ramp, or custody service.
 - An independent security audit, penetration test, or "production-ready" claim.
 - User numbers, adoption metrics, benchmark timings beyond the measured 31 ms already-seeded seed

@@ -313,3 +313,17 @@ Commands run from repo root on Windows (Node 22, pnpm 11.15.0):
   Innovation 18/25, Market fit 17/25, Code quality 14/20). Remaining gaps: push/public remote + CI
   run URL, true clean-clone run, hosted HTTPS Mini App + live BotFather bot, recorded video,
   official x402 v2/Circle USDC/security audit, browser E2E suite.
+
+
+## 15. P6-T2 / P7-T1 / P8-T1 release evidence (2026-12-29T19:53:45Z)
+
+- **GitHub repo public:** `https://github.com/eleven-smg/telegram-stellar-pay` (`private: false` verified via GitHub API).
+- **CI green:** `https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692` completed success `2026-12-29T14:36:02Z`; jobs JS Node 22, JS Node 24, Rust `cargo test --lib` all success.
+- **Demo video:** `demo-video.mp4` at repo root, commit `98b1aa6`, 4,332,379 bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s, 17 scenes, Windows SAPI Zira narration. DoraHacks portal upload/edit NOT confirmed.
+- **Clean clone (temp dir `orbitpay-clean2`):** install/typecheck passed; local reported server 90/90, shared 31/31, web 12/12; web build exit 0. Fresh `setup-testnet.ts` exit 0 in 105.3 s (issuer `GBR74NU2U52W4PW5QJEBUKUXCFJ2Z6CE44JWUYWVX2ME5VNTW6CITGG`, SAC `CDTVOG7AID356XAHUMFHDAOU2XUOWVSTFHIGBNVUQOJXDMUDLAQIC6F4`). `deploy-registry` exit 0: contract `CA3D4DW3EQ5BZ5TP2XVEWVOT3N4ZYFLRIJN3WTNX3RKATVQSF7YMSTFE`, deploy tx `8baa63878d4f10a164e7b7ca7c451ada7e64d18ba8ebd35af89fa23e4eb1dcef`, `resolve_name simulation: OK`.
+- **Known clean-clone fresh-seed defect:** `pnpm seed -- --reset` FAILED with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0` `SorobanDataBuilder.fromXDR` when parsing protocol-23 `SorobanTransactionData` from `rpc.simulateTransaction`; `registryResolve` swallows the same error and returns null. Canonical seeded demo store works locally. Not fixed in this round (SDK upgrade out of scope).
+- **Local run:** `GET http://127.0.0.1:8788/api/health` 200, demoMode true, registry contract mode, ledger 6509479.
+- **Hosted public HTTPS URL:** none. trycloudflare quick tunnels returned NXDOMAIN; localtunnel returned HTTP 408; localhost.run URL not captured. Do not claim a live public URL.
+- **Telegram bot:** token validated as `@StellarPayOrbitBot` (id 9096306872); no updates/webhook, no live chat proof.
+- **DoraHacks BUIDL:** public page `https://dorahacks.io/build/57508`; signed-in edit/video upload not confirmed (Chrome browse extension unresponsive, profile Cookies locked, API 401 without session). Earlier submission ID 63276 is not visible on the public page and is treated as unverified.
+- **Release:** tag `v1.0.0`; `DONE.md` added.

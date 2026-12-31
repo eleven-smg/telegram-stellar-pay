@@ -615,8 +615,17 @@ limit is **200 KB**; errors return `{error, code, details?}`. CORS allows only t
 - **No independent security audit.**
 - **x402 is a 402-style Stellar testnet paywall** wire-compatible with the x402 v1 HTTP flow using
   an in-process verifier; not official Stellar x402 v2 and not a public facilitator.
-- **CI workflow has not run on GitHub Actions yet** (file exists in the branch changes; no run URL).
-- **No demo video recorded**; script only (`docs/VIDEO_SCRIPT.md`).
+- **Demo video is recorded** as `demo-video.mp4` at the repo root (1920x1080, 30 fps, H.264 + AAC,
+  137.7 s, 4.3 MB, 17 narrated scenes using Windows SAPI Zira via the `demo-video` skill; covers
+  home, Judge Mode seed, chat `/help` + `/balance` + x402 buy, tip form, split, request, receive
+  QR, activity filter, register, outro). DoraHacks video upload/edit is pending.
+- **CI is green** (run <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>,
+  2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib` all success; workflow last
+  changed in `efff581`; branch `orbit/telegram-stellar-pay-v1` pushed at `d948662`).
+- **DoraHacks BUIDL submitted for review** at <https://dorahacks.io/build/57508> (OrbitPay -
+  Telegram Stellar Pay, submission 63276, hackathon Stellar Hacks: Full Orbit); video upload/edit
+  pending.
+- **Hosted live link and live Telegram bot proof are still pending.**
 - **Fresh Judge Mode seed is slow** (multiple real testnet transactions; budget tens of seconds to
   a few minutes). The measured **31 ms** figure is only for an already-seeded store.
 - **JSON file store** (`apps/server/data/*.json`) for demo volume; inspectable and gitignored.
@@ -640,7 +649,9 @@ limit is **200 KB**; errors return `{error, code, details?}`. CORS allows only t
 | Vite dev proxy | PASS — Vite dev server on an alternate port proxied `/api/config` to the live API on `:8787` (200 JSON), 2026-12-29 |
 | `cargo test --lib --manifest-path contracts/registry/Cargo.toml` | PASS — 11/11 tests on Windows GNU (2026-12-29); plain `cargo test` (all targets) FAILED locally at host-cdylib link step; CI runs `cargo test --lib` on `ubuntu-latest`; earlier 11/11 pass 2026-12-22 recorded in `DECISIONS.md` D-013 |
 | `pnpm e2e` | Last recorded live run PASS (`ok: true`, 31,321 ms, `docs/EVIDENCE.md` §10); requires live server + `.env` + testnet; not in CI |
-| GitHub Actions CI run | Not run yet — no run URL exists |
+| GitHub Actions CI run | PASS — <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> succeeded 2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib` all success (`ci.yml` last changed in `efff581`; branch pushed at `d948662`) |
+| Fresh-clone verification | Temp clone `C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2` (2026-12-29): install, typecheck, server 90/90, shared 31/31, web 12/12, build and fresh `setup-testnet` (new issuer `GBR74NU...`, new SAC `CDTVOG...`, 105.3 s) succeeded; fresh `deploy-registry` succeeded with new contract `CA3D4DW3EQ5BZ5TP2XVEWVOT3N4ZYFLRIJN3WTNX3RKATVQSF7YMSTFE`, deploy tx `8baa63878d4f10a164e7b7ca7c451ada7e64d18ba8ebd35af89fa23e4eb1dcef`, `resolve_name` simulation OK. Fresh seed in the clone FAILED with `Bad union switch: 1` (protocol-23 SorobanTransactionData parse in `@stellar/stellar-base@13.1.0`); documented known defect |
+| Demo video | RECORDED — `demo-video.mp4` at repo root (1920x1080, 30 fps, H.264 + AAC, 137.7 s, 4.3 MB, 17 narrated scenes, Windows SAPI Zira); DoraHacks upload pending |
 
 Related docs: [`README.md`](../README.md), [`JUDGE_GUIDE.md`](../JUDGE_GUIDE.md),
 [`docs/EVIDENCE.md`](EVIDENCE.md), [`docs/tour/onboarding.html`](tour/onboarding.html),

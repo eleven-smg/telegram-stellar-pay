@@ -341,10 +341,14 @@ manually if needed.
 
 ## 11. What is still human-only after go-live
 
-- Recording the demo video (`docs/VIDEO_SCRIPT.md`).
-- Pushing the branch and confirming the repo is public + CI green (`ROADMAP.md` Phase 4/5).
-- Submitting to the hackathon portal (`docs/SUBMISSION_COPY.md`, `SUBMISSION.md`).
+- Hosted HTTPS deployment and live Telegram bot proof: still pending (no hosted URL, no
+  `TELEGRAM_BOT_TOKEN` in this repository).
 - Optional post-v1 hardening: passkey/encrypted key storage, official x402 v2 alignment, real
   USDC support, security audit (`ROADMAP.md` Phase 6). Server-side Telegram initData HMAC
   validation for registration is already implemented for bot-token mode (see `ROADMAP.md` 2.9 /
   6.1); it was verified by unit/API tests, not against a live Telegram client in this repo.
+
+Already done (recorded 2026-12-29): branch `orbit/telegram-stellar-pay-v1` pushed to `origin` at
+`d948662` with green CI (<https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>);
+demo video recorded as `demo-video.mp4` (DoraHacks upload/edit pending); DoraHacks BUIDL submitted
+for review at <https://dorahacks.io/build/57508> (submission 63276, Stellar Hacks: Full Orbit).

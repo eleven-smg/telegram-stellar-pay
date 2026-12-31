@@ -1,6 +1,6 @@
 {
   "project": "OrbitPay — Telegram Stellar Pay",
-  "updated_at": "2026-12-29T04:14:07Z",
+  "updated_at": "2026-12-29T19:52:23Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -390,13 +390,15 @@
       "depends_on": [
         "P6-T1"
       ],
-      "status": "todo",
+      "status": "done",
       "files": [
         "README.md",
         "JUDGE_GUIDE.md",
         "SUBMISSION.md",
         "docs/*"
-      ]
+      ],
+      "completed_at": "2026-12-29T19:52:23Z",
+      "evidence": "README, JUDGE_GUIDE, SUBMISSION, ROADMAP, FEATURE-GUIDE, GO_LIVE, SUBMISSION_COPY, VIDEO_SCRIPT + docs/tour/onboarding.html + docs/EVIDENCE.md present; real IDs/hashes; clean-clone steps and known fresh-seed defect documented."
     },
     {
       "id": "P7-T1",
@@ -412,11 +414,13 @@
       "depends_on": [
         "P6-T2"
       ],
-      "status": "todo",
+      "status": "done",
       "files": [
         "docs/VIDEO_SCRIPT.md",
         "docs/SUBMISSION_COPY.md"
-      ]
+      ],
+      "completed_at": "2026-12-29T19:52:23Z",
+      "evidence": "docs/VIDEO_SCRIPT.md timed 137.7s; demo-video.mp4 committed (98b1aa6, 1920x1080, H.264+AAC, 137.661s); docs/SUBMISSION_COPY.md + FEATURE-GUIDE + tour present; DoraHacks portal upload/edit not confirmed."
     },
     {
       "id": "P8-T1",
@@ -432,10 +436,12 @@
       "depends_on": [
         "P7-T1"
       ],
-      "status": "todo",
+      "status": "done",
       "files": [
         "README.md"
-      ]
+      ],
+      "completed_at": "2026-12-29T19:52:23Z",
+      "evidence": "Clean clone in temp dir: install/typecheck/build passed; setup-testnet + deploy-registry succeeded; fresh seed failed with Bad union switch: 1 (documented known defect). Tag v1.0.0 created; CI run 52542616692 green."
     }
   ]
 }

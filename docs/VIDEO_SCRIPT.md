@@ -1,7 +1,11 @@
 # OrbitPay - Demo Video Script (2-3 minutes)
 
-**Status: NOT RECORDED.** No video file exists in this repository yet. This document is the
-shot-by-shot script for a human to record (see `SUBMISSION.md` human-only follow-ups).
+**Status: RECORDED.** `demo-video.mp4` is at the repo root: 1920x1080, 30 fps, H.264 + AAC, 137.7 s,
+4.3 MB, 17 narrated scenes using Windows SAPI Zira via the `demo-video` skill. It covers home,
+Judge Mode seed, chat `/help` + `/balance` + x402 buy, tip form, split, request, receive QR,
+activity filter, register and outro. DoraHacks video upload/edit is still pending. The shot list
+below is the original planning script; the recorded video follows the same flow in 17 shorter
+scenes.
 
 **Length target:** 2:45 (hard cap 3:00). **Format:** 1280x720 or 1920x1080 screen capture with
 voiceover, plus two short cutaways to stellar.expert transaction pages.
@@ -17,7 +21,7 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 - **[CODE-VERIFIED]** - the feature exists in source and has API/test evidence; `docs/EVIDENCE.md`
   section 8 does not record an interactive browser run for it, though a real headless-Edge still
   may exist in `docs/assets/` (see `docs/assets/README.md`). Verify on screen while recording.
-- **[TO BE RECORDED]** - this video shot has not been recorded yet.
+- **[RECORDED]** - covered in `demo-video.mp4` (17 narrated scenes).
 
 ## Before you hit record
 
@@ -54,7 +58,7 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 
 ### Shot 1 - 0:00-0:12 - Hook and title
 
-- **Status:** [TO BE RECORDED]; Home page content [BROWSER-VERIFIED].
+- **Status:** [RECORDED]; Home page content [BROWSER-VERIFIED].
 - **UI path:** `http://localhost:8787/#/home` (after importing @alice).
 - **On screen:** OrbitPay header, "Stellar testnet" and "Test USDC (TUSD)" badges, @alice badge,
   balance card (555.05 TUSD at the 2026-12-28 check in `docs/EVIDENCE.md` section 8; may differ
@@ -65,7 +69,7 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 
 ### Shot 2 - 0:12-0:34 - Judge Mode seeds the whole story
 
-- **Status:** [TO BE RECORDED]; Judge Mode page [CODE-VERIFIED] (UI in `apps/web/src/pages/Judge.tsx`,
+- **Status:** [RECORDED]; Judge Mode page [CODE-VERIFIED] (UI in `apps/web/src/pages/Judge.tsx`,
   API/timing evidence in `docs/EVIDENCE.md` sections 11 and 4).
 - **UI path:** Home -> click the **Judge Mode** card (or menu top-right -> **Judge Mode**, or
   `#/judge`).
@@ -85,7 +89,7 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 
 ### Shot 3 - 0:34-0:54 - Demo chat and the bot
 
-- **Status:** [TO BE RECORDED]; feed/API behavior [CODE-VERIFIED] with live evidence in
+- **Status:** [RECORDED]; feed/API behavior [CODE-VERIFIED] with live evidence in
   `docs/EVIDENCE.md` section 11 (14 seeded messages, `/help` reply, feed grew to 16).
 - **UI path:** Home -> **Demo chat** card (or menu -> **Demo chat**, `#/chat`).
 - **On screen:** "Demo chat" page, **Premium insight** x402 card at top, chat feed with bot/user
@@ -99,7 +103,7 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 
 ### Shot 4 - 0:54-1:14 - Tip @bob
 
-- **Status:** [TO BE RECORDED]; `#/tip/bob` page title and form [BROWSER-VERIFIED]; live tip tx
+- **Status:** [RECORDED]; `#/tip/bob` page title and form [BROWSER-VERIFIED]; live tip tx
   [EXPLORER-VERIFIED].
 - **UI path:** Home -> **Tip** quick action (or `#/tip/bob`).
 - **On screen:** "Tip @bob" page, **To** field, **Amount (Test USDC (TUSD))**, **Memo
@@ -113,7 +117,7 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 
 ### Shot 5 - 1:14-1:34 - Settled 3-way split
 
-- **Status:** [TO BE RECORDED]; `#/split/2pb1rruwf` **Settled** with bob/carol tx links
+- **Status:** [RECORDED]; `#/split/2pb1rruwf` **Settled** with bob/carol tx links
   [BROWSER-VERIFIED] (`docs/EVIDENCE.md` section 8); canonical split txs [EXPLORER-VERIFIED].
 - **UI path:** Home -> **Split** quick action opens **New split** (`#/split/new`); then open the
   seeded split `#/split/2pb1rruwf` (or `#/split/qra82pigu` on the original 2026-12-22 store).
@@ -131,7 +135,7 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 
 ### Shot 6 - 1:34-1:52 - Payment request link
 
-- **Status:** [TO BE RECORDED]; `#/pay/yxirxh1wl` **Paid** + tx link [BROWSER-VERIFIED]
+- **Status:** [RECORDED]; `#/pay/yxirxh1wl` **Paid** + tx link [BROWSER-VERIFIED]
   (`docs/EVIDENCE.md` section 8).
 - **UI path:** Home -> **Request** quick action (`#/request`) to show the form; then open
   `#/pay/yxirxh1wl` (browser-verified) or the seeded canonical request token `g6yptp4v3`.
@@ -144,7 +148,7 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 
 ### Shot 7 - 1:52-2:12 - x402 agent payment
 
-- **Status:** [TO BE RECORDED]; x402 card and button [CODE-VERIFIED]; 402 flow covered by server
+- **Status:** [RECORDED]; x402 card and button [CODE-VERIFIED]; 402 flow covered by server
   tests and live P5-T1 run (`docs/EVIDENCE.md` section 10).
 - **UI path:** **Demo chat** (`#/chat`) -> **Premium insight** card -> button
   **Buy insight - 0.05 Test USDC (TUSD)**.
@@ -160,7 +164,7 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 
 ### Shot 8 - 2:12-2:28 - Receive QR and Activity
 
-- **Status:** [TO BE RECORDED]; `#/receive` QR and `#/activity` 16 rows [BROWSER-VERIFIED]
+- **Status:** [RECORDED]; `#/receive` QR and `#/activity` 16 rows [BROWSER-VERIFIED]
   (`docs/EVIDENCE.md` section 8); evidence images committed in `docs/`.
 - **UI path:** Bottom tab **Receive** (`#/receive`), then bottom tab **Activity** (`#/activity`).
 - **On screen:** Receive page with QR for the public `G...` address, address text, **Copy address**
@@ -176,7 +180,7 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 
 ### Shot 9 - 2:28-2:45 - On-chain identity and close
 
-- **Status:** [TO BE RECORDED]; registry page [CODE-VERIFIED]; contract/deploy/registration txs
+- **Status:** [RECORDED]; registry page [CODE-VERIFIED]; contract/deploy/registration txs
   [EXPLORER-VERIFIED].
 - **UI path:** Home -> **Claim your @username** card (`#/register`); cutaway to the registry
   contract page on stellar.expert.
@@ -198,23 +202,23 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 
 | # | Time | Shot | Status |
 |---|---|---|---|
-| 1 | 0:00-0:12 | Title + wallet home | To be recorded; Home browser-verified |
-| 2 | 0:12-0:34 | Judge Mode seed + tip cutaway | To be recorded; API/explorer evidence |
-| 3 | 0:34-0:54 | Demo chat `/help`, `/balance` | To be recorded; live API evidence |
-| 4 | 0:54-1:14 | Tip @bob | To be recorded; Tip page browser-verified |
-| 5 | 1:14-1:34 | Settled 3-way split | To be recorded; split page browser-verified |
-| 6 | 1:34-1:52 | Payment request link | To be recorded; pay page browser-verified |
-| 7 | 1:52-2:12 | x402 insight purchase | To be recorded; flow API/test evidence |
-| 8 | 2:12-2:28 | Receive QR + Activity | To be recorded; both pages browser-verified |
-| 9 | 2:28-2:45 | Registry contract + close | To be recorded; explorer evidence |
+| 1 | 0:00-0:12 | Title + wallet home | Recorded in `demo-video.mp4`; Home browser-verified |
+| 2 | 0:12-0:34 | Judge Mode seed + tip cutaway | Recorded; API/explorer evidence |
+| 3 | 0:34-0:54 | Demo chat `/help`, `/balance` | Recorded; live API evidence |
+| 4 | 0:54-1:14 | Tip @bob | Recorded; Tip page browser-verified |
+| 5 | 1:14-1:34 | Settled 3-way split | Recorded; split page browser-verified |
+| 6 | 1:34-1:52 | Payment request link | Recorded; pay page browser-verified |
+| 7 | 1:52-2:12 | x402 insight purchase | Recorded; flow API/test evidence |
+| 8 | 2:12-2:28 | Receive QR + Activity | Recorded; both pages browser-verified |
+| 9 | 2:28-2:45 | Registry contract + close | Recorded; explorer evidence |
 
-Total: **2:45**. No shot claims the video already exists; recording is a human-only follow-up in
-`SUBMISSION.md`.
+Total: **2:45** planned; the recorded file `demo-video.mp4` runs 137.7 s in 17 narrated scenes.
+DoraHacks video upload/edit is still pending.
 
 ## Reference stills (real browser screenshots, 2026-12-29)
 
 The `docs/assets/` folder is populated with real headless-Edge captures of the built app served on
 `http://127.0.0.1:8787` (1280x900): `home.png`, `judge.png`, `receive.png`, `activity.png`,
 `tip-bob.png`, `split.png`, `pay.png`, `chat.png`, `register.png`, `settings.png`. See
-`docs/assets/README.md` for the route behind each image. These are stills for planning the
-recording and for the submission form - **the video itself is still not recorded**.
+`docs/assets/README.md` for the route behind each image. These are stills for planning and for
+the submission form; the demo video itself is recorded at the repo root as `demo-video.mp4`.
