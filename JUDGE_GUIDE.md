@@ -368,16 +368,24 @@ green):
   on 2026-12-22 is recorded in `DECISIONS.md` (D-013).
 - `pnpm e2e` - requires a live server on `http://localhost:8787` plus `.env` accounts and real
   testnet; last recorded run passed in 31.3 s (`docs/EVIDENCE.md` section 10). It is not part of CI.
-- **GitHub Actions CI is green.** `.github/workflows/ci.yml` was last changed in `efff581`.
-  Run <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> succeeded on
-  2026-12-29T14:36:02Z: JS Node 22, JS Node 24 and Rust `cargo test --lib` all success.
+- **GitHub Actions CI is green; repo is public.**
+  <https://github.com/eleven-smg/telegram-stellar-pay> is public (verified `private:false` via the
+  GitHub API). `.github/workflows/ci.yml` was last changed in `efff581`. Run
+  <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> completed success
+  on 2026-12-29T14:36:02Z: JS Node 22, JS Node 24 and Rust `cargo test --lib` all success.
 - **Fresh-clone verification (2026-12-29)** in temp clone
-  `C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2`: install, typecheck, server 90/90,
-  shared 31/31, web 12/12, build and fresh `setup-testnet` (new issuer `GBR74NU...`, new SAC
-  `CDTVOG...`, 105.3 s) all succeeded; fresh `deploy-registry` succeeded with new contract
+  `C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2`: install, typecheck, tests and build
+  passed; fresh `setup-testnet` (new issuer `GBR74NU...`, new SAC `CDTVOG...`, 105.3 s) succeeded;
+  fresh `deploy-registry` succeeded with new contract
   `CA3D4DW3EQ5BZ5TP2XVEWVOT3N4ZYFLRIJN3WTNX3RKATVQSF7YMSTFE` (deploy tx
   `8baa63878d4f10a164e7b7ca7c451ada7e64d18ba8ebd35af89fa23e4eb1dcef`) and `resolve_name` simulation
-  OK. Fresh seed in the clone FAILED with `Bad union switch: 1` (protocol-23 SorobanTransactionData parse in `@stellar/stellar-base@13.1.0`); documented known defect.
+  OK. **Fresh `pnpm seed -- --reset` in the clean clone FAILED** with `Bad union switch: 1` inside
+  `@stellar/stellar-base@13.1.0` (`SorobanDataBuilder.fromXDR` parsing protocol-23
+  `SorobanTransactionData` via `rpc.simulateTransaction`); `registryResolve` swallows the same
+  error and returns null. This is a known clean-clone fresh-seed defect; the canonical seeded demo
+  store works locally. Test counts above are from the local run / CI, not necessarily re-run in
+  the clean clone: local run reported server 90/90, shared 31/31, web 12/12; Rust 11/11;
+  clean-clone install/typecheck/build passed; clean-clone seed failed as above.
 
 CI workflow jobs (independent, so a Rust failure does not hide JS results):
 
