@@ -62,7 +62,7 @@ From `/api/config` endpoint:
 1. Configure server with Telegram token from secure vault:
    ```bash
    TELEGRAM_BOT_TOKEN=<from secured vault>
-   PUBLIC_BASE_URL=https://munich-starts-dealers-organisation.trycloudflare.com
+   PUBLIC_BASE_URL=https://planner-governments-trout-spectacular.trycloudflare.com
    ```
 
 2. Server will auto-configure long-polling and respond to bot commands
