@@ -1,13 +1,7 @@
 # OrbitPay - Demo Video Script (2-3 minutes)
 
-**Status: RECORDED + COMMITTED.** `demo-video.mp4` is committed at the repo root (commit `98b1aa6`,
-4,332,379 bytes): 1920x1080, 30 fps, H.264 + AAC, 137.661 s, 17 narrated scenes using Windows SAPI
-Zira via the `demo-video` skill. It covers home, Judge Mode seed, chat `/help` + `/balance` + x402
-buy, tip form, split, request, receive QR, activity filter, register and outro. DoraHacks video
-upload/edit pending (not confirmed). The shot list below is the original planning script; the
-recorded video follows the same flow in 17 shorter scenes. Status annotations below reflect the
-current verified state (the recorded narration in `demo-video.mp4` was generated from the earlier
-script text).
+**Status: RECORDED.** Two video files exist:
+- `docs/demo/orbitpay-demo.mp4` (6.6 MB): 1280x720, H.264 + AAC, 154.87s actual (target 2:45 cap 3:00).
 
 **Length target:** 2:45 (hard cap 3:00). **Format:** 1280x720 or 1920x1080 screen capture with
 voiceover, plus two short cutaways to stellar.expert transaction pages.
@@ -23,36 +17,28 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 - **[CODE-VERIFIED]** - the feature exists in source and has API/test evidence; `docs/EVIDENCE.md`
   section 8 does not record an interactive browser run for it, though a real headless-Edge still
   may exist in `docs/assets/` (see `docs/assets/README.md`). Verify on screen while recording.
-- **[RECORDED]** - covered in `demo-video.mp4` (17 narrated scenes).
+- **[RECORDED]** - covered in `docs/demo/orbitpay-demo.mp4` (9 shots with voiceover captions).
 
 ## Before you hit record
 
-1. Run the app on `:8787` (the verified browser path; `pnpm dev` now proxies `/api` from Vite
-   `:5173` to `:8787`; the local verification run and the recorded video used
-   `http://127.0.0.1:8788`):
+1. Run the app on `:8788` (verified browser path; local recording used `http://127.0.0.1:8788`, not `:8787`):
    ```bash
    pnpm install
    pnpm setup            # fresh clone only
-   pnpm seed -- --reset  # optional if the store is already seeded; KEEP READING
    pnpm build
-   pnpm start
+   PORT=8788 PUBLIC_BASE_URL=http://127.0.0.1:8788 pnpm start
    ```
-
-   > **Known clean-clone fresh-seed defect:** fresh `pnpm seed -- --reset` in a clean clone FAILED
-   > with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0`
-   > (`SorobanDataBuilder.fromXDR` parsing protocol-23 `SorobanTransactionData` via
-   > `rpc.simulateTransaction`); `registryResolve` swallows the same error and returns null. The
-   > canonical seeded demo store works locally. Fixing needs an SDK upgrade (out of scope for this
-   > round). Record against the canonical seeded store.
-2. Open `http://localhost:8787` (or the port you started on; local verification used
-   `http://127.0.0.1:8788`) in a clean browser window.
+   > **Note:** Port 8787 is occupied by an unrelated project (proof-of-impact backend).
+   > Do NOT kill it; record against port 8788 instead.
+2. Open `http://127.0.0.1:8788` in a clean browser window (not `localhost:8787` which is blocked).
 3. Pre-import the seeded @alice wallet **before recording**: menu (top-right) -> **Settings** ->
    **Import secret key** -> paste `ALICE_SECRET` from the local `.env`. Do not record the secret
    key, `.env`, or the export modal.
 4. Pre-seed the store so the Judge Mode click is fast (~31 ms when already seeded). A fresh seed
    in a clean clone currently fails with the defect above, so do not plan a fresh-seed take
    without fixing it first.
-5. Have these stellar.expert pages ready in tabs for cutaways:
+5. Have these stellar.expert pages ready in tabs for cutaways: (NOTE: stellar.expert cutaways
+   were NOT recorded due to browser policy; showing Activity-recorded tx hashes instead)
    - Tip: <https://stellar.expert/explorer/testnet/tx/ed5ef34b136249dc9f3ae7675e687453699df158046c10ee98dfd01d64be43b2>
    - Split share (@bob): <https://stellar.expert/explorer/testnet/tx/a7fb33b4820657c4c2ecfc0864e2f8819fb740a0a28f13a44165c275e51b9e86>
    - Split share (@carol): <https://stellar.expert/explorer/testnet/tx/03997dff251fca06ed0d64149044c57435a52b18e8e9e27a6dc181a71110d308>
@@ -221,19 +207,27 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
 
 | # | Time | Shot | Status |
 |---|---|---|---|
-| 1 | 0:00-0:12 | Title + wallet home | Recorded in `demo-video.mp4`; Home browser-verified |
-| 2 | 0:12-0:34 | Judge Mode seed + tip cutaway | Recorded; API/explorer evidence |
-| 3 | 0:34-0:54 | Demo chat `/help`, `/balance` | Recorded; live API evidence |
-| 4 | 0:54-1:14 | Tip @bob | Recorded; Tip page browser-verified |
-| 5 | 1:14-1:34 | Settled 3-way split | Recorded; split page browser-verified |
-| 6 | 1:34-1:52 | Payment request link | Recorded; pay page browser-verified |
-| 7 | 1:52-2:12 | x402 insight purchase | Recorded; flow API/test evidence |
-| 8 | 2:12-2:28 | Receive QR + Activity | Recorded; both pages browser-verified |
-| 9 | 2:28-2:45 | Registry contract + close | Recorded; explorer evidence |
+| 1 | 0:00-0:12 | Hook + home | ✅ RECORDED (`docs/demo/orbitpay-demo.mp4`); Home browser-verified |
+| 2 | 0:12-0:34 | Judge Mode, tx list | ✅ RECORDED; API evidence |
+| 3 | 0:34-0:54 | Demo chat `/help`, `/balance` | ✅ RECORDED; live API evidence |
+| 4 | 0:54-1:14 | Tip @bob form + P4-T2 tx in Activity | ✅ RECORDED; Tip page browser-verified |
+| 5 | 1:14-1:34 | Settled 3-way split @bob/@carol | ✅ RECORDED; split page browser-verified |
+| 6 | 1:34-1:52 | Request + paid pay view | ✅ RECORDED; pay page browser-verified |
+| 7 | 1:52-2:12 | x402 card + P5-T1 tx in Activity | ✅ RECORDED; flow API/test evidence |
+| 8 | 2:12-2:28 | Receive QR + Activity tips | ✅ RECORDED; both pages browser-verified |
+| 9 | 2:28-2:45 | Register + end card | ✅ RECORDED; explorer evidence |
 
-Total: **2:45** planned; the recorded file `demo-video.mp4` (committed at repo root, commit
-`98b1aa6`) runs 137.661 s in 17 narrated scenes. DoraHacks video upload/edit pending (not
-confirmed).
+**Total actual duration:** 2:34.87 (154.87s). Target was 2:45 (hard cap 3:00).
+
+### Notable deviations
+- **Port conflict:** Port 8787 occupied by unrelated project (proof-of-impact backend). Recorded against port 8788.
+- **Horizon testnet unreachable:** `curl https://horizon-testnet.stellar.org/` times out 20s. Cannot record live tip/x402 submits. Using Activity-recorded tx alternatives per script guidance.
+- **No stellar.expert cutaways:** stellar.expert pages are unreachable; activity feed with clickable tx hashes shown instead.
+- **Voiceover captions:** Burned into video via ffmpeg drawtext. TTS from Windows SAPI Zira at Rate=1.
+
+### Output files
+- `docs/demo/orbitpay-demo.mp4` - 6.6 MB, 1280x720, H.264 + AAC, 154.87s
+- `docs/demo/orbitpay-poster.png` - keyframe at 3.0s
 
 ## Reference stills (real browser screenshots, 2026-12-29)
 

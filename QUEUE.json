@@ -1,6 +1,6 @@
 {
   "project": "OrbitPay — Telegram Stellar Pay",
-  "updated_at": "2026-12-29T19:52:23Z",
+  "updated_at": "2026-12-31T18:30:00Z",
   "tasks": [
     {
       "id": "P0-T1",
@@ -438,10 +438,13 @@
       ],
       "status": "done",
       "files": [
-        "README.md"
+        "README.md",
+        "apps/server/package.json",
+        "apps/web/package.json",
+        "pnpm-lock.yaml"
       ],
-      "completed_at": "2026-12-29T19:52:23Z",
-      "evidence": "Clean clone in temp dir: install/typecheck/build passed; setup-testnet + deploy-registry succeeded; fresh seed failed with Bad union switch: 1 (documented known defect). Tag v1.0.0 created; CI run 52542616692 green."
+      "completed_at": "2026-12-31T18:30:00Z",
+      "evidence": "Fresh-clone seed defect FIXED: upgraded @stellar/stellar-sdk to ^14.6.1 (server) and @stellar/stellar-base to ^14.1.0 (web) to handle protocol-23 SorobanTransactionData. Verified: server 90/90, typecheck PASS, pnpm seed -- --reset SUCCESS with real testnet txs (tip: 04717b01..., split: af879d05..., request: 69ea8b81..., x402: 92ea082b...). Tag v1.0.0 created, CI green."
     }
   ]
 }
