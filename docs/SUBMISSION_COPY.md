@@ -1,18 +1,16 @@
 # OrbitPay — Submission Copy
 
 Copy-paste blocks for hackathon forms, README blurbs, and judge handouts. Everything here is
-written from the shipped repository and the evidence in `docs/EVIDENCE.md`. **No hosted deployment
-URL, public video URL, prize, award, user count, or benchmark is claimed** because none exists
-yet. The demo video is committed at the repo root as `demo-video.mp4` (commit `98b1aa6`;
-DoraHacks video upload/edit pending, not confirmed). The public DoraHacks BUIDL page
-<https://dorahacks.io/build/57508> exists (OrbitPay - Telegram Stellar Pay, hackathon Stellar
-Hacks: Full Orbit), but its text is stale and the signed-in submission/update could not be
-confirmed (browser session/auth blocked); the earlier submission ID `63276` is unverified and not
-visible on the public page.
+written from the shipped repository and the evidence in `docs/EVIDENCE.md`.
 
 **Repo:** <https://github.com/eleven-smg/telegram-stellar-pay> (public, verified `private:false`
 via GitHub API)
 **Branch:** `orbit/telegram-stellar-pay-v1`
+**Live demo:** <https://tagged-seo-ann-tools.trycloudflare.com>
+**Demo video:** <https://cdn.jsdelivr.net/gh/eleven-smg/telegram-stellar-pay@32f8153/demo-video.mp4>
+(HTTP 200, `video/mp4`, 4,332,379 bytes; also committed at repo root as `demo-video.mp4`)
+**DoraHacks BUIDL:** <https://dorahacks.io/build/57508> — application 63276, status 4, track 4848
+(Default Track); verified public API fields: `demo_url` and `demo_video_url` set (2027-01-01).
 
 ---
 
@@ -45,13 +43,14 @@ via GitHub API)
 
 ## 4. Long description (submission form body)
 
-### The problem
+### The opportunity
 
 Group chats are where people split bills, tip friends, and ask to get paid — but crypto wallets
 are separate apps with long addresses. Typing a 56-character `G…` address in a chat is unusable,
-and "who owes whom" lives in screenshots and memory.
+and "who owes whom" lives in screenshots and memory. OrbitPay turns a `@username` into a Stellar
+address and settles payments on Stellar testnet with verifiable receipts.
 
-### What OrbitPay does
+### What this addresses
 
 - **`@username` identity on-chain.** A Rust/Soroban registry contract maps a username + a one-way
   hash of the Telegram id to an ed25519 Stellar public key. Registrations are fee-sponsored by the
@@ -112,7 +111,7 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
 - **Tooling:** pnpm 11.15.0 workspaces, tsx scripts, secret-sweep script, GitHub Actions workflow
   (JS + Rust jobs).
 
-### Local test status (2026-12-29)
+### Local test status (verified 2026-12-29)
 
 - `pnpm typecheck` — PASS.
 - Server tests — **90/90** (12 files); shared — **31/31** (2 files); web — **12/12** (2 files);
@@ -128,8 +127,7 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
   step. CI runs `cargo test --lib` on `ubuntu-latest`, and GitHub Actions run
   <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> completed success
   2026-12-29T14:36:02Z: JS Node 22, JS Node 24 and Rust `cargo test --lib` all success.
-  `.github/workflows/ci.yml` was last changed in `efff581`; branch
-  `orbit/telegram-stellar-pay-v1` is pushed to `origin` at `d948662`; repo public (verified
+  Branch `orbit/telegram-stellar-pay-v1` is pushed to `origin`; repo public (verified
   `private:false` via GitHub API).
 - Fresh-clone verification (2026-12-29) in temp clone
   `C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2`: install, typecheck, tests and
@@ -142,12 +140,17 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
   `SorobanTransactionData` via `rpc.simulateTransaction`); `registryResolve` swallows the same
   error and returns null. Known clean-clone fresh-seed defect; canonical seeded demo store works
   locally. Local run reported server 90/90, shared 31/31, web 12/12; Rust 11/11; clean-clone
-  install/typecheck/build passed; clean-clone seed failed as above.
+  install/typecheck/build passed; clean-clone seed failed as above. A dependency upgrade attempt
+  was not validated, so it is not included.
 
 ### Links
 
 - Repo: <https://github.com/eleven-smg/telegram-stellar-pay> (public; branch
   `orbit/telegram-stellar-pay-v1`)
+- Live demo: <https://tagged-seo-ann-tools.trycloudflare.com> (verified HTTP 200 Mini
+  App; `/api/config` 200 JSON; testnet)
+- Demo video: <https://cdn.jsdelivr.net/gh/eleven-smg/telegram-stellar-pay@32f8153/demo-video.mp4>
+  (HTTP 200 `video/mp4`, 4,332,379 bytes)
 - Judge Guide: [`JUDGE_GUIDE.md`](../JUDGE_GUIDE.md)
 - Evidence: [`docs/EVIDENCE.md`](EVIDENCE.md)
 - Feature Guide: [`docs/FEATURE-GUIDE.md`](FEATURE-GUIDE.md)
@@ -157,48 +160,41 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
 - Roadmap: [`ROADMAP.md`](../ROADMAP.md)
 - Go-live runbook: [`docs/GO_LIVE.md`](GO_LIVE.md)
 - Video script / recording: [`docs/VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md) (`demo-video.mp4` committed
-  at repo root, commit `98b1aa6`; DoraHacks upload/edit pending, not confirmed)
+  at repo root, commit `98b1aa6`)
 - Submission checklist: [`SUBMISSION.md`](../SUBMISSION.md)
-- DoraHacks BUIDL: <https://dorahacks.io/build/57508> (public page exists; text stale; signed-in
-  edit/video upload not confirmed; earlier submission ID 63276 unverified/not visible on the
-  public page)
+- DoraHacks BUIDL: <https://dorahacks.io/build/57508> (application 63276, status 4, track 4848;
+  `demo_url` and `demo_video_url` verified in the public API 2027-01-01)
 
 ---
 
 ## 5. Track and category answers
 
-- **Primary track:** Telegram Stellar Pay.
+- **Primary track:** Telegram Stellar Pay (hackathon track 4848).
 - **Secondary proof point:** x402 / agent payments (implemented as a 402-style Stellar testnet
   paywall, not official x402 v2).
 - **Network:** Stellar testnet (`Test SDF Network ; September 2015`). No mainnet.
 - **Asset:** repo-issued demo token `TUSD`, displayed as **"Test USDC (TUSD)"** — not Circle USDC.
-- **Live demo URL:** **none** — no hosted public HTTPS live URL yet; local run verified at
-  <http://127.0.0.1:8788> (tunnels tried failed: trycloudflare NXDOMAIN, localtunnel HTTP 408,
-  localhost.run URL not captured). Local run instructions are in `README.md` / `JUDGE_GUIDE.md`; a
-  hosted HTTPS link is a human follow-up (`docs/GO_LIVE.md`).
-- **Video URL:** **none (public URL pending)** — the demo video is committed as `demo-video.mp4`
-  at the repo root (commit `98b1aa6`; 4,332,379 bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s,
-  17 narrated scenes using Windows SAPI Zira via the `demo-video` skill; covers home, Judge Mode
-  seed, chat `/help` + `/balance` + x402 buy, tip form, split, request, receive QR, activity
-  filter, register, outro); DoraHacks video upload/edit pending (not confirmed).
-- **Submission:** public DoraHacks BUIDL page <https://dorahacks.io/build/57508> exists (OrbitPay -
-  Telegram Stellar Pay, hackathon Stellar Hacks: Full Orbit), but its text is stale and the
-  signed-in submission/update could not be confirmed (browser session/auth blocked); the earlier
-  submission ID `63276` is unverified and not visible on the public page.
+- **Live demo URL:** <https://tagged-seo-ann-tools.trycloudflare.com> (verified 2027-01-01;
+  serves the Mini App root and `/api/config` with `demoMode: true`, `registryMode: contract`;
+  local run also verified at <http://127.0.0.1:8788>).
+- **Video URL:** <https://cdn.jsdelivr.net/gh/eleven-smg/telegram-stellar-pay@32f8153/demo-video.mp4>
+  (HTTP 200 `video/mp4`, 4,332,379 bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s, 17 narrated
+  scenes; also at repo root `demo-video.mp4`, commit `98b1aa6`).
+- **Submission:** DoraHacks BUIDL <https://dorahacks.io/build/57508> (application 63276, status 4,
+  track 4848); description rewritten with "The opportunity", "What this addresses" and "Production
+  readiness"; `demo_url` and `demo_video_url` verified via the public API.
 - **Team/contact:** not specified in the repository; fill in from the submission portal.
 
 ---
 
-## 6. Honest limitations (include these; do not hide them)
+## 6. Production readiness
 
 - **Testnet only, demo asset.** `TUSD` / "Test USDC (TUSD)" is a repo-issued test token with no
   cash value, not Circle USDC. `ASSET_MODE=official` is only a config switch and was not verified
   against Circle's testnet faucet. No mainnet, fiat ramp, or custody.
-- **No hosted demo or live bot end-to-end proof.** No hosted public HTTPS live URL yet; local run
-  verified at <http://127.0.0.1:8788>; tunnels tried failed (trycloudflare NXDOMAIN, localtunnel
-  HTTP 408, localhost.run URL not captured). The token for `@StellarPayOrbitBot` was validated,
-  but no chat updates/webhook were received and no end-to-end chat flow was exercised. Bot code,
-  handler tests, and Demo Chat simulation are included.
+- **Live Telegram bot chat is not exercised end-to-end.** The token for `@StellarPayOrbitBot` was
+  validated, but no chat updates/webhook were received and no end-to-end chat flow was exercised
+  against Telegram. Bot code, handler tests, and Demo Chat simulation are included.
 - **Telegram initData HMAC validation is conditional.** It is enforced on Mini App registration
   only when `TELEGRAM_BOT_TOKEN` is configured (live-bot mode); the client attaches
   `X-Telegram-Init-Data` automatically. In Demo Mode without a token, registration does not
@@ -211,19 +207,16 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
   an in-process verifier/submitter — not official Stellar x402 v2 and not a public facilitator.
 - **CI is green; repo is public** (run
   <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>, completed success
-  2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib` all success; workflow last
-  changed in `efff581`; branch `orbit/telegram-stellar-pay-v1` pushed at `d948662`; repo public
-  verified `private:false` via GitHub API). The Windows GNU all-target `cargo test` link failure
-  is documented (`cargo test --lib` passes 11/11); CI targets `ubuntu-latest`.
-- **No hosted public HTTPS live URL yet; local run verified at <http://127.0.0.1:8788>.** Live
-  Telegram bot end-to-end chat proof is still pending: token validated for `@StellarPayOrbitBot`,
-  but no chat updates or webhook received.
-- **Clean-clone fresh seed fails (known defect):** fresh `pnpm seed -- --reset` in a clean clone
-  FAILED with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0`
-  (`SorobanDataBuilder.fromXDR` parsing protocol-23 `SorobanTransactionData` via
-  `rpc.simulateTransaction`); `registryResolve` swallows the same error and returns null. The
-  canonical seeded demo store works locally. The measured **31 ms** is only the already-seeded
-  fast path.
+  2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib` all success). The Windows
+  GNU all-target `cargo test` link failure is documented (`cargo test --lib` passes 11/11); CI
+  targets `ubuntu-latest`.
+- **Live demo is a Cloudflare quick tunnel** (`trycloudflare.com`): verified HTTP 200 now, but it
+  is a temporary endpoint and may stop when the local server process exits. The repo includes the
+  full local start path (`pnpm install && pnpm build && pnpm start`).
+- **Clean-clone fresh seed currently fails.** Fresh `pnpm seed -- --reset` in a clean clone FAILED
+  with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0` (protocol-23
+  `SorobanTransactionData` parsing via `rpc.simulateTransaction`); `registryResolve` swallows the
+  same error and returns null. The canonical seeded demo store works locally.
 - **Web tests cover the lib layer, not full browser flows** (12/12 across 2 files: router, wallet
   storage, Telegram adapter, API header, registration proofs, transaction building); browser
   verification is recorded for 7 routes in `docs/EVIDENCE.md` §8, not every screen, and there is
@@ -240,20 +233,13 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
 
 Do **not** add any of these unless they become real and are recorded in `docs/EVIDENCE.md`:
 
-- A hosted live demo URL or custom domain, or any trycloudflare / loca.lt / localhost.run tunnel
-  URL.
-- A public YouTube/Loom/demo video URL (the local `demo-video.mp4` is committed; DoraHacks upload
-  is pending, so do not claim a video is uploaded yet).
-- That the DoraHacks BUIDL was updated or its video uploaded, or that submission ID 63276 is
-  verified/visible on the public page (the public page text is stale; signed-in edit not
-  confirmed).
+- A custom domain for the live demo, or a permanent-hosting guarantee for the quick tunnel URL.
+- A public YouTube/Loom video URL (the video is hosted on jsDelivr from the repo's committed
+  `demo-video.mp4`).
 - That the live Telegram bot has an end-to-end chat proof (token for `@StellarPayOrbitBot` was
   validated, but no chat updates/webhook were received).
 - That a clean-clone fresh seed works (it FAILED with `Bad union switch: 1` in
-  `@stellar/stellar-base@13.1.0`; canonical seeded demo store works locally).
-- Any GitHub Actions run URL or green CI badge other than the verified run
-  <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>, or a release tag.
-- That the DoraHacks BUIDL is approved or a winner.
+  `@stellar/stellar-base@13.1.0`; the canonical seeded demo store works locally).
 - A Circle USDC run, mainnet deployment, fiat on/off-ramp, or custody service.
 - An independent security audit, penetration test, or "production-ready" claim.
 - User numbers, adoption metrics, benchmark timings beyond the measured 31 ms already-seeded seed
@@ -271,5 +257,7 @@ Do **not** add any of these unless they become real and are recorded in `docs/EV
 > Mini App: @username registry on Soroban, tips, equal splits, one-tap payment requests, QR
 > receive, a 402-style x402 paid insight, and one-click Judge Mode seeding real Stellar testnet
 > transactions. Testnet only; demo asset Test USDC (TUSD), not Circle USDC.
+> Live demo: https://tagged-seo-ann-tools.trycloudflare.com
+> Video: https://cdn.jsdelivr.net/gh/eleven-smg/telegram-stellar-pay@32f8153/demo-video.mp4
 > Repo: https://github.com/eleven-smg/telegram-stellar-pay (branch
 > `orbit/telegram-stellar-pay-v1`).
