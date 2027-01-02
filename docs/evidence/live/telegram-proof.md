@@ -1,10 +1,14 @@
 # Telegram Bot Evidence
 
 > Historical evidence (2026-12-31 local run; the trycloudflare `PUBLIC_BASE_URL` below is retired).
-> The current hosted demo is Render Free at <https://orbitpay-stellar-demo.onrender.com/> and runs
-> in Demo Mode without a bot token (verified 2027-01-02; see `docs/EVIDENCE.md`).
+> **Update 2027-01-02:** the hosted Render Free demo at <https://orbitpay-stellar-demo.onrender.com/>
+> now runs the live Telegram bot in long-polling mode (`botMode: polling`), with the
+> `@StellarPayOrbitBot` token set only as a hidden Render env var, 8 commands registered and the
+> Mini App menu button set to the Render URL. `/api/bot/simulate` returns 403 and browser
+> registration requires Telegram initData (401 without it). A real Telegram user `/start` and bot
+> reply have not yet been witnessed. See `docs/EVIDENCE.md` section 16.
 
-## Status: DEMO MODE ACTIVE with available token
+## 2026-12-31 Status: Demo Mode active locally with token validated (historical)
 
 ### Bot Token Validation ✅
 - **Token source:** `C:\Users\Devine\.config\opencode\.secrets\telegram-bot-token.txt`
@@ -46,30 +50,28 @@ When `TELEGRAM_BOT_TOKEN` is not set, the server runs in demo mode with:
 - **Simulate command:** `{"chatId": "12345", "text": "/start"}`
 - **Response:** Bot commands array: ["start","wallet","balance","register","tip","split","pay","help"]
 
-### Current Status
-- **Bot Status:** Running in demo-mode (no live Telegram)
-- **Bot Commands:** Available via demo simulation
-- **Webhook:** Not configured (long-polling mode)
+### Current Status (2027-01-02)
+- **Bot Status:** Live on Render in long-polling mode (`botMode: polling`); token stored only in Render env vars
+- **Bot API checks:** `getMe` `@StellarPayOrbitBot` id `9096306872`; `getMyCommands` 8 commands; `getChatMenuButton` `web_app` "Open OrbitPay" at the Render URL; `getWebhookInfo` URL empty
+- **Web Simulate:** `POST /api/bot/simulate` returns 403 `forbidden`; web chat page is read-only with a Telegram link
+- **Real user chat:** not yet witnessed (no user message/reply observed)
 
-### Server Configuration
-From `/api/config` endpoint:
+### Server Configuration (2027-01-02 live Render)
+From `GET https://orbitpay-stellar-demo.onrender.com/api/config`:
 ```json
 {
-  "botUsername": null,
-  "publicBaseUrl": "http://localhost:8787",
-  "demoMode": true,
+  "botUsername": "StellarPayOrbitBot",
+  "publicBaseUrl": "https://orbitpay-stellar-demo.onrender.com",
+  "botMode": "polling",
+  "telegramAuthRequired": true,
   "botCommands": ["start","wallet","balance","register","tip","split","pay","help"]
 }
 ```
 
-## Next Steps to Enable Live Bot
-1. Configure server with Telegram token from secure vault:
-   ```bash
-   TELEGRAM_BOT_TOKEN=<from secured vault>
-   PUBLIC_BASE_URL=https://planner-governments-trout-spectacular.trycloudflare.com
-   ```
+## Next Step for Live Chat Proof
+1. Open `@StellarPayOrbitBot` in Telegram and send `/start`.
+2. Confirm the bot reply arrives and the "Open OrbitPay" menu button opens the Render Mini App.
+   (A real user message/reply has not yet been witnessed.)
 
-2. Server will auto-configure long-polling and respond to bot commands
-
-**Timestamp:** 2027-01-01T00:06:39Z
-**Verified by:** Environment variables, server config endpoint
+**Original timestamp:** 2027-01-01T00:06:39Z (historical local Demo Mode state)
+**Updated:** 2027-01-02 (live Render polling state; see `docs/EVIDENCE.md` section 16)

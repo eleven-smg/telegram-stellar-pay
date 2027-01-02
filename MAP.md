@@ -139,7 +139,7 @@ passkey smart accounts, MCP tool server, production moderation, native apps.
 | Risk | Mitigation / pre-approved fallback |
 |---|---|
 | Soroban toolchain too slow | Backend registry with identical API, keep tested Rust source, document honestly (DECISIONS D-002) |
-| No bot token (human-only) | Demo Mode simulated chat + mocked-API tests; SUBMISSION lists BotFather step |
+| Bot token / live chat | Resolved 2027-01-02: `@StellarPayOrbitBot` token set as hidden Render env var, long-polling active (`botMode: polling`), 8 commands + Mini App menu button verified; real user `/start` reply still pending; tokenless Demo Mode covers local judging |
 | Official USDC unobtainable | Clearly-labeled demo USDC SAC + faucet script; `ASSET_MODE` switch |
 | No HTTPS host credential | Local run + `JUDGE_GUIDE.md`; hosting listed as human follow-up |
 | Native module build issues on Windows | `node:sqlite` avoided; JSON store with atomic writes (no native deps) |

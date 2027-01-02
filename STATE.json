@@ -2,22 +2,23 @@
   "current_version": "v1.0.0",
   "current_phase": "P8",
   "current_task": "COMPLETE (20/20 tasks done)",
-  "last_commit": "98b1aa6",
-  "updated_at": "2026-12-29T19:53:18Z",
-  "test_status": "Local: server 90/90 (12 files), shared 31/31, web 12/12 (2 files), typecheck exit 0, cargo test --lib 11/11, secret sweep clean (143 tracked files, 0 leaks). CI run 52542616692 SUCCESS 2026-12-29T14:36:02Z (Node 22, Node 24, Rust). Clean clone: install/typecheck/build passed; setup-testnet + deploy-registry passed; fresh seed FAILED Bad union switch: 1 (protocol-23 XDR parse in @stellar/stellar-base@13.1.0; known defect).",
-  "next_up": "Hosted demo live on Render Free at https://orbitpay-stellar-demo.onrender.com/ (verified 2027-01-02; AUTO_SEED=1; GitHub Actions keepalive loops every ~4 min). Human follow-ups: fix fresh-seed SDK parse defect; upload demo video/edit DoraHacks BUIDL; configure Telegram bot token and prove live bot chat; security audit; official x402 v2/Circle USDC.",
+  "last_commit": "3db9e4d",
+  "updated_at": "2027-01-02T18:10:00Z",
+  "test_status": "Local 2027-01-02: server 90/90 (12 files), shared 31/31, web 12/12 (2 files), typecheck pass, web build pass (133 JS tests). Local smoke with dummy token on port 8799 verified config botMode polling, simulate 403, register 401, bundle notices; port closed. Earlier CI run 52542616692 SUCCESS 2026-12-29 (Node 22, Node 24, Rust). Clean-clone fresh seed failed earlier with Bad union switch: 1 in @stellar/stellar-base@13.1.0 (historical defect; canonical seeded store works).",
+  "next_up": "Live Telegram bot @StellarPayOrbitBot is configured on Render Free (hidden TELEGRAM_BOT_TOKEN) and polling; /api/health botMode=polling, 8 commands and Mini App menu button verified via Telegram API. Human follow-ups: send /start to @StellarPayOrbitBot to witness a live reply; upload demo video on DoraHacks (BUIDL page text updated 2027-01-02); security audit; official x402 v2/Circle USDC; Render auto-deploy is inactive so code changes need manual deploy.",
   "hosted_demo": {
     "url": "https://orbitpay-stellar-demo.onrender.com/",
     "host": "Render Free web service srv-dcsghnn40ujc73f3b5sg (Hobby workspace OrbitPay Demo, region Oregon, no card)",
-    "verified": "2027-01-02: /api/health 200, / 200 + assets 200, /api/config 200 with Render publicBaseUrl, /api/demo/status seeded true, /api/x402/offer 200",
-    "mode": "demoMode true, registryMode backend, AUTO_SEED=1, no bot token",
+    "verified": "2027-01-02: /api/health 200 (botMode polling), / 200 + assets 200, /api/config 200 with Render publicBaseUrl + telegramAuthRequired true, /api/demo/status seeded true, /api/x402/offer 200, /api/bot/feed mode polling, /api/bot/simulate 403, /api/registry/register without initData 401",
+    "mode": "demoMode true, registryMode backend, AUTO_SEED=1, live Telegram bot polling (@StellarPayOrbitBot, 8 commands, web_app menu button)",
+    "deploy_commit": "3db9e4d (deploy dep-dcsjlh942hec73dks0vg; initial bot-token deploy dep-dcsjgivb9u1s73dmlbug at a4c2fd5)",
     "keepalive": ".github/workflows/keepalive.yml and keepalive-b.yml in eleven-smg/trustlayer: chained 5h45m loops pinging every ~4 min"
   },
   "blockers": [
-    "Known defect: fresh seed in clean clone fails with Bad union switch: 1 (protocol-23 SorobanTransactionData parse in @stellar/stellar-base@13.1.0); canonical seeded store works.",
-    "Live Telegram bot chat proof missing (token validated for @StellarPayOrbitBot, no chat updates/webhook; Render service runs Demo Mode without a bot token).",
-    "DoraHacks signed-in edit/video upload not confirmed; public page https://dorahacks.io/build/57508 text stale.",
-    "No live Telegram bot chat proof (token validated, no updates/webhook).",
+    "Known historical defect: fresh seed in clean clone failed with Bad union switch: 1 (protocol-23 SorobanTransactionData parse in @stellar/stellar-base@13.1.0); canonical seeded store works.",
+    "Live Telegram bot chat reply not yet witnessed end-to-end: bot is polling and commands/menu button are set; a real user message/reply has not been observed.",
+    "DoraHacks BUIDL page https://dorahacks.io/build/57508 text/link updated 2027-01-02 via signed-in Chrome; video upload/edit still unconfirmed.",
+    "Render auto-deploy did not trigger on later pushes; code changes need manual deploy (current code 3db9e4d deployed).",
     "Human-only residual: no security audit, custom 402-style x402 not official v2, plaintext localStorage key, no browser E2E suite."
   ],
   "deployments": {

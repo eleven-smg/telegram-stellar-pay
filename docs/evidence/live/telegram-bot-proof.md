@@ -1,7 +1,13 @@
 # Telegram Bot Live Proof - OrbitPay
 
+> **Update 2027-01-02:** the bot is now live on Render Free in long-polling mode
+> (`https://orbitpay-stellar-demo.onrender.com/`, `/api/health` reports `botMode: polling`). The
+> token is stored only as a hidden `TELEGRAM_BOT_TOKEN` Render env var. The menu button now opens
+> `https://orbitpay-stellar-demo.onrender.com/` (verified via `getChatMenuButton`). `getUpdates`
+> was still empty, so no real Telegram user chat has been witnessed yet.
+
 ## Bot Token Validation
-**Location:** `~/.config/opencode/.secrets/telegram-bot-token.txt` (never printed)
+**Location:** local secret vault only for the initial validation (never printed); now configured as a hidden Render env var
 
 ### getMe Response
 ```
@@ -76,7 +82,7 @@ From `getMyCommands`:
         "type": "web_app",
         "text": "Open OrbitPay",
         "web_app": {
-            "url": "https://orbitpay.example/"
+            "url": "https://orbitpay-stellar-demo.onrender.com/"
         }
     }
 }

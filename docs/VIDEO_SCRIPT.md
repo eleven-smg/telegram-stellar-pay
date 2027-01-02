@@ -193,11 +193,11 @@ voiceover, plus two short cutaways to stellar.expert transaction pages.
   fee-sponsored registrations. Everything in this demo is testnet only - the asset is a demo token
   called Test USDC, not Circle USDC. Links to the code, the judge guide and every transaction hash
   are in the repo. A hosted public HTTPS link and an end-to-end live Telegram chat proof are the
-  main human follow-ups still pending." *(Recorded narration from the earlier script says the live
-  bot token and public host are the only follow-ups left; current verified status: bot token for
-  `@StellarPayOrbitBot` validated but no chat updates/webhook, no hosted public HTTPS live URL yet,
-  local run verified at `http://127.0.0.1:8788`, DoraHacks video upload/edit pending/not
-  confirmed, clean-clone fresh seed known defect.)*
+  main human follow-ups still pending." *(Recorded narration is historical. Current verified
+  status 2027-01-02: hosted Render demo live at `https://orbitpay-stellar-demo.onrender.com/`
+  with `@StellarPayOrbitBot` polling (`botMode: polling`, 8 commands, Mini App menu button set);
+  DoraHacks BUIDL page text/link updated; still pending: a real Telegram user `/start` reply
+  witness, DoraHacks video upload/edit (not confirmed), and the clean-clone fresh-seed defect.)*
 - **On-screen end card:** repo `https://github.com/eleven-smg/telegram-stellar-pay` (branch
   `orbit/telegram-stellar-pay-v1`), `JUDGE_GUIDE.md`, `docs/EVIDENCE.md`.
 

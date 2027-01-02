@@ -351,8 +351,11 @@ wallet and a registered `@username`.
   attaches `Telegram.WebApp.initData` automatically). The server verifies the HMAC-SHA256
   WebAppData signature, requires a valid `auth_date` (max 24 h old, at most 5 min in the future),
   requires a `user` with an id, derives `tgHash` from the verified Telegram user id, and returns
-  HTTP **401** `telegram_auth_failed` when missing/invalid. In Demo Mode (no bot token) no initData
-  is required for local judging and client-supplied Telegram ids are not authenticated.
+  HTTP **401** `telegram_auth_failed` when missing/invalid. The hosted Render demo sets the token,
+  so opening the Register page in a normal browser shows a **Registration requires Telegram**
+  notice with an **Open @StellarPayOrbitBot in Telegram** button instead of the form (verified:
+  live registration POST without initData returns 401). In Demo Mode (no bot token) no initData is
+  required for local judging and client-supplied Telegram ids are not authenticated.
 - On-chain evidence: contract
   `CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75`, deploy tx `57bbe844...`; live
   contract-mode registration tx `b0a37d9d...` (`docs/EVIDENCE.md` §3, §11).
@@ -364,17 +367,23 @@ wallet and a registered `@username`.
 ### Demo chat (`#/chat`)
 
 - Header **Demo chat**; subtitle shows `@<botUsername> · simulated right here` when a bot username
-  is configured, otherwise "Simulated bot commands"; refresh icon.
+  is configured, otherwise "Simulated bot commands"; when the live bot is polling it shows
+  `@<botUsername> · live on Telegram`; refresh icon.
+- **Live bot notice (polling mode):** the page shows "Live Telegram bot is running", an **Open
+  @StellarPayOrbitBot** button linking to `https://t.me/StellarPayOrbitBot`, and a read-only feed.
+  Quick chips, input, Send, and callback command buttons are disabled.
 - **Premium insight** card (x402 shop) at the top — see below.
 - Chat feed loads from `GET /api/bot/feed`; bubbles render message text (HTML stripped) and any
-  inline buttons (URL buttons open links; callback buttons send the callback/text as a command).
+  inline buttons (URL buttons open links; callback buttons send the callback/text as a command in
+  Demo Mode).
 - Quick chips: `/start`, `/tip @alice 5`, `/split 30 @bob @carol`, `/pay 12.5 pizza`, `/balance`,
-  `/help`.
+  `/help` (Demo Mode only).
 - Message input (max 500 characters) + **Send** button; while sending, the bot shows
-  "bot is typing…".
+  "bot is typing…" (Demo Mode only).
 - Sending calls `POST /api/bot/simulate` with the current username/Telegram name. **This endpoint
-  returns 403 when `DEMO_MODE` is off or when `TELEGRAM_BOT_TOKEN` is configured**, so judges see
-  real bot output in that case; the chat page shows a warning toast on failure.
+  returns 403 when `DEMO_MODE` is off or when `TELEGRAM_BOT_TOKEN` is configured**; the live Render
+  service sets the token, so the page stays in read-only live mode instead of showing a failing
+  send control.
 
 ### Telegram bot commands (engine + grammY adapter)
 
@@ -395,12 +404,15 @@ Supported commands:
 - Non-command text like `tip @bob 1` is nudged to `/tip @bob 1`; other text gets a friendly
   "I work with commands" reply.
 - Unknown commands return a friendly error with a link to open the app.
-- **Live bot:** setting `TELEGRAM_BOT_TOKEN` makes the server start grammY **long-polling** (no
-  webhook needed), register commands, disable `/api/bot/simulate`, and require a verified
-  `X-Telegram-Init-Data` header on Mini App registration (see §12). **Not end-to-end verified in
-  this repo**: the bot token for `@StellarPayOrbitBot` was validated, but no chat updates or
-  webhook were received and no chat flow was exercised. No token is committed; creating the bot
-  with @BotFather is a human step (see `docs/GO_LIVE.md`).
+- **Live bot (verified live on Render 2027-01-02):** `@StellarPayOrbitBot` is configured on the
+  Render Free service with a hidden `TELEGRAM_BOT_TOKEN` env var and runs grammY **long-polling**
+  (no webhook). `/api/health` reports `botMode: polling`, `/api/config` reports `botMode: polling`
+  and `telegramAuthRequired: true`, `/api/bot/simulate` returns 403, and the web chat page is
+  read-only with a Telegram link. Telegram API `getMyCommands` shows 8 commands
+  (`/start /wallet /balance /register /tip /split /pay /help`); `getChatMenuButton` shows a
+  `web_app` button "Open OrbitPay" at `https://orbitpay-stellar-demo.onrender.com/`; webhook URL
+  is empty. **Not yet witnessed end-to-end:** a real Telegram user sending `/start` and receiving
+  a reply. The token is stored only in Render env vars and is never committed.
 
 ### x402 Premium insight
 
@@ -614,21 +626,25 @@ limit is **200 KB**; errors return `{error, code, details?}`. CORS allows only t
 
 - **Testnet only; demo asset.** `TUSD` / "Test USDC (TUSD)" is a repo-issued test token, not
   Circle USDC. No mainnet, no fiat ramp, no custody.
-- **No live Telegram bot end-to-end proof.** Bot code, handler tests, and Demo Mode chat
-  simulation are present; the token for `@StellarPayOrbitBot` was validated, but no chat updates
-  or webhook were received and no end-to-end chat flow was exercised. `TELEGRAM_BOT_TOKEN` from
-  @BotFather is a human step.
+- **Live Telegram bot chat reply not yet witnessed end-to-end.** `@StellarPayOrbitBot` is
+  configured on Render and polling; commands and Mini App menu button are registered and
+  `/api/bot/simulate` is 403. A real user message and bot reply have not yet been observed; send
+  `/start` to `@StellarPayOrbitBot` to confirm. Bot code, handler tests, and tokenless Demo Mode
+  chat simulation are present. `TELEGRAM_BOT_TOKEN` is stored only in Render env vars.
 - **Hosted public HTTPS demo (verified 2027-01-02):** <https://orbitpay-stellar-demo.onrender.com/>
-  on Render Free in its own Hobby workspace (no card). `/api/health` 200, `/` 200 with JS/CSS
-  assets 200, `/api/config` 200 with `publicBaseUrl` set to the Render URL, `/api/demo/status`
-  `seeded: true`, and `/api/x402/offer` 200. Render's free disk is ephemeral and the instance
-  sleeps after 15 minutes idle; `AUTO_SEED=1` re-seeds real testnet demo transactions after cold
-  starts, and GitHub Actions keepalive loops in `eleven-smg/trustlayer` ping `/api/health` every
-  ~4 minutes (chained 5h45m runs). The earlier tunnel URLs are retired.
+  on Render Free in its own Hobby workspace (no card). `/api/health` 200 (`botMode: polling`),
+  `/` 200 with JS/CSS assets 200, `/api/config` 200 with `publicBaseUrl` set to the Render URL and
+  `telegramAuthRequired: true`, `/api/demo/status` `seeded: true`, and `/api/x402/offer` 200.
+  Render's free disk is ephemeral and the instance sleeps after 15 minutes idle; `AUTO_SEED=1`
+  re-seeds real testnet demo transactions after cold starts, and GitHub Actions keepalive loops in
+  `eleven-smg/trustlayer` ping `/api/health` every ~4 minutes (chained 5h45m runs). The earlier
+  tunnel URLs are retired. Code commit `3db9e4d` is deployed (deploy `dep-dcsjlh942hec73dks0vg`).
 - **Telegram initData HMAC validation is conditional.** It is enforced on `POST
-  /api/registry/register` only when `TELEGRAM_BOT_TOKEN` is configured (the live-bot deployment);
-  the web client sends `X-Telegram-Init-Data` automatically. In Demo Mode (no bot token) there is
-  no Telegram authentication, and no other server endpoint establishes a Telegram user session.
+  /api/registry/register` only when `TELEGRAM_BOT_TOKEN` is configured (the hosted Render demo);
+  the web client sends `X-Telegram-Init-Data` automatically inside Telegram. Outside Telegram the
+  hosted Register page shows a "Registration requires Telegram" notice with a link to the bot and
+  the API returns 401 if called directly. In Demo Mode (no bot token) there is no Telegram
+  authentication, and no other server endpoint establishes a Telegram user session.
 - **Wallet secret is in browser `localStorage`** (unencrypted) for the demo — not production
   custody; no passkey/WebAuthn or encrypted keystore yet.
 - **No independent security audit.**
@@ -637,21 +653,24 @@ limit is **200 KB**; errors return `{error, code, details?}`. CORS allows only t
 - **Demo video is committed** as `demo-video.mp4` at the repo root (commit `98b1aa6`, 4,332,379
   bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s, 17 narrated scenes using Windows SAPI Zira via
   the `demo-video` skill; covers home, Judge Mode seed, chat `/help` + `/balance` + x402 buy, tip
-  form, split, request, receive QR, activity filter, register, outro). DoraHacks video upload/edit
-  pending (not confirmed).
+  form, split, request, receive QR, activity filter, register, outro). DoraHacks BUIDL page text
+  and live link were updated 2027-01-02 via signed-in Chrome; video upload/edit still pending
+  (not confirmed).
 - **CI is green; repo is public** (run
   <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>, completed success
   2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib` all success; workflow last
   changed in `efff581`; branch `orbit/telegram-stellar-pay-v1` pushed at `d948662`; repo public
   verified `private:false` via GitHub API).
-- **DoraHacks BUIDL public page exists** at <https://dorahacks.io/build/57508> (OrbitPay -
-  Telegram Stellar Pay, hackathon Stellar Hacks: Full Orbit), but its text is stale; signed-in
-  edit/video upload could not be confirmed (browser session/auth blocked). Earlier submission ID
-  `63276` is unverified and not visible on the public page. DoraHacks video upload/edit pending
-  (not confirmed).
-- **Hosted demo is live on Render; live Telegram bot proof is still pending.** Hosted URL:
-  <https://orbitpay-stellar-demo.onrender.com/> (Demo Mode, no bot token). Bot token validated for
-  `@StellarPayOrbitBot` but no chat updates/webhook or end-to-end chat proof.
+- **DoraHacks BUIDL public page updated 2027-01-02** at <https://dorahacks.io/build/57508>
+  (OrbitPay - Telegram Stellar Pay, hackathon Stellar Hacks: Full Orbit): signed-in Chrome
+  replaced the old trycloudflare link with the Render URL and updated the description with current
+  deployment/bot/transaction evidence; the saved page was verified in the browser. Earlier
+  submission ID `63276` is unverified and not visible on the public page. DoraHacks video
+  upload/edit pending (not confirmed).
+- **Hosted demo is live on Render; live Telegram bot chat reply is still pending.** Hosted URL:
+  <https://orbitpay-stellar-demo.onrender.com/> with `@StellarPayOrbitBot` polling
+  (`botMode: polling`), 8 commands and Mini App menu button set; a real user `/start` reply has not
+  yet been witnessed.
 - **Clean-clone fresh seed fails (known defect):** fresh `pnpm seed -- --reset` in a clean clone
   failed with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0`
   (`SorobanDataBuilder.fromXDR` parsing protocol-23 `SorobanTransactionData` via

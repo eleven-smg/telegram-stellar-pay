@@ -273,8 +273,10 @@ Settings**.
    When `TELEGRAM_BOT_TOKEN` is configured, the server also requires a Telegram-signed
    `X-Telegram-Init-Data` header (HMAC-SHA256 WebAppData scheme, 24 h max age, verified user id ->
    `tgHash`; missing/invalid returns 401 `telegram_auth_failed`). The frontend attaches the header
-   automatically inside Telegram. In Demo Mode (no bot token) registration works without initData
-   for local judging.
+   automatically inside Telegram. The hosted Render demo sets the token, so browser registration
+   outside Telegram returns 401 and the Register page shows a "Registration requires Telegram"
+   notice with a link to `@StellarPayOrbitBot`. In Demo Mode (no bot token) registration works
+   without initData for local judging.
 3. On-chain evidence: contract `CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75`, deploy
    tx `57bbe844...`; @alice/@bob/@carol resolve on-chain; live contract-mode registration tx
    `b0a37d9d...` (`docs/EVIDENCE.md` section 11).
@@ -301,11 +303,11 @@ Defaults come from `apps/server/src/env.ts` and `.env.example`:
 
 | Flag / condition | Default | Behavior |
 |---|---|---|
-| `DEMO_MODE` | `1` | Enables `POST /api/demo/reset` and the simulated bot chat (`/api/bot/simulate`). If `0`, reset returns 403 and the Reset button is disabled. |
+| `DEMO_MODE` | `1` | Enables `POST /api/demo/reset` and, when no bot token is set, the simulated bot chat (`/api/bot/simulate`). If `0`, reset returns 403 and the Reset button is disabled. |
 | `JUDGE_MODE` | `1` | Enables `POST /api/demo/seed` and the Judge Mode seed button. If `0`, the route returns 403 and the button is disabled; status is still readable. |
 | `STRICT_TX_VERIFY` | `1` | Server verifies submitted tip/split/request/x402 transactions on Horizon before recording them. |
 | `TELEGRAM_BOT_TOKEN` empty | empty | Bot runs in **Demo Mode**: no Telegram polling; chat is simulated in-app via `/api/bot/feed` + `/api/bot/simulate`. |
-| `TELEGRAM_BOT_TOKEN` set | - | grammY bot starts **long-polling** (no webhook needed); `/api/bot/simulate` returns 403 and the feed reports mode `polling`. **Not verified live** in this repo (no token committed; human-only BotFather step). |
+| `TELEGRAM_BOT_TOKEN` set | - | grammY bot starts **long-polling** (no webhook needed); `/api/bot/simulate` returns 403, `/api/bot/feed` reports mode `polling`, and the web chat page becomes read-only with a Telegram link. **Verified live on Render 2027-01-02:** `/api/health` `botMode: polling`, Telegram `getMyCommands` 8 commands, `getChatMenuButton` web_app URL set, webhook empty. Token is stored only in Render env vars; a real `/start` reply is still not witnessed. |
 | `REGISTRY_MODE` | `backend` in `.env.example` | `backend`: signed registration stored in the local mirror. `contract`: fee-sponsored Soroban registry call + mirror. `pnpm deploy:registry` writes `contract` + the new id to `.env`. Original deployment used contract mode with `CBG7LS2...`. |
 | `ASSET_MODE` | `demo` | `demo`: TUSD ("Test USDC (TUSD)") issued by the repo's issuer. `official`: Circle testnet USDC config (needs Circle faucet; human step, not verified). |
 | `X402_PRICE` / `X402_PRICE_STROOPS` / `X402_TTL_SECONDS` | `0.05` / `500000` / `180` | Price shown to the buyer, integer stroops charged, challenge validity window. |
@@ -417,20 +419,21 @@ No secrets are required by CI.
 
 ## 9. Human-only items (not verifiable in this repo)
 
-1. **Live Telegram bot:** bot token validated for `@StellarPayOrbitBot`, but no chat updates or
-   webhook were received and no end-to-end chat flow was exercised. Create/configure the bot with
-   @BotFather, set `TELEGRAM_BOT_TOKEN` (and `TELEGRAM_BOT_USERNAME`), restart the server. Demo Mode
-   covers judging without it.
+1. **Live Telegram bot chat reply:** `@StellarPayOrbitBot` is configured on Render with hidden
+   `TELEGRAM_BOT_TOKEN` and runs in long-polling mode (`botMode: polling`). Telegram API shows 8
+   commands and the Mini App menu button pointing at the Render URL, with no webhook. A real
+   Telegram user message/reply is still not witnessed; send `/start` to `@StellarPayOrbitBot` to
+   confirm. Without a token, Demo Mode covers local judging.
 2. **Public HTTPS host:** hosted on Render Free at <https://orbitpay-stellar-demo.onrender.com/>
-   (verified 2027-01-02: `/api/health` 200, Mini App + assets 200, `/api/config` 200 with Render
-   `publicBaseUrl`, auto-seed `seeded: true`, `/api/x402/offer` 200; GitHub Actions keepalive loops
-   pinging every ~4 minutes in chained 5h45m runs). The service runs Demo Mode (`AUTO_SEED=1`; ephemeral disk). To connect a real
-   Telegram bot, create/configure it with @BotFather, add `TELEGRAM_BOT_TOKEN`, and point the Mini
-   App / menu button at `https://orbitpay-stellar-demo.onrender.com/`. The earlier tunnel URLs are
-   retired.
+   (verified 2027-01-02: `/api/health` 200 with `botMode: polling`, Mini App + assets 200,
+   `/api/config` 200 with Render `publicBaseUrl` and `telegramAuthRequired: true`, auto-seed
+   `seeded: true`, `/api/x402/offer` 200; GitHub Actions keepalive loops pinging every ~4 minutes
+   in chained 5h45m runs). The service runs `AUTO_SEED=1` on an ephemeral disk with the live bot
+   attached. The earlier tunnel URLs are retired.
 3. **Demo video:** committed as `demo-video.mp4` at the repo root (commit `98b1aa6`, 4,332,379
    bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s, 17 narrated scenes using Windows SAPI Zira via
-   the `demo-video` skill); DoraHacks video upload/edit pending (not confirmed). Script/reference:
+   the `demo-video` skill); DoraHacks BUIDL page text/link was updated 2027-01-02, video
+   upload/edit still pending (not confirmed). Script/reference:
    [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md).
 4. **Optional official testnet USDC:** set `ASSET_MODE=official` and fund accounts via Circle's
    faucet (needs trustlines; not verified here).

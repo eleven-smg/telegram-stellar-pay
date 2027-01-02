@@ -194,14 +194,18 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
 - **Testnet only, demo asset.** `TUSD` / "Test USDC (TUSD)" is a repo-issued test token with no
   cash value, not Circle USDC. `ASSET_MODE=official` is only a config switch and was not verified
   against Circle's testnet faucet. No mainnet, fiat ramp, or custody.
-- **Live Telegram bot chat is not exercised end-to-end.** The token for `@StellarPayOrbitBot` was
-  validated, but no chat updates/webhook were received and no end-to-end chat flow was exercised
-  against Telegram. Bot code, handler tests, and Demo Chat simulation are included.
+- **Live Telegram bot chat reply not yet witnessed end-to-end.** `@StellarPayOrbitBot` is
+  configured on Render with hidden `TELEGRAM_BOT_TOKEN` and runs in long-polling mode
+  (`botMode: polling`); Telegram API shows 8 commands and the Mini App menu button, webhook empty.
+  A real user message/reply has not been observed. Bot code, handler tests, and tokenless Demo
+  Chat simulation are included.
 - **Telegram initData HMAC validation is conditional.** It is enforced on Mini App registration
-  only when `TELEGRAM_BOT_TOKEN` is configured (live-bot mode); the client attaches
-  `X-Telegram-Init-Data` automatically. In Demo Mode without a token, registration does not
-  require initData and Telegram identity is not authenticated. Verified by unit/API tests, not
-  against a live Telegram client here.
+  only when `TELEGRAM_BOT_TOKEN` is configured (the hosted Render demo sets it); the client
+  attaches `X-Telegram-Init-Data` automatically inside Telegram. Outside Telegram, the Register
+  page shows a "Registration requires Telegram" notice and the API returns 401. In Demo Mode
+  without a token, registration does not require initData and Telegram identity is not
+  authenticated. Verified by unit/API tests and a live 401 check; not yet by a full Telegram
+  client round-trip.
 - **Wallet secret is stored unencrypted in browser `localStorage`** for this demo — not production
   custody; no passkey/WebAuthn or encrypted keystore yet.
 - **No independent security audit.**
@@ -213,10 +217,12 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
   GNU all-target `cargo test` link failure is documented (`cargo test --lib` passes 11/11); CI
   targets `ubuntu-latest`.
 - **Live demo is hosted on Render Free** (`https://orbitpay-stellar-demo.onrender.com/`, verified
-  2027-01-02). It has an ephemeral disk, sleeps after 15 minutes idle, and is kept awake by a GitHub
-  Actions keepalive loops pinging every ~4 minutes in chained 5h45m runs; `AUTO_SEED=1` re-seeds real testnet demo transactions after
-  cold starts. There is no paid always-on SLA or custom domain. The earlier quick-tunnel URL is
-  retired. The repo includes the full local start path (`pnpm install && pnpm build && pnpm start`).
+  2027-01-02) with the live Telegram bot polling (`botMode: polling`, 8 commands, Mini App menu
+  button) and code commit `3db9e4d` deployed. It has an ephemeral disk, sleeps after 15 minutes
+  idle, and is kept awake by GitHub Actions keepalive loops pinging every ~4 minutes in chained
+  5h45m runs; `AUTO_SEED=1` re-seeds real testnet demo transactions after cold starts. There is
+  no paid always-on SLA or custom domain. The earlier quick-tunnel URL is retired. The repo
+  includes the full local start path (`pnpm install && pnpm build && pnpm start`).
 - **Clean-clone fresh seed currently fails.** Fresh `pnpm seed -- --reset` in a clean clone FAILED
   with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0` (protocol-23
   `SorobanTransactionData` parsing via `rpc.simulateTransaction`); `registryResolve` swallows the
@@ -237,11 +243,13 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
 
 Do **not** add any of these unless they become real and are recorded in `docs/EVIDENCE.md`:
 
-- A custom domain for the live demo, or a permanent-hosting guarantee for the quick tunnel URL.
+- A custom domain for the live demo, or a permanent-hosting guarantee for Render Free (15-minute
+  idle sleep, ephemeral disk, no SLA).
 - A public YouTube/Loom video URL (the video is hosted on jsDelivr from the repo's committed
   `demo-video.mp4`).
-- That the live Telegram bot has an end-to-end chat proof (token for `@StellarPayOrbitBot` was
-  validated, but no chat updates/webhook were received).
+- That the live Telegram bot has an end-to-end chat reply proof (`@StellarPayOrbitBot` is
+  configured and polling, commands and menu button are set, but no user message/reply has been
+  observed yet).
 - That a clean-clone fresh seed works (it FAILED with `Bad union switch: 1` in
   `@stellar/stellar-base@13.1.0`; the canonical seeded demo store works locally).
 - A Circle USDC run, mainnet deployment, fiat on/off-ramp, or custody service.

@@ -5,18 +5,18 @@
   "status": 4,
   "url": "https://dorahacks.io/build/57508",
   "submittedAt": "2026-12-29T15:24:00Z",
-  "lastUpdated": "2027-01-01T02:00:00Z",
+  "lastUpdated": "2027-01-02T18:20:00Z",
   "content": {
     "name": "OrbitPay - Telegram Stellar Pay",
     "vision": "Social payments in Telegram using Stellar testnet with @username as wallet address",
-    "description": "OrbitPay is a non-custodial Stellar wallet and social payments Mini App for Telegram. It enables /tip, /split, /pay and /request commands to work in chat while the Mini App handles signing, balances, QR receive and username registration against a Soroban contract. Every payment is a real Stellar testnet transaction verified on Horizon before it is recorded. A Demo Chat runs the same bot engine without a Telegram token for judging.",
+    "description": "OrbitPay is a non-custodial Stellar wallet and social payments Mini App for Telegram. It enables /tip, /split, /pay and /request commands to work in chat while the Mini App handles signing, balances, QR receive and username registration against a Soroban contract. Every payment is a real Stellar testnet transaction verified on Horizon before it is recorded. Live demo: https://orbitpay-stellar-demo.onrender.com/ with @StellarPayOrbitBot running in long-polling mode (8 commands, Mini App menu button). A Demo Chat runs the same bot engine without a Telegram token for local judging.",
     "github_url": "https://github.com/eleven-smg/telegram-stellar-pay",
     "branch": "orbit/telegram-stellar-pay-v1",
-    "demo_url": null,
+    "demo_url": "https://orbitpay-stellar-demo.onrender.com/",
     "demo_video_url": null,
     "repoVerified": true,
     "repoPublic": true,
-    "ciUrl": "https://github.com/eleven-smg-telegram-stellar-pay/actions/runs/52542616692"
+    "ciUrl": "https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692"
   },
   "links": [
     {
@@ -27,5 +27,5 @@
   ],
   "team_description": "Project by Devine - non-custodial Telegram Stellar Pay Mini App for testnet social payments",
   "tracks": ["Telegram Stellar Pay"],
-  "notes": "Live HTTPS URL not available due to tunnel instability. Bot token validated as @StellarPayOrbitBot but no live chat proof. Seed defect fixed with SDK upgrade to @stellar/stellar-sdk@^14.6.1."
+  "notes": "Live demo on Render Free (verified 2027-01-02): /api/health 200 with botMode=polling, /api/config botMode=polling and telegramAuthRequired=true, /api/bot/simulate 403, /api/registry/register without Telegram initData 401. @StellarPayOrbitBot token stored only in hidden Render env vars; 8 commands and web_app menu button verified via Telegram API. A real Telegram user /start reply has not yet been witnessed. DoraHacks BUIDL page text/link updated 2027-01-02; video upload/edit pending (not confirmed). Earlier trycloudflare tunnel URLs are retired. Seed defect fixed with SDK upgrade to @stellar/stellar-sdk@^14.6.1."
 }

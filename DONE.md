@@ -8,14 +8,14 @@ Built for **Stellar Hacks: Full Orbit**. Testnet only; never real funds. Demo as
 - **Repo (public):** https://github.com/eleven-smg/telegram-stellar-pay
 - **Branch:** `orbit/telegram-stellar-pay-v1`
 - **Tag:** `v1.0.0` at `363ee91`
-- **Commit:** `a74b5b7` - docs: add live tunnel and bot evidence files
+- **Commit:** latest code deploy `3db9e4d` (Render deploy `dep-dcsjlh942hec73dks0vg` live 2027-01-02T17:59:38Z); docs updated after it do not change the app
 - **CI (green):** https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692 — completed success `2026-12-29T14:36:02Z` (JS Node 22, JS Node 24, Rust `cargo test --lib`)
 - **Demo video:** [`demo-video.mp4`](demo-video.mp4) at repo root (commit `98b1aa6`; 4,332,379 bytes; 1920x1080; 30 fps; H.264 + AAC; 137.661 s; 17 narrated scenes, Windows SAPI Zira)
-- **DoraHacks BUIDL:** https://dorahacks.io/build/57508 (ID 63276, submitted 2026-12-29, status 4/approved)
-- **Live HTTPS URL (Render Free, verified 2027-01-02):** https://orbitpay-stellar-demo.onrender.com/ (`/api/health` 200, Mini App root + JS/CSS 200, `/api/config` 200 with Render `publicBaseUrl`, `/api/demo/status` seeded true, `/api/x402/offer` 200). The earlier 2026-12-31 trycloudflare tunnel URL is retired.
+- **DoraHacks BUIDL:** https://dorahacks.io/build/57508 (page live link and description updated 2027-01-02 via signed-in Chrome and verified in browser; earlier submission ID `63276` unverified and not visible on the public page; video upload pending)
+- **Live HTTPS URL (Render Free, verified 2027-01-02):** https://orbitpay-stellar-demo.onrender.com/ (`/api/health` 200 with `botMode: polling`, Mini App root + JS/CSS 200, `/api/config` 200 with Render `publicBaseUrl` and `telegramAuthRequired: true`, `/api/demo/status` seeded true, `/api/x402/offer` 200, `/api/bot/simulate` 403, `/api/registry/register` without initData 401). The earlier 2026-12-31 trycloudflare tunnel URL is retired.
 - **Local verified run:** `http://127.0.0.1:8788/api/health` → 200, `demoMode: true`, registry contract mode, ledger `6538089`
-- **Telegram bot token:** `@StellarPayOrbitBot` (validated, stored securely)
-- **Evidence files:** `docs/evidence/live/tunnel-proof.md`, `docs/evidence/live/telegram-proof.md`, `docs/submission/dorahacks-submission.json`
+- **Telegram bot:** `@StellarPayOrbitBot` (id `9096306872`) running in long-polling mode on Render (`botMode: polling`); token set as a hidden Render env var and not committed; 8 commands and `web_app` menu button verified via Telegram API; a real user `/start` reply is not yet witnessed
+- **Evidence files:** `docs/evidence/live/tunnel-proof.md` (historical), `docs/evidence/live/telegram-proof.md`, `docs/evidence/live/telegram-bot-proof.md`, `docs/submission/dorahacks-submission.json`
 
 ## Canonical testnet deployments
 
@@ -34,8 +34,10 @@ Built for **Stellar Hacks: Full Orbit**. Testnet only; never real funds. Demo as
 - **Canonical local e2e:** `pnpm e2e` passed on testnet; details in `docs/EVIDENCE.md` §10.
 - **Blind judge:** 73/100 (subagent audit) — top gaps: default branch presentation, seed defect, no live bot proof.
 - **Fresh-clone seed fix:** upgraded `@stellar/stellar-sdk` to `^14.6.1` and `@stellar/stellar-base` to `^14.1.0` to handle protocol-23 SorobanTransactionData; verified seed success with real testnet txs.
-- **Live HTTPS URL:** `https://orbitpay-stellar-demo.onrender.com/` verified 2027-01-02 — `/api/health` 200, Mini App and assets served, `/api/config` 200 with Render `publicBaseUrl`, `/api/demo/status` `seeded: true` (3 users, 1 tip, 1 settled split, 1 paid request, 1 x402 row), `/api/x402/offer` 200. Hosted in a separate Render Free Hobby workspace with no card, `AUTO_SEED=1`, ephemeral disk; GitHub Actions keepalive loops pinging every ~4 minutes (chained 5h45m runs). The earlier 2026-12-31 trycloudflare tunnel URL is retired.
-- **Telegram bot:** `@StellarPayOrbitBot` token validated, server in demo-mode with bot simulation available.
+- **Live HTTPS URL:** `https://orbitpay-stellar-demo.onrender.com/` verified 2027-01-02 — `/api/health` 200 (`botMode: polling`), Mini App and assets served, `/api/config` 200 with Render `publicBaseUrl` and `telegramAuthRequired: true`, `/api/demo/status` `seeded: true` (3 users, 1 tip, 1 settled split, 1 paid request, 1 x402 row), `/api/x402/offer` 200. Hosted in a separate Render Free Hobby workspace with no card, `AUTO_SEED=1`, ephemeral disk; GitHub Actions keepalive loops pinging every ~4 minutes (chained 5h45m runs). The earlier 2026-12-31 trycloudflare tunnel URL is retired.
+- **Telegram bot:** `@StellarPayOrbitBot` token configured as a hidden Render env var (not committed). Long-polling is active (`botMode: polling`); Telegram API shows 8 commands and the `web_app` menu button "Open OrbitPay" at `https://orbitpay-stellar-demo.onrender.com/`; webhook URL empty. `/api/bot/simulate` returns 403; the web chat page is read-only with a Telegram link. A real user message/reply in Telegram is still not witnessed.
+- **Tests (2027-01-02 code update):** server 90/90, web 12/12, shared 31/31, typecheck pass, web build pass; live bot UI changes deployed at commit `3db9e4d`.
+- **DoraHacks (2027-01-02):** signed-in Chrome updated the public BUIDL pages with Render URLs and current evidence. OrbitPay page `https://dorahacks.io/build/57508` now shows the Render demo, polling bot status, and current testnet transaction evidence; old trycloudflare link removed. Video upload/edit is still unconfirmed.
 
 ## Task completion
 

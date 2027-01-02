@@ -3,14 +3,17 @@
 This runbook covers taking OrbitPay from a local checkout to a **public HTTPS demo with a live
 Telegram bot** on **Stellar testnet**. It is written for a human operator. A public HTTPS demo is
 now live on Render Free: <https://orbitpay-stellar-demo.onrender.com/> (verified 2027-01-02:
-`/api/health` 200, Mini App + assets 200, `/api/config` 200 with Render `publicBaseUrl`,
-`/api/demo/status` `seeded: true`, `/api/x402/offer` 200). It runs Demo Mode with `AUTO_SEED=1`,
-`HOST=0.0.0.0`, `REGISTRY_MODE=backend`, and no bot token; Render's free disk is ephemeral and the
-service sleeps after 15 minutes idle, with GitHub Actions keepalive loops in `eleven-smg/trustlayer`
-pinging `/api/health` every ~4 minutes (chained 5h45m runs). **Remaining human-only step:** the live Telegram bot chat
-proof (no committed bot token; the token for `@StellarPayOrbitBot` was validated, but no chat
-updates/webhook or end-to-end chat flow was exercised). The steps below remain the provider-neutral
-runbook; for the existing Render service, update env vars and redeploy instead of re-hosting.
+`/api/health` 200 with `botMode: polling`, Mini App + assets 200, `/api/config` 200 with Render
+`publicBaseUrl` and `telegramAuthRequired: true`, `/api/demo/status` `seeded: true`,
+`/api/x402/offer` 200). It runs the **live Telegram bot** `@StellarPayOrbitBot` in long-polling
+mode (hidden `TELEGRAM_BOT_TOKEN` Render env var; 8 commands registered; Mini App menu button set;
+no webhook) with `AUTO_SEED=1`, `HOST=0.0.0.0`, `REGISTRY_MODE=backend`; Render's free disk is
+ephemeral and the service sleeps after 15 minutes idle, with GitHub Actions keepalive loops in
+`eleven-smg/trustlayer` pinging `/api/health` every ~4 minutes (chained 5h45m runs). **Remaining
+human-only step:** send `/start` to `@StellarPayOrbitBot` in Telegram and confirm the reply (a
+real user message/reply has not yet been witnessed). The token is never committed. The steps
+below remain the provider-neutral runbook; for the existing Render service, update env vars and
+redeploy instead of re-hosting.
 
 > **Testnet only.** The demo asset is **"Test USDC (TUSD)"** (symbol `TUSD`), a repo-issued test
 > token with no cash value, **not** Circle USDC. Do not put real funds or mainnet keys into this
@@ -355,9 +358,10 @@ manually if needed.
 ## 11. What is still human-only after go-live
 
 - Hosted public HTTPS demo is live on Render Free at <https://orbitpay-stellar-demo.onrender.com/>
-  (verified 2027-01-02, Demo Mode, no bot token). Live Telegram bot end-to-end chat proof is still
-  pending. No `TELEGRAM_BOT_TOKEN` is committed; the token for `@StellarPayOrbitBot` was validated,
-  but no chat updates/webhook or end-to-end chat flow was exercised.
+  (verified 2027-01-02, `botMode: polling`, `telegramAuthRequired: true`). `@StellarPayOrbitBot`
+  token is set only as a hidden Render env var; Telegram shows 8 commands and the Mini App menu
+  button, webhook empty. A real Telegram user message/reply is still pending: send `/start` to
+  `@StellarPayOrbitBot` to confirm.
 - Optional post-v1 hardening: passkey/encrypted key storage, official x402 v2 alignment, real
   USDC support, security audit (`ROADMAP.md` Phase 6). Server-side Telegram initData HMAC
   validation for registration is already implemented for bot-token mode (see `ROADMAP.md` 2.9 /
@@ -373,6 +377,7 @@ branch `orbit/telegram-stellar-pay-v1` is pushed to `origin` at `d948662` with g
 2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib`); demo video committed as
 `demo-video.mp4` at repo root (commit `98b1aa6`; 4,332,379 bytes, 1920x1080, 30 fps, H.264 + AAC,
 137.661 s, 17 scenes, Windows SAPI Zira); DoraHacks video upload/edit pending (not confirmed).
-Public DoraHacks BUIDL page <https://dorahacks.io/build/57508> exists but its text is stale; the
-signed-in edit/video upload could not be confirmed and the earlier submission ID `63276` is
-unverified/not visible on the public page.
+Public DoraHacks BUIDL page <https://dorahacks.io/build/57508> was updated 2027-01-02 via the
+signed-in Chrome session (Render URL, bot polling status, current transaction evidence; old
+trycloudflare link removed). Video upload/edit remains unconfirmed; earlier submission ID `63276`
+is unverified/not visible on the public page.
