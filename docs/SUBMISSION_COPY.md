@@ -214,7 +214,7 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
   targets `ubuntu-latest`.
 - **Live demo is hosted on Render Free** (`https://orbitpay-stellar-demo.onrender.com/`, verified
   2027-01-02). It has an ephemeral disk, sleeps after 15 minutes idle, and is kept awake by a GitHub
-  Actions keepalive every 5 minutes; `AUTO_SEED=1` re-seeds real testnet demo transactions after
+  Actions keepalive loops pinging every ~4 minutes in chained 5h45m runs; `AUTO_SEED=1` re-seeds real testnet demo transactions after
   cold starts. There is no paid always-on SLA or custom domain. The earlier quick-tunnel URL is
   retired. The repo includes the full local start path (`pnpm install && pnpm build && pnpm start`).
 - **Clean-clone fresh seed currently fails.** Fresh `pnpm seed -- --reset` in a clean clone FAILED

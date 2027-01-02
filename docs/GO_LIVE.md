@@ -6,8 +6,8 @@ now live on Render Free: <https://orbitpay-stellar-demo.onrender.com/> (verified
 `/api/health` 200, Mini App + assets 200, `/api/config` 200 with Render `publicBaseUrl`,
 `/api/demo/status` `seeded: true`, `/api/x402/offer` 200). It runs Demo Mode with `AUTO_SEED=1`,
 `HOST=0.0.0.0`, `REGISTRY_MODE=backend`, and no bot token; Render's free disk is ephemeral and the
-service sleeps after 15 minutes idle, with a GitHub Actions keepalive in `eleven-smg/trustlayer`
-pinging `/api/health` every 5 minutes. **Remaining human-only step:** the live Telegram bot chat
+service sleeps after 15 minutes idle, with GitHub Actions keepalive loops in `eleven-smg/trustlayer`
+pinging `/api/health` every ~4 minutes (chained 5h45m runs). **Remaining human-only step:** the live Telegram bot chat
 proof (no committed bot token; the token for `@StellarPayOrbitBot` was validated, but no chat
 updates/webhook or end-to-end chat flow was exercised). The steps below remain the provider-neutral
 runbook; for the existing Render service, update env vars and redeploy instead of re-hosting.

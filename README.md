@@ -47,7 +47,7 @@ Each item below is backed by code, tests, or a recorded testnet transaction in
   `seeded: true` (3 users, 1 tip, 1 settled 3-way split, 1 paid request, 1 x402 row), and
   `/api/x402/offer` 200. The service runs Demo Mode (no bot token) with `AUTO_SEED=1`; Render's
   free disk is ephemeral and the server re-seeds real testnet transactions on cold start. A GitHub
-  Actions keepalive in `eleven-smg/trustlayer` pings `/api/health` every 5 minutes. The Telegram
+  Actions keepalive loops in `eleven-smg/trustlayer` ping `/api/health` every ~4 minutes (chained 5h45m runs). The Telegram
   bot remains unverified end-to-end (no bot token configured).
 - **Demo video is committed at the repo root; DoraHacks video upload/edit pending (not confirmed).**
   `demo-video.mp4` (commit `98b1aa6`, 4,332,379 bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s,

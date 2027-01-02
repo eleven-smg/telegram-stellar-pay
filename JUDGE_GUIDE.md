@@ -423,8 +423,8 @@ No secrets are required by CI.
    covers judging without it.
 2. **Public HTTPS host:** hosted on Render Free at <https://orbitpay-stellar-demo.onrender.com/>
    (verified 2027-01-02: `/api/health` 200, Mini App + assets 200, `/api/config` 200 with Render
-   `publicBaseUrl`, auto-seed `seeded: true`, `/api/x402/offer` 200; GitHub Actions keepalive
-   every 5 minutes). The service runs Demo Mode (`AUTO_SEED=1`; ephemeral disk). To connect a real
+   `publicBaseUrl`, auto-seed `seeded: true`, `/api/x402/offer` 200; GitHub Actions keepalive loops
+   pinging every ~4 minutes in chained 5h45m runs). The service runs Demo Mode (`AUTO_SEED=1`; ephemeral disk). To connect a real
    Telegram bot, create/configure it with @BotFather, add `TELEGRAM_BOT_TOKEN`, and point the Mini
    App / menu button at `https://orbitpay-stellar-demo.onrender.com/`. The earlier tunnel URLs are
    retired.

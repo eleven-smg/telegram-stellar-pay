@@ -34,7 +34,7 @@ Built for **Stellar Hacks: Full Orbit**. Testnet only; never real funds. Demo as
 - **Canonical local e2e:** `pnpm e2e` passed on testnet; details in `docs/EVIDENCE.md` §10.
 - **Blind judge:** 73/100 (subagent audit) — top gaps: default branch presentation, seed defect, no live bot proof.
 - **Fresh-clone seed fix:** upgraded `@stellar/stellar-sdk` to `^14.6.1` and `@stellar/stellar-base` to `^14.1.0` to handle protocol-23 SorobanTransactionData; verified seed success with real testnet txs.
-- **Live HTTPS URL:** `https://orbitpay-stellar-demo.onrender.com/` verified 2027-01-02 — `/api/health` 200, Mini App and assets served, `/api/config` 200 with Render `publicBaseUrl`, `/api/demo/status` `seeded: true` (3 users, 1 tip, 1 settled split, 1 paid request, 1 x402 row), `/api/x402/offer` 200. Hosted in a separate Render Free Hobby workspace with no card, `AUTO_SEED=1`, ephemeral disk; GitHub Actions keepalive every 5 minutes. The earlier 2026-12-31 trycloudflare tunnel URL is retired.
+- **Live HTTPS URL:** `https://orbitpay-stellar-demo.onrender.com/` verified 2027-01-02 — `/api/health` 200, Mini App and assets served, `/api/config` 200 with Render `publicBaseUrl`, `/api/demo/status` `seeded: true` (3 users, 1 tip, 1 settled split, 1 paid request, 1 x402 row), `/api/x402/offer` 200. Hosted in a separate Render Free Hobby workspace with no card, `AUTO_SEED=1`, ephemeral disk; GitHub Actions keepalive loops pinging every ~4 minutes (chained 5h45m runs). The earlier 2026-12-31 trycloudflare tunnel URL is retired.
 - **Telegram bot:** `@StellarPayOrbitBot` token validated, server in demo-mode with bot simulation available.
 
 ## Task completion

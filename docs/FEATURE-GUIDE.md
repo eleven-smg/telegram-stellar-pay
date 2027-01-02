@@ -623,8 +623,8 @@ limit is **200 KB**; errors return `{error, code, details?}`. CORS allows only t
   assets 200, `/api/config` 200 with `publicBaseUrl` set to the Render URL, `/api/demo/status`
   `seeded: true`, and `/api/x402/offer` 200. Render's free disk is ephemeral and the instance
   sleeps after 15 minutes idle; `AUTO_SEED=1` re-seeds real testnet demo transactions after cold
-  starts, and a GitHub Actions keepalive in `eleven-smg/trustlayer` pings `/api/health` every 5
-  minutes. The earlier tunnel URLs are retired.
+  starts, and GitHub Actions keepalive loops in `eleven-smg/trustlayer` ping `/api/health` every
+  ~4 minutes (chained 5h45m runs). The earlier tunnel URLs are retired.
 - **Telegram initData HMAC validation is conditional.** It is enforced on `POST
   /api/registry/register` only when `TELEGRAM_BOT_TOKEN` is configured (the live-bot deployment);
   the web client sends `X-Telegram-Init-Data` automatically. In Demo Mode (no bot token) there is

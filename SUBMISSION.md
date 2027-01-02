@@ -44,7 +44,7 @@ by a real testnet tx hash.
 - **Runtime env:** `HOST=0.0.0.0`, `PUBLIC_BASE_URL=https://orbitpay-stellar-demo.onrender.com`, `AUTO_SEED=1`, `DEMO_MODE=1`, `JUDGE_MODE=1`, `REGISTRY_MODE=backend`, `ASSET_MODE=demo`; secrets are stored only in Render environment variables, never in git.
 - **Fresh testnet deployment in `deployment.json`:** TUSD issuer `GAUKZIEX47NOPQGJWFJMOBBZ662DFRT4UUSYPQNY3SGUCUESKCA45S7H`, SAC `CAUXEN2M4M2O7TJ3RCHYNEDRFFI6B7C5QO444MVSTPW27BE7XRGIQLLK`; registry mode `backend` (no Soroban registry contract in this fresh setup).
 - **Live verification 2027-01-02:** `/api/health` 200 (`ok: true`, `demoMode: true`, `registryMode: backend`, Horizon + RPC reachable); `/` 200 with JS/CSS assets 200; `/api/config` 200 with Render `publicBaseUrl`; `/api/demo/status` `seeded: true` (3 users, 1 tip, 1 settled 3-way split, 1 paid request, 1 x402 row); `/api/x402/offer` 200 advertising the Render insight URL. Live seeded testnet txs confirmed on Horizon (`successful: true`): tip `4da6852fa9465e98d3e2448bd452f0fb26c1fe9bab96efa25bd5e1246e3d50cd`, split shares `c78302e46d16bce40dfa8c25e231d1e2407ce676b9caf61eef4f2161fd81ff0e` and `3dd2db9b1c10fb11f3e1679ea2145fe0c9d830e3ce4e89e9e3018048ea810d24`, request `a5114f6e4aa947d1aa04ebe791fb7b7b14325469810f2a96b569c30587b896db`.
-- **Restart safety:** Render Free uses an ephemeral disk and sleeps after 15 minutes idle. On each cold start with an empty `apps/server/data/store.json`, `AUTO_SEED=1` runs the demo seed and writes `meta.seededAt`; this was verified locally and on Render. A GitHub Actions scheduled workflow in `eleven-smg/trustlayer` (`.github/workflows/keepalive.yml`) pings `/api/health` every 5 minutes.
+- **Restart safety:** Render Free uses an ephemeral disk and sleeps after 15 minutes idle. On each cold start with an empty `apps/server/data/store.json`, `AUTO_SEED=1` runs the demo seed and writes `meta.seededAt`; this was verified locally and on Render. Two GitHub Actions keepalive workflows in `eleven-smg/trustlayer` (`.github/workflows/keepalive.yml`, `keepalive-b.yml`) run chained 5h45m loops that ping `/api/health` every ~4 minutes.
 - **Not included:** a Telegram bot token, live Telegram chat end-to-end proof, a custom domain, or a paid uptime SLA.
 
 The sections below document the earlier 2026-12-22 / 2026-12-29 testnet setup and tunnel evidence; old tunnel URLs are retired.
@@ -122,8 +122,8 @@ same reason. Full click-by-click steps are in [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md)
 - **Hosted on Render Free (verified 2027-01-02):** <https://orbitpay-stellar-demo.onrender.com/>
   runs in a separate Hobby workspace with no card. Render's free disk is ephemeral and the instance
   sleeps after 15 minutes idle, so the server uses `AUTO_SEED=1` to re-seed real testnet demo
-  transactions after cold starts; a GitHub Actions keepalive in `eleven-smg/trustlayer` pings
-  `/api/health` every 5 minutes. This is a testnet demo, not a paid always-on SLA.
+  transactions after cold starts; GitHub Actions keepalive loops in `eleven-smg/trustlayer` ping
+  `/api/health` every ~4 minutes (chained 5h45m runs). This is a testnet demo, not a paid always-on SLA.
 - **No fiat ramp, no custody, no mainnet** (see `BACKLOG.md`).
 - **Docs completed:** `docs/FEATURE-GUIDE.md`, `docs/tour/onboarding.html`, `ROADMAP.md`,
   `docs/GO_LIVE.md` and `docs/SUBMISSION_COPY.md` are present (written 2026-12-29); remaining
