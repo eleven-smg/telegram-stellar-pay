@@ -29,13 +29,25 @@ by a real testnet tx hash.
 |---|---|---|
 | Public repo + README | DONE | `README.md` written and updated. Repo <https://github.com/eleven-smg/telegram-stellar-pay> is public (verified `private:false` via the GitHub API). Branch `orbit/telegram-stellar-pay-v1` is pushed to `origin` at `d948662`; CI is green (run <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692>, completed success 2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib`). |
 | Deployed on Stellar **testnet** with contract IDs / tx hashes | DONE | Registry contract `CBG7LS2UPURXQPYUAQMGSGP6HUHL2RB7YI7JAANFUXCTALOBPN5TLI75` (deploy tx [`57bbe844...`](https://stellar.expert/explorer/testnet/tx/57bbe844f9718a852ae57f832134ffbffe2892ef38a50a4dc9da14e3252f49fc)), TUSD SAC `CA2QB5IPABPJSPKQSFNVQEU45Y6KN2SL457QPEZUNJU5FHNWJCM74V72`, plus real tip/split/request/x402 txs - all listed in [`docs/EVIDENCE.md`](docs/EVIDENCE.md) and `deployment.json` |
-| Run instructions **or** live link | DONE (local run) / TODO (hosted link) | [`README.md`](README.md) quickstart and [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md) click-by-click guide exist; local web build + tests verified 2026-12-29 at <http://127.0.0.1:8788>. No hosted public HTTPS live URL yet (tunnels tried failed: trycloudflare NXDOMAIN, localtunnel HTTP 408, localhost.run URL not captured). |
+| Run instructions **or** live link | DONE (hosted + local) | Live Render demo: <https://orbitpay-stellar-demo.onrender.com/> (Render Free, verified 2027-01-02: `/api/health` 200, `/` 200, `/api/config` 200 with public Render `publicBaseUrl`, `/api/demo/status` `seeded: true`, `/api/x402/offer` 200). [`README.md`](README.md) quickstart and [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md) click-by-click guide also apply locally. |
 | Demo video | DONE (recorded + committed); upload pending (not confirmed) | `demo-video.mp4` at repo root (commit `98b1aa6`, 4,332,379 bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s, 17 narrated scenes using Windows SAPI Zira via the `demo-video` skill). DoraHacks video upload/edit pending (not confirmed). Script: [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md). |
 | Work done Dec 14-29 only | DONE | Git history starts 2026-12-21 (`P0-T1`), within the window. |
 | CI workflow | DONE | `.github/workflows/ci.yml` (last changed in `efff581`) ran green: <https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692> completed success 2026-12-29T14:36:02Z - JS Node 22, JS Node 24, Rust `cargo test --lib` all success. |
 | Hackathon submission (DoraHacks BUIDL) | PARTIAL (update not confirmed) | Public page <https://dorahacks.io/build/57508> exists but its text is stale; signed-in edit/video upload could not be confirmed (browser session/auth blocked). Earlier submission ID `63276` is unverified and not visible on the public page. DoraHacks video upload/edit pending (not confirmed). |
 | Clean-clone verification | PARTIAL (fresh seed defect) | Temp clone `C:\Users\Devine\AppData\Local\Temp\opencode\orbitpay-clean2` (2026-12-29): install, typecheck, tests and build passed; fresh `setup-testnet` (new issuer `GBR74NU...`, new SAC `CDTVOG...`, 105.3 s) succeeded; fresh `deploy-registry` succeeded (contract `CA3D4DW3EQ5BZ5TP2XVEWVOT3N4ZYFLRIJN3WTNX3RKATVQSF7YMSTFE`, deploy tx `8baa63878d4f10a164e7b7ca7c451ada7e64d18ba8ebd35af89fa23e4eb1dcef`, `resolve_name` simulation OK). **Fresh `pnpm seed -- --reset` FAILED** with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0` (`SorobanDataBuilder.fromXDR` parsing protocol-23 `SorobanTransactionData` via `rpc.simulateTransaction`); `registryResolve` swallows the same error and returns null. Known clean-clone fresh-seed defect; canonical seeded demo store works locally. Local run reported server 90/90, shared 31/31, web 12/12; Rust 11/11; clean-clone seed failed as above. |
 | Telegram initData HMAC validation | DONE (bot-token mode) | `apps/server/src/telegram-auth.ts` verifies HMAC-SHA256 WebAppData initData and `POST /api/registry/register` requires it when `TELEGRAM_BOT_TOKEN` is set (401 `telegram_auth_failed` otherwise); 3 tests pass in server suite. Tokenless Demo Mode intentionally does not require it. |
+
+## Current hosted deployment (2027-01-02)
+
+- **Live URL:** <https://orbitpay-stellar-demo.onrender.com/>
+- **Host:** Render Free web service, Hobby workspace `OrbitPay Demo`, no card, region Oregon; build `corepack enable && pnpm install --frozen-lockfile && pnpm build`; start `pnpm start`; health check `/api/health`.
+- **Runtime env:** `HOST=0.0.0.0`, `PUBLIC_BASE_URL=https://orbitpay-stellar-demo.onrender.com`, `AUTO_SEED=1`, `DEMO_MODE=1`, `JUDGE_MODE=1`, `REGISTRY_MODE=backend`, `ASSET_MODE=demo`; secrets are stored only in Render environment variables, never in git.
+- **Fresh testnet deployment in `deployment.json`:** TUSD issuer `GAUKZIEX47NOPQGJWFJMOBBZ662DFRT4UUSYPQNY3SGUCUESKCA45S7H`, SAC `CAUXEN2M4M2O7TJ3RCHYNEDRFFI6B7C5QO444MVSTPW27BE7XRGIQLLK`; registry mode `backend` (no Soroban registry contract in this fresh setup).
+- **Live verification 2027-01-02:** `/api/health` 200 (`ok: true`, `demoMode: true`, `registryMode: backend`, Horizon + RPC reachable); `/` 200 with JS/CSS assets 200; `/api/config` 200 with Render `publicBaseUrl`; `/api/demo/status` `seeded: true` (3 users, 1 tip, 1 settled 3-way split, 1 paid request, 1 x402 row); `/api/x402/offer` 200 advertising the Render insight URL. Live seeded testnet txs confirmed on Horizon (`successful: true`): tip `4da6852fa9465e98d3e2448bd452f0fb26c1fe9bab96efa25bd5e1246e3d50cd`, split shares `c78302e46d16bce40dfa8c25e231d1e2407ce676b9caf61eef4f2161fd81ff0e` and `3dd2db9b1c10fb11f3e1679ea2145fe0c9d830e3ce4e89e9e3018048ea810d24`, request `a5114f6e4aa947d1aa04ebe791fb7b7b14325469810f2a96b569c30587b896db`.
+- **Restart safety:** Render Free uses an ephemeral disk and sleeps after 15 minutes idle. On each cold start with an empty `apps/server/data/store.json`, `AUTO_SEED=1` runs the demo seed and writes `meta.seededAt`; this was verified locally and on Render. A GitHub Actions scheduled workflow in `eleven-smg/trustlayer` (`.github/workflows/keepalive.yml`) pings `/api/health` every 5 minutes.
+- **Not included:** a Telegram bot token, live Telegram chat end-to-end proof, a custom domain, or a paid uptime SLA.
+
+The sections below document the earlier 2026-12-22 / 2026-12-29 testnet setup and tunnel evidence; old tunnel URLs are retired.
 
 ## Deployed on testnet (verified 2026-12-22)
 
@@ -107,8 +119,11 @@ same reason. Full click-by-click steps are in [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md)
 - **No live bot end-to-end proof** yet: the bot token for `@StellarPayOrbitBot` was validated, but
   no chat updates/webhook or end-to-end chat flow was exercised. Bot code, handler tests and a Demo
   Mode chat simulation are included; going live needs BotFather (human step).
-- **No hosted public HTTPS live URL yet; local run verified at <http://127.0.0.1:8788>.** Tunnels
-  tried failed (trycloudflare NXDOMAIN, localtunnel HTTP 408, localhost.run URL not captured).
+- **Hosted on Render Free (verified 2027-01-02):** <https://orbitpay-stellar-demo.onrender.com/>
+  runs in a separate Hobby workspace with no card. Render's free disk is ephemeral and the instance
+  sleeps after 15 minutes idle, so the server uses `AUTO_SEED=1` to re-seed real testnet demo
+  transactions after cold starts; a GitHub Actions keepalive in `eleven-smg/trustlayer` pings
+  `/api/health` every 5 minutes. This is a testnet demo, not a paid always-on SLA.
 - **No fiat ramp, no custody, no mainnet** (see `BACKLOG.md`).
 - **Docs completed:** `docs/FEATURE-GUIDE.md`, `docs/tour/onboarding.html`, `ROADMAP.md`,
   `docs/GO_LIVE.md` and `docs/SUBMISSION_COPY.md` are present (written 2026-12-29); remaining
@@ -150,17 +165,21 @@ same reason. Full click-by-click steps are in [`JUDGE_GUIDE.md`](JUDGE_GUIDE.md)
   error and returns null. Known clean-clone fresh-seed defect; canonical seeded demo store works
   locally. Local run reported server 90/90, shared 31/31, web 12/12; Rust 11/11; clean-clone
   install/typecheck/build passed; clean-clone seed failed as above.
-- **Hosted live link and live Telegram bot proof are still pending.** No hosted public HTTPS live
-  URL yet; local run verified at <http://127.0.0.1:8788>; tunnels tried failed (trycloudflare
-  NXDOMAIN, localtunnel HTTP 408, localhost.run URL not captured). Bot token validated for
-  `@StellarPayOrbitBot` but no chat updates/webhook or end-to-end chat proof. See `docs/GO_LIVE.md`.
+- **Hosted demo is live; live Telegram bot proof is still pending.** Render URL:
+  <https://orbitpay-stellar-demo.onrender.com/> (verified 2027-01-02: health 200, Mini App root
+  and assets 200, `/api/config` 200 with `publicBaseUrl` set to the Render origin, auto-seed
+  `seeded: true`). Bot token validated for `@StellarPayOrbitBot` but no chat updates/webhook or
+  end-to-end chat proof; the hosted service runs in Demo Mode without a bot token. See
+  `docs/GO_LIVE.md`.
 
 ## Human-only follow-ups (cannot be automated here)
 
 1. Create the bot with **@BotFather** -> set `TELEGRAM_BOT_TOKEN`, set the Mini App URL via
-   `/newapp` or `setChatMenuButton` to the HTTPS host.
-2. Host `apps/server` (serves the built SPA + API) on any HTTPS host (Fly/Render/Railway/VPS) and
-   set `PUBLIC_BASE_URL`. Long polling means no webhook/ingress config is required.
+   `/newapp` or `setChatMenuButton` to `https://orbitpay-stellar-demo.onrender.com/`.
+2. Hosting is done on Render Free (see Hosted bullet above). If a custom domain or paid always-on
+   SLA is needed later, move `apps/server` (serves the built SPA + API) to another host and keep
+   `PUBLIC_BASE_URL` set to that HTTPS origin. Long polling means no webhook/ingress config is
+   required.
 3. Upload/edit the recorded demo video (`demo-video.mp4`, commit `98b1aa6`) on DoraHacks -
    recording and commit are done; portal upload/edit pending (not confirmed).
 4. GitHub repo is public (verified `private:false` via the GitHub API; branch

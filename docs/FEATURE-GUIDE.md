@@ -618,8 +618,13 @@ limit is **200 KB**; errors return `{error, code, details?}`. CORS allows only t
   simulation are present; the token for `@StellarPayOrbitBot` was validated, but no chat updates
   or webhook were received and no end-to-end chat flow was exercised. `TELEGRAM_BOT_TOKEN` from
   @BotFather is a human step.
-- **No hosted public HTTPS live URL yet; local run verified at <http://127.0.0.1:8788>.** Tunnels
-  tried failed (trycloudflare NXDOMAIN, localtunnel HTTP 408, localhost.run URL not captured).
+- **Hosted public HTTPS demo (verified 2027-01-02):** <https://orbitpay-stellar-demo.onrender.com/>
+  on Render Free in its own Hobby workspace (no card). `/api/health` 200, `/` 200 with JS/CSS
+  assets 200, `/api/config` 200 with `publicBaseUrl` set to the Render URL, `/api/demo/status`
+  `seeded: true`, and `/api/x402/offer` 200. Render's free disk is ephemeral and the instance
+  sleeps after 15 minutes idle; `AUTO_SEED=1` re-seeds real testnet demo transactions after cold
+  starts, and a GitHub Actions keepalive in `eleven-smg/trustlayer` pings `/api/health` every 5
+  minutes. The earlier tunnel URLs are retired.
 - **Telegram initData HMAC validation is conditional.** It is enforced on `POST
   /api/registry/register` only when `TELEGRAM_BOT_TOKEN` is configured (the live-bot deployment);
   the web client sends `X-Telegram-Init-Data` automatically. In Demo Mode (no bot token) there is
@@ -644,9 +649,9 @@ limit is **200 KB**; errors return `{error, code, details?}`. CORS allows only t
   edit/video upload could not be confirmed (browser session/auth blocked). Earlier submission ID
   `63276` is unverified and not visible on the public page. DoraHacks video upload/edit pending
   (not confirmed).
-- **Hosted live link and live Telegram bot proof are still pending.** No hosted public HTTPS live
-  URL yet (local run verified at <http://127.0.0.1:8788>); bot token validated for
-  `@StellarPayOrbitBot` but no chat updates/webhook.
+- **Hosted demo is live on Render; live Telegram bot proof is still pending.** Hosted URL:
+  <https://orbitpay-stellar-demo.onrender.com/> (Demo Mode, no bot token). Bot token validated for
+  `@StellarPayOrbitBot` but no chat updates/webhook or end-to-end chat proof.
 - **Clean-clone fresh seed fails (known defect):** fresh `pnpm seed -- --reset` in a clean clone
   failed with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0`
   (`SorobanDataBuilder.fromXDR` parsing protocol-23 `SorobanTransactionData` via

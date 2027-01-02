@@ -40,10 +40,15 @@ Each item below is backed by code, tests, or a recorded testnet transaction in
 - **Live Telegram bot is not end-to-end verified.** The token for `@StellarPayOrbitBot` was validated,
   but no chat updates/webhook or end-to-end chat flow was exercised. No `TELEGRAM_BOT_TOKEN` is
   committed; Demo Mode covers judging. Going live needs BotFather (human step).
-- **No hosted public HTTPS live URL yet; local run verified at <http://127.0.0.1:8788>.** Tunnel
-  attempts failed (trycloudflare NXDOMAIN, localtunnel HTTP 408, localhost.run URL not captured).
-  Hosting `apps/server` (which serves the built Mini App + API) and setting `PUBLIC_BASE_URL` is a
-  human follow-up.
+- **Hosted public HTTPS demo (verified 2027-01-02):** <https://orbitpay-stellar-demo.onrender.com/>
+  runs on a Render Free web service in its own Hobby workspace (no card). Verified live:
+  `/api/health` 200 (`demoMode: true`, `registryMode: backend`), `/` 200 (Mini App + JS/CSS assets
+  200), `/api/config` 200 with `publicBaseUrl` set to the Render URL, `/api/demo/status`
+  `seeded: true` (3 users, 1 tip, 1 settled 3-way split, 1 paid request, 1 x402 row), and
+  `/api/x402/offer` 200. The service runs Demo Mode (no bot token) with `AUTO_SEED=1`; Render's
+  free disk is ephemeral and the server re-seeds real testnet transactions on cold start. A GitHub
+  Actions keepalive in `eleven-smg/trustlayer` pings `/api/health` every 5 minutes. The Telegram
+  bot remains unverified end-to-end (no bot token configured).
 - **Demo video is committed at the repo root; DoraHacks video upload/edit pending (not confirmed).**
   `demo-video.mp4` (commit `98b1aa6`, 4,332,379 bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s,
   17 narrated scenes using Windows SAPI Zira via the `demo-video` skill) covers home, Judge Mode

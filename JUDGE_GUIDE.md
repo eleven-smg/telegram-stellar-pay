@@ -421,10 +421,13 @@ No secrets are required by CI.
    webhook were received and no end-to-end chat flow was exercised. Create/configure the bot with
    @BotFather, set `TELEGRAM_BOT_TOKEN` (and `TELEGRAM_BOT_USERNAME`), restart the server. Demo Mode
    covers judging without it.
-2. **Public HTTPS host:** no hosted public HTTPS live URL yet; local run verified at
-   <http://127.0.0.1:8788>. Tunnels tried failed (trycloudflare NXDOMAIN, localtunnel HTTP 408,
-   localhost.run URL not captured). Deploy `apps/server` (serves API + built SPA) and set
-   `PUBLIC_BASE_URL`; point the Telegram Mini App / menu button at it.
+2. **Public HTTPS host:** hosted on Render Free at <https://orbitpay-stellar-demo.onrender.com/>
+   (verified 2027-01-02: `/api/health` 200, Mini App + assets 200, `/api/config` 200 with Render
+   `publicBaseUrl`, auto-seed `seeded: true`, `/api/x402/offer` 200; GitHub Actions keepalive
+   every 5 minutes). The service runs Demo Mode (`AUTO_SEED=1`; ephemeral disk). To connect a real
+   Telegram bot, create/configure it with @BotFather, add `TELEGRAM_BOT_TOKEN`, and point the Mini
+   App / menu button at `https://orbitpay-stellar-demo.onrender.com/`. The earlier tunnel URLs are
+   retired.
 3. **Demo video:** committed as `demo-video.mp4` at the repo root (commit `98b1aa6`, 4,332,379
    bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s, 17 narrated scenes using Windows SAPI Zira via
    the `demo-video` skill); DoraHacks video upload/edit pending (not confirmed). Script/reference:

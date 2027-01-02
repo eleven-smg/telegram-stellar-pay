@@ -1,13 +1,16 @@
 # OrbitPay — Go-Live Runbook (Stellar testnet)
 
 This runbook covers taking OrbitPay from a local checkout to a **public HTTPS demo with a live
-Telegram bot** on **Stellar testnet**. It is written for a human operator. Nothing here has been
-executed against a public host in this repository yet: there is **no hosted public HTTPS live URL
-yet** (tunnels tried failed: trycloudflare NXDOMAIN, localtunnel HTTP 408, localhost.run URL not
-captured; local run verified at <http://127.0.0.1:8788>), **no committed bot token** (the token
-for `@StellarPayOrbitBot` was validated, but no chat updates/webhook or end-to-end chat proof),
-and **no production deployment configuration**. Treat every hosting step as a template to verify
-on your provider.
+Telegram bot** on **Stellar testnet**. It is written for a human operator. A public HTTPS demo is
+now live on Render Free: <https://orbitpay-stellar-demo.onrender.com/> (verified 2027-01-02:
+`/api/health` 200, Mini App + assets 200, `/api/config` 200 with Render `publicBaseUrl`,
+`/api/demo/status` `seeded: true`, `/api/x402/offer` 200). It runs Demo Mode with `AUTO_SEED=1`,
+`HOST=0.0.0.0`, `REGISTRY_MODE=backend`, and no bot token; Render's free disk is ephemeral and the
+service sleeps after 15 minutes idle, with a GitHub Actions keepalive in `eleven-smg/trustlayer`
+pinging `/api/health` every 5 minutes. **Remaining human-only step:** the live Telegram bot chat
+proof (no committed bot token; the token for `@StellarPayOrbitBot` was validated, but no chat
+updates/webhook or end-to-end chat flow was exercised). The steps below remain the provider-neutral
+runbook; for the existing Render service, update env vars and redeploy instead of re-hosting.
 
 > **Testnet only.** The demo asset is **"Test USDC (TUSD)"** (symbol `TUSD`), a repo-issued test
 > token with no cash value, **not** Circle USDC. Do not put real funds or mainnet keys into this
@@ -351,11 +354,10 @@ manually if needed.
 
 ## 11. What is still human-only after go-live
 
-- Hosted public HTTPS URL and live Telegram bot end-to-end chat proof: still pending. No hosted
-  public HTTPS live URL yet (tunnels tried failed: trycloudflare NXDOMAIN, localtunnel HTTP 408,
-  localhost.run URL not captured; local run verified at <http://127.0.0.1:8788>). No
-  `TELEGRAM_BOT_TOKEN` is committed; the token for `@StellarPayOrbitBot` was validated, but no
-  chat updates/webhook or end-to-end chat flow was exercised.
+- Hosted public HTTPS demo is live on Render Free at <https://orbitpay-stellar-demo.onrender.com/>
+  (verified 2027-01-02, Demo Mode, no bot token). Live Telegram bot end-to-end chat proof is still
+  pending. No `TELEGRAM_BOT_TOKEN` is committed; the token for `@StellarPayOrbitBot` was validated,
+  but no chat updates/webhook or end-to-end chat flow was exercised.
 - Optional post-v1 hardening: passkey/encrypted key storage, official x402 v2 alignment, real
   USDC support, security audit (`ROADMAP.md` Phase 6). Server-side Telegram initData HMAC
   validation for registration is already implemented for bot-token mode (see `ROADMAP.md` 2.9 /

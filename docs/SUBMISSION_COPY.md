@@ -6,7 +6,7 @@ written from the shipped repository and the evidence in `docs/EVIDENCE.md`.
 **Repo:** <https://github.com/eleven-smg/telegram-stellar-pay> (public, verified `private:false`
 via GitHub API)
 **Branch:** `orbit/telegram-stellar-pay-v1`
-**Live demo:** <https://tagged-seo-ann-tools.trycloudflare.com>
+**Live demo (Render Free, verified 2027-01-02):** <https://orbitpay-stellar-demo.onrender.com/>
 **Demo video:** <https://cdn.jsdelivr.net/gh/eleven-smg/telegram-stellar-pay@32f8153/demo-video.mp4>
 (HTTP 200, `video/mp4`, 4,332,379 bytes; also committed at repo root as `demo-video.mp4`)
 **DoraHacks BUIDL:** <https://dorahacks.io/build/57508> — application 63276, status 4, track 4848
@@ -147,8 +147,9 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
 
 - Repo: <https://github.com/eleven-smg/telegram-stellar-pay> (public; branch
   `orbit/telegram-stellar-pay-v1`)
-- Live demo: <https://tagged-seo-ann-tools.trycloudflare.com> (verified HTTP 200 Mini
-  App; `/api/config` 200 JSON; testnet)
+- Live demo: <https://orbitpay-stellar-demo.onrender.com/> (Render Free, verified 2027-01-02:
+  HTTP 200 Mini App + assets; `/api/health` 200; `/api/config` 200 JSON with Render
+  `publicBaseUrl`; `/api/demo/status` seeded true; `/api/x402/offer` 200)
 - Demo video: <https://cdn.jsdelivr.net/gh/eleven-smg/telegram-stellar-pay@32f8153/demo-video.mp4>
   (HTTP 200 `video/mp4`, 4,332,379 bytes)
 - Judge Guide: [`JUDGE_GUIDE.md`](../JUDGE_GUIDE.md)
@@ -174,9 +175,10 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
   paywall, not official x402 v2).
 - **Network:** Stellar testnet (`Test SDF Network ; September 2015`). No mainnet.
 - **Asset:** repo-issued demo token `TUSD`, displayed as **"Test USDC (TUSD)"** — not Circle USDC.
-- **Live demo URL:** <https://tagged-seo-ann-tools.trycloudflare.com> (verified 2027-01-01;
-  serves the Mini App root and `/api/config` with `demoMode: true`, `registryMode: contract`;
-  local run also verified at <http://127.0.0.1:8788>).
+- **Live demo URL:** <https://orbitpay-stellar-demo.onrender.com/> (Render Free, verified
+  2027-01-02; serves the Mini App root and assets, `/api/config` with `demoMode: true`,
+  `registryMode: backend` and the Render `publicBaseUrl`, `/api/health` 200, `/api/demo/status`
+  `seeded: true`, `/api/x402/offer` 200; local run also works).
 - **Video URL:** <https://cdn.jsdelivr.net/gh/eleven-smg/telegram-stellar-pay@32f8153/demo-video.mp4>
   (HTTP 200 `video/mp4`, 4,332,379 bytes, 1920x1080, 30 fps, H.264 + AAC, 137.661 s, 17 narrated
   scenes; also at repo root `demo-video.mp4`, commit `98b1aa6`).
@@ -210,9 +212,11 @@ run `ok: true` in 31,321 ms (`a7085ec2...`, `c47c935e...`, `bd1fmnv35`, `va69r0h
   2026-12-29T14:36:02Z: JS Node 22, JS Node 24, Rust `cargo test --lib` all success). The Windows
   GNU all-target `cargo test` link failure is documented (`cargo test --lib` passes 11/11); CI
   targets `ubuntu-latest`.
-- **Live demo is a Cloudflare quick tunnel** (`trycloudflare.com`): verified HTTP 200 now, but it
-  is a temporary endpoint and may stop when the local server process exits. The repo includes the
-  full local start path (`pnpm install && pnpm build && pnpm start`).
+- **Live demo is hosted on Render Free** (`https://orbitpay-stellar-demo.onrender.com/`, verified
+  2027-01-02). It has an ephemeral disk, sleeps after 15 minutes idle, and is kept awake by a GitHub
+  Actions keepalive every 5 minutes; `AUTO_SEED=1` re-seeds real testnet demo transactions after
+  cold starts. There is no paid always-on SLA or custom domain. The earlier quick-tunnel URL is
+  retired. The repo includes the full local start path (`pnpm install && pnpm build && pnpm start`).
 - **Clean-clone fresh seed currently fails.** Fresh `pnpm seed -- --reset` in a clean clone FAILED
   with `Bad union switch: 1` inside `@stellar/stellar-base@13.1.0` (protocol-23
   `SorobanTransactionData` parsing via `rpc.simulateTransaction`); `registryResolve` swallows the
@@ -257,7 +261,7 @@ Do **not** add any of these unless they become real and are recorded in `docs/EV
 > Mini App: @username registry on Soroban, tips, equal splits, one-tap payment requests, QR
 > receive, a 402-style x402 paid insight, and one-click Judge Mode seeding real Stellar testnet
 > transactions. Testnet only; demo asset Test USDC (TUSD), not Circle USDC.
-> Live demo: https://tagged-seo-ann-tools.trycloudflare.com
+> Live demo (Render Free): https://orbitpay-stellar-demo.onrender.com/
 > Video: https://cdn.jsdelivr.net/gh/eleven-smg/telegram-stellar-pay@32f8153/demo-video.mp4
 > Repo: https://github.com/eleven-smg/telegram-stellar-pay (branch
 > `orbit/telegram-stellar-pay-v1`).

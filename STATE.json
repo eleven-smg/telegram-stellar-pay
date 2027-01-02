@@ -5,10 +5,17 @@
   "last_commit": "98b1aa6",
   "updated_at": "2026-12-29T19:53:18Z",
   "test_status": "Local: server 90/90 (12 files), shared 31/31, web 12/12 (2 files), typecheck exit 0, cargo test --lib 11/11, secret sweep clean (143 tracked files, 0 leaks). CI run 52542616692 SUCCESS 2026-12-29T14:36:02Z (Node 22, Node 24, Rust). Clean clone: install/typecheck/build passed; setup-testnet + deploy-registry passed; fresh seed FAILED Bad union switch: 1 (protocol-23 XDR parse in @stellar/stellar-base@13.1.0; known defect).",
-  "next_up": "No required tasks remaining. Human follow-ups: fix fresh-seed SDK parse defect; upload demo video/edit DoraHacks BUIDL; host public HTTPS Mini App + live bot chat proof; security audit; official x402 v2/Circle USDC.",
+  "next_up": "Hosted demo live on Render Free at https://orbitpay-stellar-demo.onrender.com/ (verified 2027-01-02; AUTO_SEED=1; keepalive every 5 min). Human follow-ups: fix fresh-seed SDK parse defect; upload demo video/edit DoraHacks BUIDL; configure Telegram bot token and prove live bot chat; security audit; official x402 v2/Circle USDC.",
+  "hosted_demo": {
+    "url": "https://orbitpay-stellar-demo.onrender.com/",
+    "host": "Render Free web service srv-dcsghnn40ujc73f3b5sg (Hobby workspace OrbitPay Demo, region Oregon, no card)",
+    "verified": "2027-01-02: /api/health 200, / 200 + assets 200, /api/config 200 with Render publicBaseUrl, /api/demo/status seeded true, /api/x402/offer 200",
+    "mode": "demoMode true, registryMode backend, AUTO_SEED=1, no bot token",
+    "keepalive": ".github/workflows/keepalive.yml in eleven-smg/trustlayer every 5 min"
+  },
   "blockers": [
     "Known defect: fresh seed in clean clone fails with Bad union switch: 1 (protocol-23 SorobanTransactionData parse in @stellar/stellar-base@13.1.0); canonical seeded store works.",
-    "No hosted public HTTPS URL (trycloudflare NXDOMAIN, localtunnel 408, localhost.run URL not captured); local verified http://127.0.0.1:8788.",
+    "Live Telegram bot chat proof missing (token validated for @StellarPayOrbitBot, no chat updates/webhook; Render service runs Demo Mode without a bot token).",
     "DoraHacks signed-in edit/video upload not confirmed; public page https://dorahacks.io/build/57508 text stale.",
     "No live Telegram bot chat proof (token validated, no updates/webhook).",
     "Human-only residual: no security audit, custom 402-style x402 not official v2, plaintext localStorage key, no browser E2E suite."

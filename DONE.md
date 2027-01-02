@@ -12,7 +12,7 @@ Built for **Stellar Hacks: Full Orbit**. Testnet only; never real funds. Demo as
 - **CI (green):** https://github.com/eleven-smg/telegram-stellar-pay/actions/runs/52542616692 — completed success `2026-12-29T14:36:02Z` (JS Node 22, JS Node 24, Rust `cargo test --lib`)
 - **Demo video:** [`demo-video.mp4`](demo-video.mp4) at repo root (commit `98b1aa6`; 4,332,379 bytes; 1920x1080; 30 fps; H.264 + AAC; 137.661 s; 17 narrated scenes, Windows SAPI Zira)
 - **DoraHacks BUIDL:** https://dorahacks.io/build/57508 (ID 63276, submitted 2026-12-29, status 4/approved)
-- **Live HTTPS URL:** https://planner-governments-trout-spectacular.trycloudflare.com (verified DNS, `/api/health` 200, Mini App served, testnet verified 2026-12-31T11:03:12Z)
+- **Live HTTPS URL (Render Free, verified 2027-01-02):** https://orbitpay-stellar-demo.onrender.com/ (`/api/health` 200, Mini App root + JS/CSS 200, `/api/config` 200 with Render `publicBaseUrl`, `/api/demo/status` seeded true, `/api/x402/offer` 200). The earlier 2026-12-31 trycloudflare tunnel URL is retired.
 - **Local verified run:** `http://127.0.0.1:8788/api/health` → 200, `demoMode: true`, registry contract mode, ledger `6538089`
 - **Telegram bot token:** `@StellarPayOrbitBot` (validated, stored securely)
 - **Evidence files:** `docs/evidence/live/tunnel-proof.md`, `docs/evidence/live/telegram-proof.md`, `docs/submission/dorahacks-submission.json`
@@ -34,7 +34,7 @@ Built for **Stellar Hacks: Full Orbit**. Testnet only; never real funds. Demo as
 - **Canonical local e2e:** `pnpm e2e` passed on testnet; details in `docs/EVIDENCE.md` §10.
 - **Blind judge:** 73/100 (subagent audit) — top gaps: default branch presentation, seed defect, no live bot proof.
 - **Fresh-clone seed fix:** upgraded `@stellar/stellar-sdk` to `^14.6.1` and `@stellar/stellar-base` to `^14.1.0` to handle protocol-23 SorobanTransactionData; verified seed success with real testnet txs.
-- **Live HTTPS URL:** `https://planner-governments-trout-spectacular.trycloudflare.com` verified 2026-12-31T11:03:12Z — DNS resolved, `/api/health` 200, Mini App served, testnet verified.
+- **Live HTTPS URL:** `https://orbitpay-stellar-demo.onrender.com/` verified 2027-01-02 — `/api/health` 200, Mini App and assets served, `/api/config` 200 with Render `publicBaseUrl`, `/api/demo/status` `seeded: true` (3 users, 1 tip, 1 settled split, 1 paid request, 1 x402 row), `/api/x402/offer` 200. Hosted in a separate Render Free Hobby workspace with no card, `AUTO_SEED=1`, ephemeral disk; GitHub Actions keepalive every 5 minutes. The earlier 2026-12-31 trycloudflare tunnel URL is retired.
 - **Telegram bot:** `@StellarPayOrbitBot` token validated, server in demo-mode with bot simulation available.
 
 ## Task completion

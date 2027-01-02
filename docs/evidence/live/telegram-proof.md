@@ -1,5 +1,9 @@
 # Telegram Bot Evidence
 
+> Historical evidence (2026-12-31 local run; the trycloudflare `PUBLIC_BASE_URL` below is retired).
+> The current hosted demo is Render Free at <https://orbitpay-stellar-demo.onrender.com/> and runs
+> in Demo Mode without a bot token (verified 2027-01-02; see `docs/EVIDENCE.md`).
+
 ## Status: DEMO MODE ACTIVE with available token
 
 ### Bot Token Validation ✅
