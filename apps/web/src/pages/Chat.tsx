@@ -51,6 +51,7 @@ function ChatInner({ config }: { config: WebConfig }): React.JSX.Element {
   const [nonce, setNonce] = useState(0);
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
+  const [botMode, setBotMode] = useState<'polling' | 'demo' | null>(null);
   const [buying, setBuying] = useState(false);
   const [insight, setInsight] = useState<X402InsightBody | null>(null);
   const [insightTx, setInsightTx] = useState<string | null>(null);
@@ -63,6 +64,7 @@ function ChatInner({ config }: { config: WebConfig }): React.JSX.Element {
       .then((res) => {
         if (!cancelled) {
           setFeed(res.feed);
+          setBotMode(res.mode === 'polling' ? 'polling' : 'demo');
           setLoadError(null);
         }
       })
@@ -81,7 +83,7 @@ function ChatInner({ config }: { config: WebConfig }): React.JSX.Element {
 
   const send = async (text: string): Promise<void> => {
     const trimmed = text.trim();
-    if (!trimmed || sending) return;
+    if (!trimmed || sending || botMode === 'polling') return;
     setSending(true);
     setDraft('');
     const tgUser = getTelegramUser();
@@ -123,7 +125,13 @@ function ChatInner({ config }: { config: WebConfig }): React.JSX.Element {
     <div>
       <PageHeader
         title="Demo chat"
-        subtitle={config.botUsername ? `@${config.botUsername} · simulated right here` : 'Simulated bot commands'}
+        subtitle={
+          botMode === 'polling'
+            ? `@${config.botUsername ?? 'StellarPayOrbitBot'} · live on Telegram`
+            : config.botUsername
+              ? `@${config.botUsername} · simulated right here`
+              : 'Simulated bot commands'
+        }
         onBack={() => navigate('home')}
         right={
           <button
@@ -138,6 +146,31 @@ function ChatInner({ config }: { config: WebConfig }): React.JSX.Element {
       />
 
       <div className="space-y-4">
+        {botMode === 'polling' && (
+          <Card className="p-4">
+            <div className="flex items-start gap-3">
+              <span className="icon-tile">
+                <Icon name="chat" className="h-5 w-5" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h3 className="text-sm font-bold">Live Telegram bot is running</h3>
+                <p className="mt-0.5 text-xs leading-relaxed text-[var(--tg-muted)]">
+                  Send commands to @{config.botUsername ?? 'StellarPayOrbitBot'} in Telegram. The chat below is
+                  read-only while the live bot is connected.
+                </p>
+                <a
+                  className="btn btn-primary btn-sm mt-3"
+                  href={`https://t.me/${config.botUsername ?? 'StellarPayOrbitBot'}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open @{config.botUsername ?? 'StellarPayOrbitBot'}
+                </a>
+              </div>
+            </div>
+          </Card>
+        )}
+
         {/* x402 shop */}
         <Card className="p-4">
           <div className="flex items-start gap-3">
@@ -218,7 +251,15 @@ function ChatInner({ config }: { config: WebConfig }): React.JSX.Element {
                 No messages yet — try a command below.
               </p>
             ) : (
-              feed.map((message) => <Bubble key={message.id} message={message} onCommand={(text) => void send(text)} />)
+              feed.map((message) => (
+                <Bubble
+                  key={message.id}
+                  message={message}
+                  onCommand={(text) => {
+                    if (botMode !== 'polling') void send(text);
+                  }}
+                />
+              ))
             )}
             {sending && (
               <div className="flex items-center gap-2 pl-1 text-xs text-[var(--tg-muted)]">
@@ -234,7 +275,7 @@ function ChatInner({ config }: { config: WebConfig }): React.JSX.Element {
                   key={chip}
                   type="button"
                   className="chip mono text-xs"
-                  disabled={sending}
+                  disabled={sending || botMode === 'polling'}
                   onClick={() => void send(chip)}
                 >
                   {chip}
@@ -252,12 +293,18 @@ function ChatInner({ config }: { config: WebConfig }): React.JSX.Element {
                 className="input mono text-[13px]"
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
-                placeholder="/tip @alice 5"
+                placeholder={
+                  botMode === 'polling' ? 'Live bot is on Telegram' : '/tip @alice 5'
+                }
                 maxLength={500}
-                disabled={sending}
+                disabled={sending || botMode === 'polling'}
                 aria-label="Chat message"
               />
-              <Button type="submit" disabled={!draft.trim() || sending} loading={sending}>
+              <Button
+                type="submit"
+                disabled={!draft.trim() || sending || botMode === 'polling'}
+                loading={sending}
+              >
                 Send
               </Button>
             </form>

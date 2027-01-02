@@ -72,6 +72,11 @@ describe('Hardening: rate limits & bot guard (P6-T1)', () => {
     const feed = await app.inject({ method: 'GET', url: '/api/bot/feed' });
     expect(feed.statusCode).toBe(200);
     expect(feed.json().mode).toBe('polling');
+    // Public config tells the web app to link to Telegram instead of simulating chat.
+    const cfg = await app.inject({ method: 'GET', url: '/api/config' });
+    expect(cfg.statusCode).toBe(200);
+    expect(cfg.json().botMode).toBe('polling');
+    expect(cfg.json().telegramAuthRequired).toBe(true);
   });
 
   it('rejects oversized bodies and malformed JSON without leaking internals', async () => {

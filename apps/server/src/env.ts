@@ -176,6 +176,8 @@ export function publicConfig(config: ServerConfig) {
     registryContractId: config.registryContractId,
     registryMode: config.registryMode,
     botUsername: config.botUsername,
+    botMode: config.botToken ? 'polling' : 'demo',
+    telegramAuthRequired: Boolean(config.botToken),
     publicBaseUrl: config.publicBaseUrl,
     demoMode: config.demoMode,
     judgeMode: config.judgeMode,

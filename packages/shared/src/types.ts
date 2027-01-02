@@ -132,6 +132,8 @@ export interface AppConfig {
   registryContractId: string | null;
   registryMode: 'contract' | 'backend';
   botUsername: string | null;
+  botMode?: 'polling' | 'demo';
+  telegramAuthRequired?: boolean;
   publicBaseUrl: string;
   demoMode: boolean;
   judgeMode: boolean;

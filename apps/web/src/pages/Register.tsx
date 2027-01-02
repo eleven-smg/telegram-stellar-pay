@@ -10,6 +10,7 @@ import {
   type WebConfig,
 } from '../lib/api';
 import { navigate } from '../lib/router';
+import { isTelegram } from '../lib/telegram';
 import { useApp } from '../state/AppContext';
 import {
   Badge,
@@ -86,6 +87,33 @@ function RegisterInner({ config }: { config: WebConfig }): React.JSX.Element {
       <div>
         <PageHeader title="Username" onBack={() => navigate('home')} />
         <NoWalletCard body="Your wallet signs the registration — create one first, then claim a @handle." />
+      </div>
+    );
+  }
+
+  if (config.telegramAuthRequired && !isTelegram()) {
+    const bot = config.botUsername ?? 'StellarPayOrbitBot';
+    return (
+      <div>
+        <PageHeader title="Username" onBack={() => navigate('home')} />
+        <Card className="p-5">
+          <span className="icon-tile">
+            <Icon name="shield" className="h-5 w-5" />
+          </span>
+          <h3 className="mt-3 text-base font-bold">Registration requires Telegram</h3>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--tg-muted)]">
+            This hosted server verifies your Telegram identity before it registers a username. Open the
+            Mini App inside Telegram to claim or rename a handle.
+          </p>
+          <a
+            className="btn btn-primary mt-4"
+            href={`https://t.me/${bot}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open @{bot} in Telegram
+          </a>
+        </Card>
       </div>
     );
   }
